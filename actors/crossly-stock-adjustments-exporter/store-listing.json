@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Stock Adjustments Exporter",
+  "seoTitle": "Crossly Stock Adjustments Exporter: Stock History",
+  "seoDescription": "Export your Crossly stock adjustment history for a date range: received, sold, lost, damaged and recounts with before and after quantities, as one dataset.",
+  "description": "Exports your Crossly stock adjustment ledger for a date range: every receive, sale, loss, recount and write-off with quantities before and after. Filter by reason or item. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "BUSINESS",
+    "INTEGRATIONS"
+  ]
+}

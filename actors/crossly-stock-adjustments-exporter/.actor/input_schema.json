@@ -1,0 +1,75 @@
+{
+  "title": "Crossly Stock Adjustments Exporter input",
+  "description": "Reads the stock adjustments ledger of your Crossly account for a date range. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "from": {
+      "title": "From date",
+      "type": "string",
+      "description": "First day to include, such as 2026-12-01 (UTC). Leave empty to use Days back.",
+      "editor": "textfield",
+      "sectionCaption": "Date range"
+    },
+    "to": {
+      "title": "To date",
+      "type": "string",
+      "description": "Last day to include, inclusive, such as 2026-12-31 (UTC). Leave empty for today.",
+      "editor": "textfield"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Used when From date and To date are both empty: the last this many days.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string",
+      "description": "Optional. Only adjustments with this reason.",
+      "editor": "select",
+      "enum": [
+        "sold",
+        "lost",
+        "received",
+        "released",
+        "found",
+        "reserved",
+        "returned",
+        "recount",
+        "damaged",
+        "written_off",
+        "transfer",
+        "correction"
+      ],
+      "sectionCaption": "Filters"
+    },
+    "itemId": {
+      "title": "Item id",
+      "type": "string",
+      "description": "Optional. Only adjustments of this Crossly inventory item id.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit.",
+      "editor": "number",
+      "default": 10000,
+      "minimum": 0,
+      "sectionCaption": "Options"
+    }
+  },
+  "required": []
+}

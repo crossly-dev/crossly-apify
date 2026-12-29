@@ -1,0 +1,157 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Adjustment id."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the stock moved (ISO 8601)."
+      },
+      "inventoryItemId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly inventory item id."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU of the item."
+      },
+      "itemTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Title of the item."
+      },
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Kind of ledger entry."
+      },
+      "reason": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Reason: received, sold, lost, damaged, recount and so on. Null for older moves."
+      },
+      "delta": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Change in units (negative removes stock)."
+      },
+      "quantityBefore": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units before the move."
+      },
+      "quantityAfter": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units after the move."
+      },
+      "platform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Sales channel that caused it, when there is one."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Note on the move."
+      },
+      "writeOff": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Amount written off at cost, in your account currency."
+      },
+      "actorUserId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Who made the change, when recorded."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Adjustments",
+      "description": "One row per stock adjustment, newest first.",
+      "transformation": {
+        "fields": [
+          "createdAt",
+          "sku",
+          "itemTitle",
+          "reason",
+          "delta",
+          "quantityBefore",
+          "quantityAfter",
+          "writeOff",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "createdAt": {
+            "label": "Created At"
+          },
+          "sku": {
+            "label": "SKU"
+          },
+          "itemTitle": {
+            "label": "Item Title"
+          },
+          "reason": {
+            "label": "Reason"
+          },
+          "delta": {
+            "label": "Delta"
+          },
+          "quantityBefore": {
+            "label": "Quantity Before"
+          },
+          "quantityAfter": {
+            "label": "Quantity After"
+          },
+          "writeOff": {
+            "label": "Write-off"
+          },
+          "note": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}
