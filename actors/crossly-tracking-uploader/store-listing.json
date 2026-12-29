@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Tracking Uploader",
+  "seoTitle": "Crossly Tracking Uploader: Bulk Mark Shipped",
+  "seoDescription": "Upload tracking numbers and carriers for many orders from a dataset, CSV or list. Marks them shipped in Crossly, dry run first, one result row per order.",
+  "description": "Mark orders shipped with tracking in bulk. Read order id, tracking number and carrier from a dataset, CSV or list, preview with a dry run, then upload. Tracking is passed on to the marketplace order. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "AUTOMATION"
+  ]
+}

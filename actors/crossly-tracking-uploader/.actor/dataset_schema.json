@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": { "type": "string", "description": "Always upload_tracking." },
+      "targetType": { "type": "string", "description": "Always order." },
+      "targetId": { "type": ["string", "null"], "description": "Crossly order id from the row." },
+      "label": { "type": ["string", "null"], "description": "A human name for the row (the order id, or the row number when the id is missing)." },
+      "before": { "description": "The tracking number, carrier and status on the order before the run, when it was read." },
+      "after": { "description": "The tracking number and carrier the row asked for." },
+      "result": {
+        "type": "string",
+        "enum": ["changed", "would_change", "unchanged", "skipped", "failed"],
+        "description": "changed: uploaded. would_change: a dry run, nothing uploaded. unchanged: the order already has this tracking. skipped: over the limit of changes per run. failed: invalid row, order not found or cancelled, or refused by Crossly."
+      },
+      "error": { "type": ["string", "null"], "description": "Why the row failed." },
+      "note": { "type": ["string", "null"], "description": "Why the row was skipped or unchanged, or the upload job." }
+    },
+    "required": ["action", "result"]
+  },
+  "views": {
+    "overview": {
+      "title": "Tracking uploads",
+      "description": "One row per order in the input.",
+      "transformation": { "fields": ["result", "targetId", "before", "after", "error", "note"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": { "label": "Result" },
+          "targetId": { "label": "Order id" },
+          "before": { "label": "Before" },
+          "after": { "label": "Tracking to upload" },
+          "error": { "label": "Error" },
+          "note": { "label": "Note" }
+        }
+      }
+    }
+  }
+}

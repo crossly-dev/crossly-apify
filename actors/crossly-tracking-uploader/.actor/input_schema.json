@@ -1,0 +1,63 @@
+{
+  "title": "Crossly Tracking Uploader input",
+  "description": "Give order ids with tracking numbers and carriers (a list, CSV text or a dataset). A run is a dry run until you turn Dry run off and tick Confirm changes. Without a token the prefilled rows get an offline check.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope, and orders:write to apply changes. Stored encrypted by Apify. Optional only in a dry run, which then checks the rows offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "rows": {
+      "title": "Rows",
+      "type": "array",
+      "description": "A JSON array of objects with orderId (the Crossly order id), trackingNumber and carrier. Column names such as order_id or tracking_number also work. Can be combined with CSV and a dataset.",
+      "editor": "json",
+      "prefill": [
+        { "orderId": "00000000-0000-4000-8000-000000000001", "trackingNumber": "9400111899223197428490", "carrier": "USPS" }
+      ],
+      "sectionCaption": "Tracking to upload"
+    },
+    "csv": {
+      "title": "CSV text",
+      "type": "string",
+      "description": "Optional. CSV with a header row naming the columns orderId, trackingNumber and carrier (comma, semicolon or tab separated). Up to 1000 rows per run in total.",
+      "editor": "textarea"
+    },
+    "datasetId": {
+      "title": "Dataset id",
+      "type": "string",
+      "description": "Optional. The id of an Apify dataset whose items have orderId, trackingNumber and carrier fields, for example the output of another Actor.",
+      "editor": "textfield"
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would be uploaded, upload nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to upload the tracking. Each upload marks the order shipped in Crossly and is passed on to the marketplace order, where the buyer sees it. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most orders one run may upload tracking for. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    }
+  },
+  "required": []
+}
