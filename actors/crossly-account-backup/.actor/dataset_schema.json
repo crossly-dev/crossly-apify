@@ -1,0 +1,29 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": { "type": "string", "enum": ["inventory", "listings", "orders"], "description": "What kind of record this row holds." },
+      "id": { "type": ["string", "null"], "description": "Crossly id of the record." },
+      "updatedAt": { "type": ["string", "null"], "description": "When the record was last changed in Crossly (ISO 8601)." },
+      "record": { "type": "object", "description": "The record as Crossly returns it, minus the fields listed under leftOut in the MANIFEST record (for orders: buyer email, phone, address and similar)." }
+    },
+    "required": ["recordType", "record"]
+  },
+  "views": {
+    "overview": {
+      "title": "Backed up records",
+      "description": "One row per inventory item, listing or order.",
+      "transformation": { "fields": ["recordType", "id", "updatedAt", "record"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type" },
+          "id": { "label": "Crossly id" },
+          "updatedAt": { "label": "Updated" },
+          "record": { "label": "Record" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-account-backup",
+  "title": "Crossly Account Backup",
+  "description": "Save a snapshot of your Crossly inventory, listings and orders to Apify storage, with a manifest of counts and what was left out. Buyer email, phone and address are never included. Schedule it nightly. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

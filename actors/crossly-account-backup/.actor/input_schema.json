@@ -1,0 +1,54 @@
+{
+  "title": "Crossly Account Backup input",
+  "description": "Takes a snapshot of your Crossly inventory, listings and orders for your own records, with a manifest of what it holds. Buyer email, phone and address are never included. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the read scopes of what you back up: inventory:read, listings:read and orders:read. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "includeInventory": {
+      "title": "Back up inventory",
+      "type": "boolean",
+      "description": "Every inventory item, whatever its status (active, sold out, archived).",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "What to back up"
+    },
+    "includeListings": {
+      "title": "Back up listings",
+      "type": "boolean",
+      "description": "Every listing, whatever its status, with its price, photos and item details.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeOrders": {
+      "title": "Back up orders",
+      "type": "boolean",
+      "description": "Every order with its sale price, fees, tracking and items. The buyer's email, phone and address are left out.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "ordersSince": {
+      "title": "Orders changed since",
+      "type": "string",
+      "description": "Optional date such as 2026-01-01 or 2026-01-01T00:00:00Z. Only orders created or changed at or after it are saved. Leave empty for all orders.",
+      "editor": "textfield"
+    },
+    "maxItemsPerType": {
+      "title": "Maximum records per type",
+      "type": "integer",
+      "description": "Stop after this many inventory items, listings and orders each. 0 means no limit. When a limit is reached the manifest says the backup may be incomplete.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "sectionCaption": "Limits"
+    }
+  },
+  "required": []
+}
