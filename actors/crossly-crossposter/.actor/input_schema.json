@@ -1,0 +1,156 @@
+{
+  "title": "Crossly Crossposter input",
+  "description": "Publishes the listings you select to the marketplaces you name. A run is a dry run until you turn Dry run off and tick Confirm changes; a confirmed run makes listings go live.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scope. Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "platforms": {
+      "title": "Marketplaces to publish to",
+      "type": "array",
+      "description": "Required. The marketplace ids, as Crossly shows them, in lower case. Never \"all\": name each one. A listing already live on one is left alone there.",
+      "editor": "stringList",
+      "prefill": [
+        "ebay"
+      ],
+      "sectionCaption": "Where to publish"
+    },
+    "textMode": {
+      "title": "Listing text",
+      "type": "string",
+      "description": "keep sends the title and description as they are. shorten_ai and write_ai let Crossly rewrite the text for each marketplace.",
+      "editor": "select",
+      "enum": [
+        "keep",
+        "shorten_ai",
+        "write_ai"
+      ],
+      "enumTitles": [
+        "Keep as is",
+        "Shorten with AI",
+        "Write with AI"
+      ],
+      "default": "keep"
+    },
+    "acceptOverageFee": {
+      "title": "Accept per-listing fees",
+      "type": "boolean",
+      "description": "Some marketplaces charge a fee for listings beyond a free allowance. Tick to accept it; without it Crossly refuses those listings and the row says so.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "listingIds": {
+      "title": "Listing ids",
+      "type": "array",
+      "description": "Crossly listing ids (UUIDs) to act on. Find them in the Crossly listing URL or with the Crossly API.",
+      "editor": "stringList",
+      "prefill": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "sectionCaption": "Which listings",
+      "sectionDescription": "Pick listings by id, by SKU, from a dataset or with a filter. Nothing is selected by default."
+    },
+    "skus": {
+      "title": "SKUs",
+      "type": "array",
+      "description": "Listings to act on, by exact SKU. A SKU shared by two listings is reported, not guessed.",
+      "editor": "stringList"
+    },
+    "datasetId": {
+      "title": "Dataset of listings",
+      "type": "string",
+      "description": "An Apify dataset id whose rows name a listing with listingId, id or sku.",
+      "editor": "textfield"
+    },
+    "platform": {
+      "title": "Only listings on this marketplace",
+      "type": "string",
+      "description": "Filter: the marketplace id as Crossly shows it, in lower case. Leave empty for no filter.",
+      "editor": "textfield"
+    },
+    "status": {
+      "title": "Only this listing status",
+      "type": "string",
+      "description": "Filter: a Crossly listing status such as active or draft. Leave empty for no filter.",
+      "editor": "textfield"
+    },
+    "tag": {
+      "title": "Only listings with this tag",
+      "type": "string",
+      "description": "Filter: a listing tag (case-insensitive).",
+      "editor": "textfield"
+    },
+    "listedDaysMin": {
+      "title": "Listed at least (days)",
+      "type": "integer",
+      "description": "Filter: only listings that have been listed for at least this many days.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "listedDaysMax": {
+      "title": "Listed at most (days)",
+      "type": "integer",
+      "description": "Filter: only listings listed for at most this many days.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "noPriceChangeDays": {
+      "title": "No price change for (days)",
+      "type": "integer",
+      "description": "Filter: only listings whose price has not changed for at least this many days.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxListings": {
+      "title": "Maximum listings to read",
+      "type": "integer",
+      "description": "The most listings this run looks at. Changes are capped separately by Maximum changes.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your Crossly data: a confirmed run publishes listings to live marketplaces. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "allowDelete": {
+      "title": "Allow deletions",
+      "type": "boolean",
+      "description": "Not used by this Actor: it never ends or discards anything. Kept so every Crossly write Actor has the same safety switches.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}
