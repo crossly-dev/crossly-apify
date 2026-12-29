@@ -1,0 +1,35 @@
+name: Make pending Actors public
+
+# Apify allows five Actor publications a day per account. Once a day this gives each Actor that is built but not
+# public its one required run (with the prefilled input: a demo or an offline dry run), then sets its listing text,
+# the shared logo and isPublic, in the priority order of scripts/publish-pending.mjs, until Apify says the daily
+# limit is reached. When every Actor is public it does nothing. It never unpublishes.
+on:
+  schedule:
+    - cron: '23 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Only say what would be published'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pending
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish up to five pending Actors
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: node scripts/publish-pending.mjs ${{ inputs.dry && '--dry' || '' }}
