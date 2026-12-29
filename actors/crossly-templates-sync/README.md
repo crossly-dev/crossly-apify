@@ -105,6 +105,9 @@ By scope and name, exactly. Rename a template in your rows and it is a new templ
 **Can I copy templates to another Crossly account?**
 Yes. Export from the first account, then run an import with the second account's token and the first run's dataset as **Source dataset**.
 
+**What do `isDefault` and `defaultForAll` do on import?**
+They are real settings, not labels. A template imported with `defaultForAll: true` becomes the template every new listing starts from, and one with `isDefault: true` and a `defaultForCategory` becomes the default for that category; Crossly clears the flag on the template that held it before. Exported rows carry these flags, so remove them from the rows if you only want a copy.
+
 **What if two rows have the same scope and name?**
 The second one fails with a message and the first one is used.
 
