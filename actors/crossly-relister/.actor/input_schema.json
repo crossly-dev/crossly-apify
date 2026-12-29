@@ -7,7 +7,7 @@
     "crosslyToken": {
       "title": "Crossly token",
       "type": "string",
-      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scope. Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes (both are needed for a dry run too). Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
       "editor": "textfield",
       "isSecret": true,
       "sectionCaption": "Crossly account"
@@ -19,7 +19,7 @@
       "editor": "number",
       "default": 30,
       "minimum": 1,
-      "maximum": 5000,
+      "maximum": 3650,
       "prefill": 30,
       "sectionCaption": "What counts as stale"
     },

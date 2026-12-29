@@ -82,3 +82,9 @@ test('with no listings named it selects stale listings, walks every page, and ma
   await run(few);
   assert.equal(few.rows.length, 4);
 });
+
+test('a dry run with a token that lacks listings:write is refused up front: the preview endpoint needs it', async () => {
+  const fetchImpl = routeFetch((call) => (call.path === '/v1/me' ? { body: { userId: 'u1', scopes: ['listings:read'] } } : undefined));
+  await assert.rejects(run(fakeIo({ input: input(), fetchImpl })), /lacks the "listings:write" scope/);
+  assert.equal(fetchImpl.writes().length, 0);
+});

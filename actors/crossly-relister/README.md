@@ -21,7 +21,7 @@
 
 1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the scopes this Actor needs. No account yet? [Create a free one](https://crossly.net/register).
 2. Open **Crossly Relister** on Apify and paste the token into **Crossly token** (Apify stores it encrypted).
-3. Create a token with the `listings:read` and `listings:write` scopes (`listings:read` is enough for a dry run).
+3. The token needs the `listings:read` and `listings:write` scopes, for a dry run too: the preview Crossly offers for a relist asks for `listings:write`, although it changes nothing.
 4. Set **Minimum days live**, and optionally choose listings or a marketplace.
 5. Run it as a dry run and read the table: *After* shows the marketplaces each listing would be relisted on, and ineligible listings show why.
 6. Turn **Dry run** off, tick **Confirm changes** and run again.
@@ -103,7 +103,7 @@ The Actor itself is free: there is no per-result or monthly Actor fee. You pay o
 ## FAQ
 
 **Does it change anything in my Crossly account?**
-Only in a confirmed run. Then it starts Crossly's relist automation for each eligible listing, which **refreshes the listing on the marketplaces it is live on**. A relist can take a listing offline briefly and the marketplace's own relist rules and fees apply. A dry run only previews.
+Only in a confirmed run. Then it starts Crossly's relist automation for each eligible listing, which **ends and relists the listing on the marketplaces it is live on** (only the copies that have been live for at least **Minimum days live**, counted per marketplace). A relist can take a listing offline briefly, and the marketplace's own relist rules and fees apply. It cannot be undone. A dry run only previews.
 
 **What does the preview tell me?**
 Crossly's own answer to "is this listing eligible, and on which marketplaces": the marketplaces it would be relisted on, or the reason it is left out.

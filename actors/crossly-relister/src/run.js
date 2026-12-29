@@ -17,7 +17,7 @@ import { previewVerb, runVerb, whySkipped } from './automation.js';
 export function readOptions(input) {
   const write = readWriteOptions(input, { defaultMaxChanges: 10 });
   const token = readToken(input, { required: write.live });
-  const minAgeDays = readInt(input, 'minAgeDays', { fallback: 30, min: 1, max: 5000 });
+  const minAgeDays = readInt(input, 'minAgeDays', { fallback: 30, min: 1, max: 3650 });
   const platforms = readPlatforms(input, 'platforms');
   const selection = readSelection(input);
   const explicit = selection.listingIds.length || selection.skus.length || selection.datasetId;
@@ -74,7 +74,8 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: [options.write.live ? 'listings:write' : 'listings:read'] });
+    // The automation preview is a POST that Crossly gates on listings:write, so a dry run with a token needs it too.
+    await checkToken(client, { allOf: ['listings:read', 'listings:write'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The input is checked, nothing is read from Crossly.');
   }
