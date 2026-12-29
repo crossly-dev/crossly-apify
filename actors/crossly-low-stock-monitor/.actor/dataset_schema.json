@@ -1,0 +1,159 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Crossly inventory item id."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU of the item."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Item title."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Item status in Crossly."
+      },
+      "quantityAvailable": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units available to sell."
+      },
+      "quantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units on hand."
+      },
+      "quantityReserved": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units reserved by open orders or holds."
+      },
+      "reorderPoint": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Reorder point set on the item."
+      },
+      "parLevel": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Restock-to level set on the item."
+      },
+      "threshold": {
+        "type": "number",
+        "description": "The threshold used by this run."
+      },
+      "reason": {
+        "type": "string",
+        "enum": [
+          "threshold",
+          "reorder_point",
+          "both"
+        ],
+        "description": "Why the item is low."
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Labels on the item."
+      },
+      "preferredSupplier": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Who you reorder from."
+      },
+      "warehouseLocation": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where the item sits."
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the item last changed."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Low stock",
+      "description": "One row per low-stock item, lowest quantity first.",
+      "transformation": {
+        "fields": [
+          "sku",
+          "title",
+          "quantityAvailable",
+          "reorderPoint",
+          "parLevel",
+          "reason",
+          "preferredSupplier",
+          "warehouseLocation"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "quantityAvailable": {
+            "label": "Available"
+          },
+          "reorderPoint": {
+            "label": "Reorder Point"
+          },
+          "parLevel": {
+            "label": "Par Level"
+          },
+          "reason": {
+            "label": "Reason"
+          },
+          "preferredSupplier": {
+            "label": "Preferred Supplier"
+          },
+          "warehouseLocation": {
+            "label": "Warehouse Location"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Low Stock Monitor",
+  "seoTitle": "Crossly Low Stock Monitor: Low Stock Alerts",
+  "seoDescription": "Find inventory items at or below a quantity threshold or their own reorder point, list them in a dataset and ping a webhook. Schedule it to restock in time.",
+  "description": "Lists the Crossly inventory items at or below a quantity threshold or their own reorder point, lowest first, and can ping a notification URL. Schedule it daily. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}

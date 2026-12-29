@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-low-stock-monitor",
+  "title": "Crossly Low Stock Monitor",
+  "description": "Lists the Crossly inventory items at or below a quantity threshold or their own reorder point, lowest first, and can ping a notification URL. Schedule it daily. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

@@ -17,6 +17,7 @@ This table is written by `npm run gen` from each Actor's `store-listing.json`, `
 | Actor name | Kind | Title | SEO title | SEO description | Description | Categories | Version |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`crossly-importer`](actors/crossly-importer) | write | Crossly Importer | Crossly Importer: Dataset to Resale Inventory (45) | Import any Apify dataset into Crossly inventory, ready to list on the marketplaces you sell on. Map fields, skip duplicate SKUs, dry-run first. Free Actor. (155) | Turn any Apify dataset or list of items into Crossly inventory: map fields, skip SKUs you already have, and re-run safely without duplicates. No Actor fee, you pay only Apify platform usage. (190) | `ECOMMERCE`, `INTEGRATIONS`, `AUTOMATION` | 1.1 |
+| [`crossly-low-stock-monitor`](actors/crossly-low-stock-monitor) | read | Crossly Low Stock Monitor | Crossly Low Stock Monitor: Low Stock Alerts (43) | Find inventory items at or below a quantity threshold or their own reorder point, list them in a dataset and ping a webhook. Schedule it to restock in time. (156) | Lists the Crossly inventory items at or below a quantity threshold or their own reorder point, lowest first, and can ping a notification URL. Schedule it daily. No Actor fee, you pay only Apify platform usage. (209) | `ECOMMERCE`, `AUTOMATION`, `BUSINESS` | 1.0 |
 <!-- actors:end -->
 
 For every Actor:

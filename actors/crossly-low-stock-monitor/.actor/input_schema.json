@@ -1,0 +1,71 @@
+{
+  "title": "Crossly Low Stock Monitor input",
+  "description": "Reads your Crossly inventory and writes the items that are low on stock. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "threshold": {
+      "title": "Low stock threshold",
+      "type": "integer",
+      "description": "An item is low when its available quantity is at or below this number. 0 finds only sold-out items.",
+      "editor": "number",
+      "default": 2,
+      "minimum": 0,
+      "sectionCaption": "What counts as low"
+    },
+    "useReorderPoint": {
+      "title": "Also use each item reorder point",
+      "type": "boolean",
+      "description": "Also flag items at or below the reorder point set on the item in Crossly, even when they are above the threshold.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "status": {
+      "title": "Items to check",
+      "type": "string",
+      "description": "Active items only, or every item including archived ones.",
+      "editor": "select",
+      "enum": [
+        "active",
+        "any"
+      ],
+      "enumTitles": [
+        "Active items",
+        "All items"
+      ],
+      "default": "active"
+    },
+    "label": {
+      "title": "Only this label",
+      "type": "string",
+      "description": "Optional. Only check items that carry this label.",
+      "editor": "textfield"
+    },
+    "notifyUrl": {
+      "title": "Notification URL",
+      "type": "string",
+      "description": "Optional https URL (for example a Slack or Discord incoming webhook). It gets one short message when at least one item is low. Treated as a secret and never logged.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notify"
+    },
+    "maxItems": {
+      "title": "Maximum items to check",
+      "type": "integer",
+      "description": "Stop reading after this many items. 0 means no limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "sectionCaption": "Options"
+    }
+  },
+  "required": []
+}
