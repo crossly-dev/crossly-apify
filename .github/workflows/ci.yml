@@ -49,5 +49,20 @@ jobs:
             console.log("actor", actor.name, actor.version, "package", pkg.version);
           '
 
+      - name: Smoke test the Actor (offline dry run, local Apify storage)
+        run: |
+          mkdir -p storage/key_value_stores/default
+          cat > storage/key_value_stores/default/INPUT.json <<'JSON'
+          {"mode":"dryRun","items":[{"name":"Smoke test jacket","price":"$12.50","sku":"smoke-1","images":["https://example.com/a.jpg"]},{"price":3}]}
+          JSON
+          npm start
+          node -e "
+            const fs = require('fs');
+            const dir = 'storage/datasets/default';
+            const rows = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')));
+            console.log(rows);
+            if (rows.length !== 2 || rows[0].status !== 'skipped' || rows[1].status !== 'failed') throw new Error('unexpected result rows');
+          "
+
       - name: Validate Actor schemas (Apify CLI)
         run: npx --yes apify-cli@1.15.0 validate-schema
