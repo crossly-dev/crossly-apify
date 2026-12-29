@@ -1,0 +1,187 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "description": "issue: an open problem on a listing. failed_publish: a publish, update, delist or relist task that failed.",
+        "enum": [
+          "issue",
+          "failed_publish"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "description": "The issue's key or the task's id."
+      },
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The issue type (for example sold_but_live), or what the failed task was doing (for example crosspost)."
+      },
+      "severity": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "How serious Crossly rates the issue; error for a failed publish."
+      },
+      "platform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Marketplace id concerned."
+      },
+      "listingId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the listing."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The listing's title."
+      },
+      "reason": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What is wrong, in plain words."
+      },
+      "suggestedFix": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The fix Crossly suggests."
+      },
+      "detail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The failure's reason word and message (failed publishes)."
+      },
+      "listedQuantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Quantity shown on the marketplace (quantity issues)."
+      },
+      "expectedQuantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Quantity it should show (quantity issues)."
+      },
+      "listedPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Price shown on the marketplace (price issues)."
+      },
+      "suggestedPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Price it should show (price issues)."
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Currency of those prices."
+      },
+      "since": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Since when the issue exists, or when the task failed."
+      },
+      "marketplaceUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Link to the marketplace copy, when Crossly has one."
+      },
+      "dashboardUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The listing's page in Crossly, where you fix it."
+      }
+    },
+    "required": [
+      "kind",
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Needs attention",
+      "description": "Listing issues, most severe first, then failed publishes.",
+      "transformation": {
+        "fields": [
+          "kind",
+          "type",
+          "severity",
+          "platform",
+          "title",
+          "reason",
+          "suggestedFix",
+          "since",
+          "dashboardUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "kind": {
+            "label": "Kind"
+          },
+          "type": {
+            "label": "Type"
+          },
+          "severity": {
+            "label": "Severity"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "title": {
+            "label": "Listing"
+          },
+          "reason": {
+            "label": "What is wrong"
+          },
+          "suggestedFix": {
+            "label": "Suggested fix"
+          },
+          "since": {
+            "label": "Since"
+          },
+          "dashboardUrl": {
+            "label": "Open in Crossly"
+          }
+        }
+      }
+    }
+  }
+}

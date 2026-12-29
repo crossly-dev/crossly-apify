@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-listing-health-monitor",
+  "title": "Crossly Listing Health Monitor",
+  "description": "Find the listings that need attention before they cost you a sale: sold but still live, wrong quantity, price drift, missing SKU, and publishes that failed, each with the reason and the suggested fix. Schedule it and get an alert. Read only. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

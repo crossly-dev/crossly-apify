@@ -1,0 +1,80 @@
+{
+  "title": "Crossly Listing Health Monitor input",
+  "description": "List the listings that need attention (sold but still live, wrong quantity, price drift and more) and the publishes that failed, and optionally send a notification. Read only. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "includeIssues": {
+      "title": "Watch listing issues",
+      "type": "boolean",
+      "description": "Include the open issues Crossly has found on your listings, most severe first.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "What to watch"
+    },
+    "issueTypes": {
+      "title": "Issue types",
+      "type": "array",
+      "description": "Only these types, for example sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live or platform_hidden. Empty means every type.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "includeFailedPublishes": {
+      "title": "Watch failed publishes",
+      "type": "boolean",
+      "description": "Include the publish, update, delist and relist tasks that failed recently.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "failedWithinHours": {
+      "title": "Failed within (hours)",
+      "type": "integer",
+      "description": "How far back to look for failed publishes. Match it to your schedule: 1 for an hourly run, 24 for a daily one.",
+      "editor": "number",
+      "default": 24,
+      "minimum": 1,
+      "maximum": 720
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only items of this marketplace, by its id as Crossly names it (lower case). Empty means all.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows.",
+      "editor": "number",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "notifyUrl": {
+      "title": "Notification URL",
+      "type": "string",
+      "description": "Optional. An https URL that receives a JSON POST with a short text summary: a Slack or Discord incoming webhook, or your own endpoint. Stored encrypted by Apify and never written to logs or output.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notification"
+    },
+    "notifyWhen": {
+      "title": "Notify",
+      "type": "string",
+      "description": "Only when something was found keeps a scheduled monitor quiet. Every run also sends an all-clear message.",
+      "editor": "select",
+      "enum": ["found", "always"],
+      "enumTitles": ["Only when something was found", "Every run"],
+      "default": "found"
+    }
+  },
+  "required": []
+}

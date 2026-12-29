@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Listing Health Monitor output",
+  "description": "One row per listing issue or failed publish, plus a summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Needs attention",
+      "description": "Listing issues and failed publishes, each with the reason and the suggested fix.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "How many were found, by type, and whether the notification was delivered.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
