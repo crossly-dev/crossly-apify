@@ -92,6 +92,9 @@ Only on a live run: it archives the matching items. A dry run, which is the defa
 **Can I undo an archive?**
 Archived items stay in Crossly and can be restored there. This Actor does not restore them.
 
+**What happens to an item's live listings?**
+Nothing. Archiving changes only the item's status in Crossly: it does not delist, end or edit a listing on any marketplace, and a listing of the item stays live. That is why **Only out of stock** is on by default. To take listings down, use the Crossly Delister Actor first.
+
 **What does "sold out for N days" mean?**
 No units available and no change to the item in Crossly for N days. Crossly does not keep a separate sold-out date on the item.
 

@@ -4,6 +4,9 @@
 //   GET    /v1/inventory       listInventory    page / limit list (filters: sku; status, quantityAvailable,
 //                                               updatedAt and labels are read from each item)
 //   DELETE /v1/inventory/{id}  deleteInventory  "Soft-archive an inventory item" (returns { ok })
+// Checked against Crossly's route (api-v1 routes/v1/write/inventory.ts): the DELETE only sets the item's status to
+// archived. It deletes nothing, it does not touch the item's listings (a live listing stays live), it honours the
+// Idempotency-Key, and POST /v1/inventory/bulk-restore undoes it.
 // This Actor never calls the bulk delete operation: it only archives.
 //
 // Every write goes through applyChanges (src/shared/writes.js): dry run by default, confirmChanges to apply,
@@ -88,7 +91,8 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: options.write.live ? ['inventory:write'] : ['inventory:read'] });
+    // Crossly compares scopes exactly: inventory:write does not include inventory:read, and the run reads the items.
+    await checkToken(client, { allOf: options.write.live ? ['inventory:read', 'inventory:write'] : ['inventory:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The SKUs are listed, nothing is looked up.');
   }
