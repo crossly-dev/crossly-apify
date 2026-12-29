@@ -137,6 +137,9 @@ export async function* planChanges({ webhooks, protectedPatterns = [] }, client)
         label,
         before: null,
         after,
+        // The url is not in `after` (it is a secret in itself), so name it here: two new webhooks with the same
+        // kind, events and name would otherwise share one Idempotency-Key and the second would be refused (422).
+        keyBody: { action: 'create_webhook', body },
         apply: async (key) => {
           const { data } = await client.write('POST', '/v1/webhooks', body, key);
           // data.secret is deliberately never read.

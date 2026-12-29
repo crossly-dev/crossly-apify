@@ -178,3 +178,19 @@ test('a rejected token stops the run with a clear message; helpers behave', asyn
   assert.equal(urlLabel('nonsense'), 'invalid-url');
   assert.ok(normalizeRow({ url: 'https://a.example.com/x', events: ['order.created'], enabled: 'yes' }).error);
 });
+
+test('two new webhooks that differ only by url get different Idempotency-Keys', async () => {
+  // Crossly answers 422 idempotency_key_reused when one key is sent with two bodies, so the second create would fail.
+  const fetchImpl = api([]);
+  const same = { kind: 'slack', events: ['order.created'] };
+  const io = fakeIo({ input: input([{ url: 'https://hooks.example.com/a', ...same }, { url: 'https://hooks.example.com/b', ...same }], LIVE), fetchImpl });
+  await run(io);
+  const posts = fetchImpl.writes().filter((c) => c.method === 'POST');
+  assert.deepEqual(posts.map((c) => c.body), [
+    { kind: 'slack', url: 'https://hooks.example.com/a', events: ['order.created'], eventDelivery: true },
+    { kind: 'slack', url: 'https://hooks.example.com/b', events: ['order.created'], eventDelivery: true },
+  ]);
+  assert.notEqual(posts[0].headers['Idempotency-Key'], posts[1].headers['Idempotency-Key']);
+  assert.deepEqual(io.rows.map((r) => r.result), ['changed', 'changed']);
+  assert.equal(io.everything().includes('hooks.example.com/a'), false);
+});
