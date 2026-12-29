@@ -21,7 +21,7 @@ It is built for sellers who buy postage somewhere else (a carrier website, a shi
 
 ## How to use it
 
-1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the `orders:read` and `orders:write` scopes. No account yet? [Create a free one](https://crossly.net/register).
+1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the `orders:read` and `orders:write` scopes (the narrower `fulfillment:write` works in place of `orders:write`). No account yet? [Create a free one](https://crossly.net/register).
 2. Open **Crossly Tracking Uploader** on Apify and paste the token into **Crossly token** (Apify stores it encrypted).
 3. Add your rows: paste a JSON list into **Rows**, CSV text into **CSV text**, or give the id of a dataset in **Dataset id**. Each row needs the Crossly order id, the tracking number and the carrier.
 4. Start the run. It is a dry run: read the result table and check every row.
@@ -81,7 +81,7 @@ The Actor itself is free: there is no per-result or monthly Actor fee. You pay o
 ## FAQ
 
 **Does it change anything in my Crossly account?**
-Yes, but only when you turn Dry run off and tick Confirm changes. Each upload sets the tracking number and carrier on one order and marks it shipped. Crossly then sends the tracking number to the marketplace the order came from, so the buyer sees it on their order. It cannot be unsent from here: check the dry run first. Nothing is deleted.
+Yes, but only when you turn Dry run off and tick Confirm changes. Each upload sets the tracking number and carrier on one order, marks it shipped and records the parcel on the order (the same as typing a tracking number in Crossly, so your shipped webhooks and automations fire once). Crossly then sends the tracking number to the marketplace the order came from, so the buyer sees it on their order; that hand-over runs in the background and the row's note carries its job id. An order Crossly recorded without a marketplace order (a manual sale) is only updated in Crossly. It cannot be unsent from here: check the dry run first. Nothing is deleted.
 
 **Does it output buyer personal data?**
 No. Result rows hold the order id, the tracking number, the carrier and the order status. The Actor does not read or output a buyer email, phone number or street address.

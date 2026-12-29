@@ -99,7 +99,9 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: [options.write.live ? 'orders:write' : 'orders:read'] });
+    // Checked against Crossly's routes: reading an order is orders:read (exactly: a write scope does not include it),
+    // and the tracking upload takes orders:write or the narrower fulfillment:write.
+    await checkToken(client, { allOf: ['orders:read'], anyOf: options.write.live ? ['orders:write', 'fulfillment:write'] : [] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The rows are checked, the orders are not read.');
   }

@@ -114,3 +114,20 @@ test('more than 1000 rows are refused', async () => {
   const many = Array.from({ length: 1001 }, () => rows[0]);
   await assert.rejects(run(fakeIo({ input: { rows: many } })), /Too many rows/);
 });
+
+test('fulfillment:write is enough to upload (with orders:read); a token with neither write scope is refused', async () => {
+  const withScopes = (scopes) =>
+    routeFetch((call) => {
+      if (call.path === '/v1/me') return { body: { userId: 'u1', scopes } };
+      if (call.method === 'GET') return { body: open };
+      return { body: { jobId: 'job-1' } };
+    });
+  const ok = withScopes(['orders:read', 'fulfillment:write']);
+  const io = fakeIo({ input: { crosslyToken: TEST_TOKEN, dryRun: false, confirmChanges: true, rows }, fetchImpl: ok });
+  await run(io);
+  const sent = ok.writes();
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].path, `/v1/orders/${ID1}/tracking`);
+  assert.deepEqual(sent[0].body, { trackingNumber: '940011189922', carrier: 'USPS' });
+  await assert.rejects(run(fakeIo({ input: { crosslyToken: TEST_TOKEN, dryRun: false, confirmChanges: true, rows }, fetchImpl: withScopes(['orders:read']) })), /needs one of these scopes: orders:write, fulfillment:write/);
+});
