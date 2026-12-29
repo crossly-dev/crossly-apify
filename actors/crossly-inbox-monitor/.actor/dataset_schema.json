@@ -1,0 +1,166 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "description": "offer or conversation.",
+        "enum": [
+          "offer",
+          "conversation"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the offer or conversation."
+      },
+      "platform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Marketplace id."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The listing's title (offer) or the conversation's subject."
+      },
+      "buyerUsername": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The buyer's username (conversations)."
+      },
+      "amount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The offered amount."
+      },
+      "counterAmount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Your counter-offer, when there is one."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Offer status (open, accepted, declined, expired, countered) or conversation status."
+      },
+      "receivedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the buyer made the offer, or since when the conversation has waited for a reply."
+      },
+      "hoursWaiting": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Hours since then, at the time of the run."
+      },
+      "expiresAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the offer expires."
+      },
+      "hoursToExpiry": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Hours until the offer expires (negative when it already has)."
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Link to the conversation, when Crossly has one."
+      },
+      "listingId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the listing concerned."
+      },
+      "orderId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the order a conversation is about."
+      }
+    },
+    "required": [
+      "kind",
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Needs attention",
+      "description": "Open offers and conversations waiting for a reply.",
+      "transformation": {
+        "fields": [
+          "kind",
+          "platform",
+          "title",
+          "buyerUsername",
+          "amount",
+          "status",
+          "hoursWaiting",
+          "hoursToExpiry",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "kind": {
+            "label": "Kind"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "title": {
+            "label": "About"
+          },
+          "buyerUsername": {
+            "label": "Buyer"
+          },
+          "amount": {
+            "label": "Offer"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "hoursWaiting": {
+            "label": "Hours waiting"
+          },
+          "hoursToExpiry": {
+            "label": "Hours left"
+          },
+          "url": {
+            "label": "Link"
+          }
+        }
+      }
+    }
+  }
+}

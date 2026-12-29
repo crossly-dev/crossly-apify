@@ -1,0 +1,89 @@
+{
+  "title": "Crossly Offers & Messages Monitor input",
+  "description": "List the buyer offers that are still open and the conversations waiting for your reply, and optionally send a notification. Read only. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inbox:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "includeOffers": {
+      "title": "Watch offers",
+      "type": "boolean",
+      "description": "Include buyer offers on your listings.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "What to watch"
+    },
+    "includeConversations": {
+      "title": "Watch conversations",
+      "type": "boolean",
+      "description": "Include buyer conversations that are waiting for your reply.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "offerStatuses": {
+      "title": "Offer statuses",
+      "type": "array",
+      "description": "Which offers to list: open, accepted, declined, expired, countered. Empty means open only.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "daysBack": {
+      "title": "Offers from the last days",
+      "type": "integer",
+      "description": "Look at offers recorded in this many days.",
+      "editor": "number",
+      "default": 14,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "minHoursWaiting": {
+      "title": "Waiting at least (hours)",
+      "type": "integer",
+      "description": "Only items that have waited at least this long. 0 lists everything; 12 or 24 turns the monitor into an alert for what you missed.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 8760
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only items of this marketplace, by its id as Crossly names it (lower case). Empty means all.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows.",
+      "editor": "number",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "notifyUrl": {
+      "title": "Notification URL",
+      "type": "string",
+      "description": "Optional. An https URL that receives a JSON POST with a short text summary: a Slack or Discord incoming webhook, or your own endpoint. Stored encrypted by Apify and never written to logs or output.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notification"
+    },
+    "notifyWhen": {
+      "title": "Notify",
+      "type": "string",
+      "description": "Only when something was found keeps a scheduled monitor quiet. Every run also sends an all-clear message.",
+      "editor": "select",
+      "enum": ["found", "always"],
+      "enumTitles": ["Only when something was found", "Every run"],
+      "default": "found"
+    }
+  },
+  "required": []
+}

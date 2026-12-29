@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Offers & Messages Monitor output",
+  "description": "One row per open offer or waiting conversation, plus a summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Needs attention",
+      "description": "Open offers and conversations waiting for a reply, with how long each has waited.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "How many were found, your inbox counts, and whether the notification was delivered.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
