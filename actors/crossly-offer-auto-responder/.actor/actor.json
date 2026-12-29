@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-offer-auto-responder",
+  "title": "Crossly Offer Auto Responder",
+  "description": "Answer open buyer offers by rule: accept at or above X% of the price, counter at Y%, decline below Z%, never below your offer floor. Dry run by default, a cap per run. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

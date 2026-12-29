@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Offer Auto Responder",
+  "seoTitle": "Crossly Offer Auto Responder: Rules for Offers",
+  "seoDescription": "Answer buyer offers by rule: accept at or above a percent of price, counter at another, decline below a floor. Dry run first, never below your floor.",
+  "description": "Answer open buyer offers by rule: accept at or above X% of the price, counter at Y%, decline below Z%, never below your offer floor. Dry run by default, a cap per run. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}

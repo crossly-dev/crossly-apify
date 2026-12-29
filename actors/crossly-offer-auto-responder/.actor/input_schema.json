@@ -1,0 +1,92 @@
+{
+  "title": "Crossly Offer Auto Responder input",
+  "description": "Answers your open offers by rule. A run is a dry run until you turn Dry run off and tick Confirm changes. Accepting an offer completes a sale at that price.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inbox:read and inbox:write scopes. Stored encrypted by Apify. Optional only in a dry run, which then uses sample offers.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "acceptAtOrAbovePercent": {
+      "title": "Accept at or above (% of price)",
+      "type": "integer",
+      "description": "Accept an open offer that is at least this percent of the listing price. Accepting completes a sale at that price. Leave empty to never accept.",
+      "editor": "number",
+      "prefill": 90,
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Rules"
+    },
+    "counterAtPercent": {
+      "title": "Counter at (% of price)",
+      "type": "integer",
+      "description": "Counter offers that are not accepted or declined at this percent of the listing price. Raised to your offer floor when that is higher. Leave empty to never counter.",
+      "editor": "number",
+      "prefill": 85,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "declineBelowPercent": {
+      "title": "Decline below (% of price)",
+      "type": "integer",
+      "description": "Decline an open offer below this percent of the listing price. Needs \"Allow deletions\". Leave empty to never decline.",
+      "editor": "number",
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only answer offers on this marketplace id, for example ebay. Leave empty for all.",
+      "editor": "textfield",
+      "sectionCaption": "Scope"
+    },
+    "maxOffersToScan": {
+      "title": "Maximum offers to read",
+      "type": "integer",
+      "description": "The most offers read per run. Only open offers are answered.",
+      "editor": "number",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run act on your Crossly account. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum offers answered",
+      "type": "integer",
+      "description": "The most offers answered one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "allowDelete": {
+      "title": "Allow deletions (declining)",
+      "type": "boolean",
+      "description": "Declining ends an offer, so it is off by default. Without it, offers below the decline percent are reported as skipped.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}
