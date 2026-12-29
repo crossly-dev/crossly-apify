@@ -99,7 +99,13 @@ The Actor itself is free: there is no per-result or monthly Actor fee. You pay o
 Only on a live run, and only by creating items. A dry run, the default, changes nothing.
 
 **Why does a line say the SKU already exists?**
-An item with that SKU is already in your inventory. The line is left alone; this Actor does not update existing items.
+An item with that SKU is already in your inventory (archived items count too). The line is left alone; this Actor does not update existing items.
+
+**What if a line has no SKU?**
+It is created, and it is created again if you run the same file a second time: without a SKU there is nothing to recognise it by. Give every line a SKU if you plan to re-run a file.
+
+**Does a new item count toward my plan?**
+Yes. Each created item counts toward your Crossly plan's monthly item limit; when the limit is reached Crossly refuses the next item and the run stops with the reason. Creating an item lists nothing on a marketplace.
 
 **How big can the file be?**
 Up to 5 MB and 5,000 lines per run. A live run creates at most **Maximum changes** items, so import big files in batches.

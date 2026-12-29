@@ -145,7 +145,8 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: options.write.live ? ['inventory:write'] : ['inventory:read'] });
+    // Crossly compares scopes exactly: inventory:write does not include inventory:read, which the SKU check needs.
+    await checkToken(client, { allOf: options.write.live ? ['inventory:read', 'inventory:write'] : ['inventory:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The rows are checked, existing SKUs are not looked up.');
   }
