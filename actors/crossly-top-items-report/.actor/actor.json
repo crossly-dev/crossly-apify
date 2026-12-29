@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-top-items-report",
+  "title": "Crossly Top Items Report",
+  "description": "Rank the items you sold from your Crossly account: best and worst performers by revenue, by margin and by days to sell, for any period. Sales of the same item are added up. Read only. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

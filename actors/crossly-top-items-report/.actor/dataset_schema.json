@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "lens": { "type": "string", "description": "What the ranking is by: revenue, margin or speed." },
+      "side": { "type": "string", "description": "best or worst." },
+      "rank": { "type": "number", "description": "Position in this list, starting at 1." },
+      "value": { "type": "number", "description": "The ranked number: revenue, margin percent or average days to sell." },
+      "itemKey": { "type": "string", "description": "Crossly inventory item id, or title and SKU when the sale has no item." },
+      "title": { "type": ["string", "null"], "description": "Item title." },
+      "brand": { "type": ["string", "null"], "description": "Item brand." },
+      "sku": { "type": ["string", "null"], "description": "Item SKU." },
+      "platforms": { "type": "array", "items": { "type": "string" }, "description": "Marketplace ids the item sold on." },
+      "unitsSold": { "type": "number", "description": "Sales of this item in the period." },
+      "revenue": { "type": "number", "description": "Total sale price, in your currency's main unit." },
+      "netProfit": { "type": "number", "description": "Total net profit." },
+      "marginPct": { "type": ["number", "null"], "description": "Net profit as a percentage of revenue." },
+      "avgDaysToSell": { "type": ["number", "null"], "description": "Average days from listing to sale." },
+      "costKnown": { "type": "boolean", "description": "False when a sale has no cost entered. Such items are left out of the margin ranking." },
+      "lastSoldAt": { "type": ["string", "null"], "description": "Most recent sale (ISO 8601)." }
+    },
+    "required": ["lens", "side", "rank"]
+  },
+  "views": {
+    "overview": {
+      "title": "Top items",
+      "description": "Best and worst items for each ranking.",
+      "transformation": {
+        "fields": ["lens", "side", "rank", "title", "unitsSold", "revenue", "netProfit", "marginPct", "avgDaysToSell"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "lens": { "label": "Ranking" },
+          "side": { "label": "Side" },
+          "rank": { "label": "#" },
+          "title": { "label": "Item" },
+          "unitsSold": { "label": "Sold" },
+          "revenue": { "label": "Revenue" },
+          "netProfit": { "label": "Net profit" },
+          "marginPct": { "label": "Margin %" },
+          "avgDaysToSell": { "label": "Avg days to sell" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Crossly Top Items Report input",
+  "description": "Ranks the items you sold: best and worst by revenue, by margin and by speed of sale, for a period. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Rank sales from the last this many days. Ignored when Since is set. Default 90.",
+      "editor": "number",
+      "default": 90,
+      "prefill": 90,
+      "minimum": 1,
+      "maximum": 3650,
+      "sectionCaption": "Period"
+    },
+    "since": {
+      "title": "Since",
+      "type": "string",
+      "description": "Rank sales from this date on, for example 2026-10-01. Overrides Days back.",
+      "editor": "textfield"
+    },
+    "topN": {
+      "title": "Items per list",
+      "type": "integer",
+      "description": "How many items to list for each of the three rankings and each side.",
+      "editor": "number",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Options"
+    },
+    "sides": {
+      "title": "Best, worst or both",
+      "type": "string",
+      "description": "Which end of each ranking to list.",
+      "editor": "select",
+      "enum": ["both", "best", "worst"],
+      "enumTitles": ["Best and worst", "Best only", "Worst only"],
+      "default": "both"
+    },
+    "maxSales": {
+      "title": "Maximum sales to read",
+      "type": "integer",
+      "description": "Safety limit on how many sales are read, newest first. The summary says when the limit cut the period short.",
+      "editor": "number",
+      "default": 5000,
+      "minimum": 1,
+      "maximum": 50000
+    }
+  },
+  "required": []
+}
