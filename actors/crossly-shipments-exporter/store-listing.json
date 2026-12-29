@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Shipments Exporter",
+  "seoTitle": "Crossly Shipments Exporter: Tracking per Order",
+  "seoDescription": "Export shipments and tracking per order for a date range: carrier, tracking number, status, ship and delivery dates, label cost. No buyer contact data.",
+  "description": "Export shipments and tracking for any date range: carrier, tracking number, carrier status, ship and delivery dates, label cost and destination city, region and country. Never buyer email, phone or street. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "AUTOMATION"
+  ]
+}

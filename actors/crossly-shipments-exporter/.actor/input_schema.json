@@ -1,0 +1,76 @@
+{
+  "title": "Crossly Shipments Exporter input",
+  "description": "Exports shipments and tracking per order for a date range from your Crossly account. Without a token the run writes a sample row, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "since": {
+      "title": "From date",
+      "type": "string",
+      "description": "Only orders whose chosen date is on or after this date, for example 2026-12-01 or 2026-12-01T08:00:00Z. Overrides Days back.",
+      "editor": "textfield",
+      "sectionCaption": "Date range"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Only orders from the last this many days. Leave empty (with From date empty) for all orders.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "until": {
+      "title": "Until date",
+      "type": "string",
+      "description": "Only orders whose chosen date is on or before this date. Empty means up to now.",
+      "editor": "textfield"
+    },
+    "dateField": {
+      "title": "Date to filter on",
+      "type": "string",
+      "description": "shippedAt (the default) filters on the ship date, createdAt on the order date.",
+      "editor": "select",
+      "enum": ["shippedAt", "createdAt"],
+      "enumTitles": ["Ship date", "Order date"],
+      "default": "shippedAt"
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only orders from this marketplace id. Empty means all.",
+      "editor": "textfield",
+      "sectionCaption": "Options"
+    },
+    "includeParcels": {
+      "title": "Every parcel",
+      "type": "boolean",
+      "description": "An order can ship in several boxes. Turn this on to get one row per parcel (one extra call per order). Off gives one row per order with its main parcel.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "onlyWithTracking": {
+      "title": "Only orders that shipped",
+      "type": "boolean",
+      "description": "Skip orders that have neither a tracking number nor a ship date.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

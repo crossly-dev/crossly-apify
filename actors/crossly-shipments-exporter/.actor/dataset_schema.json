@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "orderId": { "type": "string", "description": "Crossly order id." },
+      "orderNumber": { "type": ["string", "null"], "description": "Crossly's readable order number, when the order has one." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id the order came from." },
+      "orderStatus": { "type": ["string", "null"], "description": "Order status." },
+      "itemTitle": { "type": ["string", "null"], "description": "Title of the item sold." },
+      "sku": { "type": ["string", "null"], "description": "SKU of the item sold." },
+      "parcel": { "type": "number", "description": "Parcel number within the order, starting at 1." },
+      "parcels": { "type": "number", "description": "How many parcels the order has (1 unless Every parcel is on)." },
+      "carrier": { "type": ["string", "null"], "description": "Carrier." },
+      "service": { "type": ["string", "null"], "description": "Carrier service." },
+      "trackingNumber": { "type": ["string", "null"], "description": "Tracking number." },
+      "carrierStatus": { "type": ["string", "null"], "description": "Latest status the carrier reported." },
+      "shippedAt": { "type": ["string", "null"], "description": "When it shipped (ISO 8601)." },
+      "estimatedDelivery": { "type": ["string", "null"], "description": "Estimated delivery date." },
+      "deliveredAt": { "type": ["string", "null"], "description": "When it was delivered (ISO 8601)." },
+      "labelCost": { "type": ["number", "null"], "description": "What the label cost, in the main currency unit." },
+      "voided": { "type": "boolean", "description": "The parcel's label was voided." },
+      "trackingSubmittedAt": { "type": ["string", "null"], "description": "When the tracking was sent on to the marketplace order." },
+      "trackingSubmitStatus": { "type": ["string", "null"], "description": "Outcome of sending the tracking on, when Crossly reports one." },
+      "shipToCity": { "type": ["string", "null"], "description": "Destination city. No street, name, email or phone is ever output." },
+      "shipToRegion": { "type": ["string", "null"], "description": "Destination state or region." },
+      "shipToCountry": { "type": ["string", "null"], "description": "Destination country." }
+    },
+    "required": ["orderId"]
+  },
+  "views": {
+    "overview": {
+      "title": "Shipments",
+      "description": "One row per order, or per parcel when Every parcel is on.",
+      "transformation": { "fields": ["shippedAt", "orderNumber", "platform", "itemTitle", "carrier", "trackingNumber", "carrierStatus", "deliveredAt", "labelCost", "parcel", "shipToCity", "shipToRegion", "shipToCountry"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "shippedAt": { "label": "Shipped" },
+          "orderNumber": { "label": "Order" },
+          "platform": { "label": "Marketplace" },
+          "itemTitle": { "label": "Item" },
+          "carrier": { "label": "Carrier" },
+          "trackingNumber": { "label": "Tracking" },
+          "carrierStatus": { "label": "Carrier status" },
+          "deliveredAt": { "label": "Delivered" },
+          "labelCost": { "label": "Label cost" },
+          "parcel": { "label": "Parcel" },
+          "shipToCity": { "label": "City" },
+          "shipToRegion": { "label": "Region" },
+          "shipToCountry": { "label": "Country" }
+        }
+      }
+    }
+  }
+}
