@@ -1,0 +1,65 @@
+{
+  "title": "Crossly Customers Exporter input",
+  "description": "Reads your buyers (customers) and writes one row per buyer. Read only. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the customers:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "search": {
+      "title": "Search",
+      "type": "string",
+      "description": "Only buyers whose username contains this text. Leave empty for all.",
+      "editor": "textfield",
+      "sectionCaption": "What to export"
+    },
+    "minOrders": {
+      "title": "Minimum orders",
+      "type": "integer",
+      "description": "Only buyers with at least this many orders.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "minTotalSpent": {
+      "title": "Minimum total spent",
+      "type": "number",
+      "description": "Only buyers who spent at least this much in total (the number Crossly reports as total spent).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "includeOrderStats": {
+      "title": "Add order dates and repeat-buyer flag",
+      "type": "boolean",
+      "description": "Look up each buyer once to add first and last order date, days since last order, average order value, repeat buyer, returns, cancellations and offers. One extra call per buyer.",
+      "editor": "checkbox",
+      "default": false,
+      "sectionCaption": "Options"
+    },
+    "maxStatsLookups": {
+      "title": "Maximum order lookups",
+      "type": "integer",
+      "description": "The most buyers looked up for order stats in one run. Buyers beyond it have empty stats fields.",
+      "editor": "number",
+      "default": 200,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many buyers are written. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

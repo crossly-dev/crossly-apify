@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Customers Exporter",
+  "seoTitle": "Crossly Customers Exporter: Buyers and Totals",
+  "seoDescription": "Export your buyers with order counts, totals and optional first and last order dates to a dataset. Marketplace usernames only, no email, phone or address.",
+  "description": "Export the buyers you sold to: marketplace username, marketplaces, order count, total spent, rating and optional first and last order. No email, phone or address. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "BUSINESS"
+  ]
+}

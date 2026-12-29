@@ -1,0 +1,179 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "handle": {
+        "type": "string",
+        "description": "The buyer's marketplace username (lower case). Not a real name."
+      },
+      "platforms": {
+        "type": "array",
+        "description": "Marketplace ids the buyer bought on."
+      },
+      "totalOrders": {
+        "type": "number",
+        "description": "Orders from this buyer."
+      },
+      "totalSpent": {
+        "type": "number",
+        "description": "Total spent, as Crossly reports it."
+      },
+      "ratingValue": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The buyer's best rating on any marketplace, when known."
+      },
+      "ratingCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "How many ratings that is based on."
+      },
+      "ratingPlatform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The marketplace the rating is from."
+      },
+      "firstOrderAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First order date (only with order stats)."
+      },
+      "lastOrderAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Last order date (only with order stats)."
+      },
+      "daysSinceLastOrder": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Days since the last order (only with order stats)."
+      },
+      "avgOrderValue": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Average order value (only with order stats)."
+      },
+      "repeatBuyer": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True when the buyer ordered more than once (only with order stats)."
+      },
+      "returnsCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Returns (only with order stats)."
+      },
+      "cancelledCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Cancelled orders (only with order stats)."
+      },
+      "offersCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Offers the buyer made (only with order stats)."
+      }
+    },
+    "required": [
+      "handle"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Customers",
+      "description": "One row per buyer.",
+      "transformation": {
+        "fields": [
+          "handle",
+          "platforms",
+          "totalOrders",
+          "totalSpent",
+          "ratingValue",
+          "ratingCount",
+          "ratingPlatform",
+          "firstOrderAt",
+          "lastOrderAt",
+          "daysSinceLastOrder",
+          "avgOrderValue",
+          "repeatBuyer",
+          "returnsCount",
+          "cancelledCount",
+          "offersCount"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "handle": {
+            "label": "Username"
+          },
+          "platforms": {
+            "label": "Marketplaces"
+          },
+          "totalOrders": {
+            "label": "Orders"
+          },
+          "totalSpent": {
+            "label": "Total spent"
+          },
+          "ratingValue": {
+            "label": "Rating"
+          },
+          "ratingCount": {
+            "label": "Ratings"
+          },
+          "ratingPlatform": {
+            "label": "Rating on"
+          },
+          "firstOrderAt": {
+            "label": "First order"
+          },
+          "lastOrderAt": {
+            "label": "Last order"
+          },
+          "daysSinceLastOrder": {
+            "label": "Days since"
+          },
+          "avgOrderValue": {
+            "label": "Avg order"
+          },
+          "repeatBuyer": {
+            "label": "Repeat"
+          },
+          "returnsCount": {
+            "label": "Returns"
+          },
+          "cancelledCount": {
+            "label": "Cancelled"
+          },
+          "offersCount": {
+            "label": "Offers"
+          }
+        }
+      }
+    }
+  }
+}
