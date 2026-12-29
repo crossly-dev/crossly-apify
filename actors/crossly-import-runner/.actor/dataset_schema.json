@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": { "type": "string", "enum": ["start_import", "follow_import"], "description": "start_import: an import this run starts. follow_import: an existing job that was followed." },
+      "targetType": { "type": "string", "description": "Always import_job." },
+      "targetId": { "type": ["string", "null"], "description": "The import job id, when it is known." },
+      "label": { "type": ["string", "null"], "description": "The marketplace id." },
+      "before": { "description": "The latest earlier import of that marketplace: job id, status and counts, or null." },
+      "after": { "description": "A dry run: what the start would do. After a start: the job id, status and counts of found, imported, skipped and failed listings." },
+      "result": {
+        "type": "string",
+        "enum": ["changed", "would_change", "unchanged", "skipped", "failed"],
+        "description": "changed: the import was started (see note for how it ended). would_change: a dry run. unchanged: a followed job. skipped: over the limit. failed: the import failed, was cancelled or could not start."
+      },
+      "error": { "type": ["string", "null"], "description": "Why it failed." },
+      "note": { "type": ["string", "null"], "description": "How the import ended, or other detail." }
+    },
+    "required": ["action", "result"]
+  },
+  "views": {
+    "overview": {
+      "title": "Imports",
+      "description": "One row per import.",
+      "transformation": { "fields": ["result", "action", "label", "targetId", "before", "after", "error", "note"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": { "label": "Result" },
+          "action": { "label": "Action" },
+          "label": { "label": "Marketplace" },
+          "targetId": { "label": "Job id" },
+          "before": { "label": "Previous import" },
+          "after": { "label": "Outcome" },
+          "error": { "label": "Error" },
+          "note": { "label": "Note" }
+        }
+      }
+    }
+  }
+}

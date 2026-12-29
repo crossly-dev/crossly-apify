@@ -1,0 +1,72 @@
+{
+  "title": "Crossly Import Runner input",
+  "description": "Starts an import of your existing listings from a marketplace you have connected in Crossly, and follows it to the end. A run is a dry run until you turn Dry run off and tick Confirm changes. Importing publishes, edits and delists nothing on the marketplace.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read scope, plus inventory:write to start an import. Stored encrypted by Apify. Optional only in a dry run, which then runs offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "platforms": {
+      "title": "Marketplaces to import from",
+      "type": "array",
+      "description": "The id of each marketplace as Crossly shows it, lowercase, for example ebay. The marketplace must already be connected in Crossly. Up to 5; they run one after another.",
+      "editor": "stringList",
+      "items": { "type": "string" },
+      "prefill": ["ebay"],
+      "sectionCaption": "What to import"
+    },
+    "sites": {
+      "title": "Country sites (optional)",
+      "type": "array",
+      "description": "Only for a marketplace that lists the same item on several country sites: the site ids to import, for example EBAY_GB. Leave empty to import every site. Needs exactly one marketplace above.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "jobId": {
+      "title": "Follow an existing import",
+      "type": "string",
+      "description": "The id of an import job to follow instead of starting a new one, for example the one a previous run reported as still running. Read-only.",
+      "editor": "textfield"
+    },
+    "waitMinutes": {
+      "title": "Wait up to (minutes)",
+      "type": "integer",
+      "description": "How long the run follows the import before it ends. The import keeps running in Crossly either way. 0 starts it and does not wait.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 360
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): show the latest import of each marketplace and what a start would do, and start nothing. Turn it off and tick Confirm changes to start the import.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run start imports. Without it nothing is started.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum imports",
+      "type": "integer",
+      "description": "The most imports one run may start. The default of 1 starts only the first marketplace of the list; raise it to import several in one run.",
+      "editor": "number",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 5
+    }
+  },
+  "required": []
+}
