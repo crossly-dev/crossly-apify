@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Listing Bulk Editor",
+  "seoTitle": "Crossly Listing Bulk Editor: Update Listings",
+  "seoDescription": "Update many Crossly listings from dataset rows: title, price, tags, quantity and more. Before and after for every row, dry run by default. Free Actor.",
+  "description": "Update listings from rows (listing id or SKU plus the fields to change). Every row is previewed with before and after, dry run by default. A confirmed run pushes the change to live listings. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "INTEGRATIONS"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Crossly Listing Bulk Editor input",
+  "description": "Applies field changes from rows to your listings. A run is a dry run until you turn Dry run off and tick Confirm changes. A confirmed run saves the change and Crossly pushes it to the live marketplace listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scope. Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "rows": {
+      "title": "Rows",
+      "type": "array",
+      "description": "A JSON array. Each row names a listing with listingId (or id) or sku, and the fields to change: title, description, price, condition, brand, quantity, tags, addTags, removeTags, colors, cogs, or platform with platformPrice. Or pass the API shape in \"fields\".",
+      "editor": "json",
+      "prefill": [
+        {
+          "listingId": "00000000-0000-4000-8000-000000000001",
+          "price": 19.99,
+          "addTags": [
+            "sale"
+          ]
+        }
+      ],
+      "sectionCaption": "What to change"
+    },
+    "datasetId": {
+      "title": "Dataset of rows",
+      "type": "string",
+      "description": "An Apify dataset id whose rows have the same shape as Rows. Read after the pasted rows.",
+      "editor": "textfield"
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your Crossly data: a confirmed run changes live listings. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "allowDelete": {
+      "title": "Allow deletions",
+      "type": "boolean",
+      "description": "Not used by this Actor: it never ends or discards anything. Kept so every Crossly write Actor has the same safety switches.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}
