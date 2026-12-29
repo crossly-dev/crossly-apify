@@ -1,0 +1,66 @@
+{
+  "title": "Crossly Order Status Updater input",
+  "description": "Give order ids with a new status and/or a private note (a list or a dataset). A run is a dry run until you turn Dry run off and tick Confirm changes. Without a token the prefilled rows get an offline check.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope, and orders:write to apply changes. Stored encrypted by Apify. Optional only in a dry run, which then checks the rows offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "rows": {
+      "title": "Rows",
+      "type": "array",
+      "description": "A JSON array of objects with orderId (the Crossly order id) and a status (needs_fulfillment, label_purchased, shipped, in_transit, delivered, completed or disputed) and/or a note. Can be combined with a dataset.",
+      "editor": "json",
+      "prefill": [
+        { "orderId": "00000000-0000-4000-8000-000000000001", "status": "delivered", "note": "Left at the front desk" }
+      ],
+      "sectionCaption": "What to change"
+    },
+    "datasetId": {
+      "title": "Dataset id",
+      "type": "string",
+      "description": "Optional. The id of an Apify dataset whose items have orderId and status and/or note fields.",
+      "editor": "textfield"
+    },
+    "noteMode": {
+      "title": "Note mode",
+      "type": "string",
+      "description": "append (the default) adds the note on a new line under the order's existing note and skips it when it is already there. replace overwrites the existing note.",
+      "editor": "select",
+      "enum": ["append", "replace"],
+      "enumTitles": ["Append to the existing note", "Replace the existing note"],
+      "default": "append"
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would change, change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your orders in Crossly. A status change can also be passed on to the marketplace order. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most orders one run may change. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    }
+  },
+  "required": []
+}
