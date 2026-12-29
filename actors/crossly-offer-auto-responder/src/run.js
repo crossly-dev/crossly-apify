@@ -1,6 +1,19 @@
 // Crossly Offer Auto Responder. Answers the open offers on the seller's listings by rule: accept at or above X% of
 // the listing price, counter at Y% of it, decline below Z%. Never accepts or counters below the listing's offer
 // floor. Accepting an offer completes a sale at that price. Buyer personal data is never read into a row.
+//
+// NOT VERIFIED, DO NOT PUBLISH (checked against Crossly's route code on 2026-12-29). The read and the write below
+// are about two different kinds of offer, so a live run cannot answer anything:
+//   - GET /v1/offers/received lists offers buyers made on the marketplaces (table cross_platform_offers; api-v1
+//     routes/v1/read/offers.ts, api-engage services/offers/received-read.ts). Its ids are that table's ids.
+//   - POST /v1/offers/{id}/respond looks the id up among the offers made on the seller's own Crossly shop only
+//     (table crossly_offers, status `pending`; api-v1 routes/v1/write/offers.ts) and answers 404 for any other id.
+// A marketplace offer is answered through its conversation: POST /v1/inbox/{conversationId}/offer or
+// POST /v1/inbox/conversations/{conversationId}/offer-action, body { action, counterAmount } with counterAmount in
+// the listing currency (not cents), scope inbox:write. GET /v1/offers/received carries no conversation id, so this
+// Actor has to be rebuilt on the conversation list before it can go public. Crossly-shop offers are listed by
+// GET /v1/offers?status=pending ({ offers: [{ id, amountCents, listedTotalCents, items, expiresAt }] }).
+//
 // Crossly operations used (each one exists in https://crossly.net/openapi/seller.json):
 //   GET  /v1/me                        getMe               token and scope check
 //   GET  /v1/offers/received           listOfferReceived   the offers to answer (page, limit, platform)
