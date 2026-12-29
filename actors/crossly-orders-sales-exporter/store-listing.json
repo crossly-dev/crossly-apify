@@ -1,0 +1,7 @@
+{
+  "title": "Crossly Orders & Sales Exporter",
+  "seoTitle": "Crossly Orders & Sales Exporter: Fees and Profit",
+  "seoDescription": "Export Crossly sales and orders for any date range with fees, shipping, cost of goods and net profit per row. Ready for bookkeeping in CSV or Excel.",
+  "description": "Export the sales and orders of any date range from Crossly to an Apify dataset, with marketplace fees, shipping, tax, cost of goods, refunds and net profit on every row, plus totals. Made for bookkeeping and month-end reports. Read only. No Actor fee, you pay only Apify platform usage.",
+  "categories": ["ECOMMERCE", "BUSINESS", "INTEGRATIONS"]
+}

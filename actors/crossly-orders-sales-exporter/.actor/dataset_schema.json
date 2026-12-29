@@ -1,0 +1,355 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "description": "sale or order.",
+        "enum": [
+          "sale",
+          "order"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the sale or order."
+      },
+      "date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When Crossly recorded the sale, or when the order was created."
+      },
+      "platform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Marketplace id."
+      },
+      "orderId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the order (on a sale: the order it belongs to)."
+      },
+      "orderNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Readable order number, for orders that have one."
+      },
+      "platformOrderId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The marketplace's own order id."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Order status; for a sale its kind, or cancelled."
+      },
+      "channel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Business channel of an order, for example retail or wholesale."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU that sold."
+      },
+      "itemTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Title of what sold."
+      },
+      "quantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units (orders only)."
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Currency of the sale (sales only)."
+      },
+      "salePrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "What the item sold for."
+      },
+      "platformFee": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Marketplace fee."
+      },
+      "feeSource": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "exact = the fee the marketplace charged; estimated otherwise."
+      },
+      "shippingCharged": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Shipping the buyer paid."
+      },
+      "shippingCost": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "What shipping cost you (on an order: the label cost)."
+      },
+      "taxCollected": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Sales tax collected."
+      },
+      "costOfGoods": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "What the item cost you."
+      },
+      "refunded": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Amount refunded."
+      },
+      "netProfit": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Net profit as Crossly calculates it (sales only)."
+      },
+      "detailsPending": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True while the sale's price and buyer have not loaded yet: money is null until then."
+      },
+      "cancelledAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When it was cancelled, if it was."
+      },
+      "shippedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the order shipped."
+      },
+      "deliveredAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the order was delivered."
+      },
+      "carrier": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Carrier."
+      },
+      "trackingNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Tracking number."
+      },
+      "buyerUsername": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Buyer's username, only when asked for."
+      },
+      "listingId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the listing that sold."
+      },
+      "inventoryItemId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the inventory item that sold."
+      }
+    },
+    "required": [
+      "recordType",
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Money",
+      "description": "One row per sale or order, with the money columns.",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "date",
+          "platform",
+          "itemTitle",
+          "sku",
+          "salePrice",
+          "platformFee",
+          "shippingCharged",
+          "shippingCost",
+          "costOfGoods",
+          "refunded",
+          "netProfit",
+          "status"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": {
+            "label": "Type"
+          },
+          "date": {
+            "label": "Date"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "itemTitle": {
+            "label": "Item"
+          },
+          "sku": {
+            "label": "SKU"
+          },
+          "salePrice": {
+            "label": "Sale price"
+          },
+          "platformFee": {
+            "label": "Fee"
+          },
+          "shippingCharged": {
+            "label": "Shipping charged"
+          },
+          "shippingCost": {
+            "label": "Shipping cost"
+          },
+          "costOfGoods": {
+            "label": "Cost of goods"
+          },
+          "refunded": {
+            "label": "Refunded"
+          },
+          "netProfit": {
+            "label": "Net profit"
+          },
+          "status": {
+            "label": "Status"
+          }
+        }
+      }
+    },
+    "fulfilment": {
+      "title": "Fulfilment",
+      "description": "Order status and tracking.",
+      "transformation": {
+        "fields": [
+          "date",
+          "platform",
+          "orderNumber",
+          "platformOrderId",
+          "status",
+          "itemTitle",
+          "sku",
+          "quantity",
+          "carrier",
+          "trackingNumber",
+          "shippedAt",
+          "deliveredAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "date": {
+            "label": "Date"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "orderNumber": {
+            "label": "Order number"
+          },
+          "platformOrderId": {
+            "label": "Marketplace order id"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "itemTitle": {
+            "label": "Item"
+          },
+          "sku": {
+            "label": "SKU"
+          },
+          "quantity": {
+            "label": "Qty"
+          },
+          "carrier": {
+            "label": "Carrier"
+          },
+          "trackingNumber": {
+            "label": "Tracking"
+          },
+          "shippedAt": {
+            "label": "Shipped"
+          },
+          "deliveredAt": {
+            "label": "Delivered"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Orders & Sales Exporter output",
+  "description": "One row per sale or order, plus totals.",
+  "properties": {
+    "money": {
+      "type": "string",
+      "title": "Sales and orders",
+      "description": "One row per sale or order with price, fees, costs and net profit.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "fulfilment": {
+      "type": "string",
+      "title": "Fulfilment",
+      "description": "Order status and tracking columns.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=fulfilment"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Totals",
+      "description": "The date range and the totals per record type.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Crossly Orders & Sales Exporter input",
+  "description": "Export the sales and orders of a date range from your Crossly account, with fees, costs and net profit. Read only. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the sales:read scope (and orders:read to export orders). Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "records": {
+      "title": "What to export",
+      "type": "string",
+      "description": "Sales are the accounting records: one row per sale with fees, costs and net profit. Orders are what you ship: status, tracking and the sale money. Both writes the two kinds into one dataset, told apart by recordType.",
+      "editor": "select",
+      "enum": ["sales", "orders", "both"],
+      "enumTitles": ["Sales (for bookkeeping)", "Orders (for fulfilment)", "Both"],
+      "default": "sales",
+      "sectionCaption": "What and when"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Export this many days up to now. Ignored when From is set. A scheduled run with 1 or 7 here exports yesterday or last week every time.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "from": {
+      "title": "From",
+      "type": "string",
+      "description": "Start of the range (for example 2026-12-01). Overrides Days back.",
+      "editor": "datepicker"
+    },
+    "to": {
+      "title": "To",
+      "type": "string",
+      "description": "End of the range, the whole day included (for example 2026-12-31). Empty means up to now.",
+      "editor": "datepicker"
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only rows of this marketplace, by its id as Crossly names it (lower case). Empty means all.",
+      "editor": "textfield",
+      "sectionCaption": "Filters"
+    },
+    "orderStatus": {
+      "title": "Order status",
+      "type": "string",
+      "description": "Only orders with this status, for example needs_fulfillment or shipped. Applies to orders, not to sales.",
+      "editor": "textfield"
+    },
+    "includeBuyer": {
+      "title": "Include the buyer's username",
+      "type": "boolean",
+      "description": "Adds buyerUsername to order rows. Off by default: leave personal data out of exports that do not need it. Addresses and emails are never exported.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}
