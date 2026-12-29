@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "rowType": { "type": "string", "description": "month, platform or year." },
+      "year": { "type": "number", "description": "The calendar year." },
+      "period": { "type": "string", "description": "YYYY-MM for a month row, YYYY for marketplace and year rows." },
+      "label": { "type": "string", "description": "Month name, marketplace id or Year total." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id, on marketplace rows." },
+      "sales": { "type": ["number", "null"], "description": "Number of sales, on marketplace rows." },
+      "revenue": { "type": ["number", "null"], "description": "Net sales in your currency's main unit." },
+      "platformFees": { "type": ["number", "null"], "description": "Marketplace fees." },
+      "shippingCosts": { "type": ["number", "null"], "description": "Shipping you paid. Not split by marketplace, so null on marketplace rows." },
+      "feesAndShipping": { "type": ["number", "null"], "description": "Fees plus shipping." },
+      "feeRatePct": { "type": ["number", "null"], "description": "Fees as a percentage of revenue." },
+      "feesAndShippingPct": { "type": ["number", "null"], "description": "Fees plus shipping as a percentage of revenue." },
+      "refunds": { "type": ["number", "null"], "description": "Refunds, on marketplace and year rows." },
+      "taxCollected": { "type": ["number", "null"], "description": "Sales tax collected, on marketplace rows." }
+    },
+    "required": ["rowType", "year", "period"]
+  },
+  "views": {
+    "overview": {
+      "title": "Fees and shipping",
+      "description": "Months, marketplaces and the year total.",
+      "transformation": {
+        "fields": ["rowType", "period", "label", "revenue", "platformFees", "shippingCosts", "feesAndShipping", "feeRatePct", "feesAndShippingPct"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "rowType": { "label": "Group" },
+          "period": { "label": "Period" },
+          "label": { "label": "Name" },
+          "revenue": { "label": "Revenue" },
+          "platformFees": { "label": "Fees" },
+          "shippingCosts": { "label": "Shipping" },
+          "feesAndShipping": { "label": "Fees + shipping" },
+          "feeRatePct": { "label": "Fee %" },
+          "feesAndShippingPct": { "label": "Fees + shipping %" }
+        }
+      }
+    }
+  }
+}

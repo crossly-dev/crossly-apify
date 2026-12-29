@@ -1,0 +1,35 @@
+{
+  "title": "Crossly Fees Report input",
+  "description": "Lists the marketplace fees and shipping costs of a calendar year, grouped by month and by marketplace with a year total, for your bookkeeping. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "year": {
+      "title": "Year",
+      "type": "integer",
+      "description": "The calendar year to report, for example 2026. Leave empty for the current year.",
+      "editor": "number",
+      "minimum": 2000,
+      "sectionCaption": "Period"
+    },
+    "groupBy": {
+      "title": "Group by",
+      "type": "string",
+      "description": "Month rows (fees and shipping for each month), marketplace rows (fees for the whole year per marketplace), or both. A year total row is always added.",
+      "editor": "select",
+      "enum": ["both", "month", "platform"],
+      "enumTitles": ["Months and marketplaces", "Months only", "Marketplaces only"],
+      "default": "both",
+      "prefill": "both"
+    }
+  },
+  "required": []
+}
