@@ -7,7 +7,7 @@
     "crosslyToken": {
       "title": "Crossly token",
       "type": "string",
-      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes. Stored encrypted by Apify. Optional only in a dry run, which then skips reading your listings.",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes (inbox:read is optional: it lets the preview show your offer floor). Stored encrypted by Apify. Optional only in a dry run, which then skips reading your listings.",
       "editor": "textfield",
       "isSecret": true,
       "sectionCaption": "Crossly account"
@@ -50,7 +50,7 @@
     "message": {
       "title": "Message",
       "type": "string",
-      "description": "Optional text sent with the offer. Leave empty for none. Max 500 characters.",
+      "description": "Optional note sent with the offer, on the marketplaces that carry a note with an offer. Leave empty for none. Max 250 characters.",
       "editor": "textarea"
     },
     "platforms": {

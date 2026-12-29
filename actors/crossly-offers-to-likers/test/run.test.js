@@ -93,3 +93,24 @@ test('bad input is refused with a message that names the field', async () => {
   assert.equal(io.rows[0].result, 'failed');
   assert.match(io.rows[0].error, /UUID/);
 });
+
+test('only listings:read and listings:write are needed: without inbox:read the floor is not shown, and the offer still runs', async () => {
+  const fetchImpl = routeFetch((call) => {
+    if (call.path === '/v1/me') return { body: { userId: 'u1', scopes: ['listings:read', 'listings:write'] } };
+    if (call.path.endsWith('/offer-floor')) return { status: 403, body: { error: { code: 'insufficient_scope', message: 'This action requires scope inbox:read.', required: 'inbox:read' } } };
+    if (call.path === '/v1/listings/bulk-automation') return { body: { data: { verb: 'offer_likers', eligible: 1, skipped: 0, skippedWhy: [], runs: [{ runId: 'run-1', workflowId: 'wf-1', items: 1 }], rows: [{ listingId: A, eligible: true, platforms: ['ebay'], skipped: [], percentOff: 10, priceCents: 9000 }] } } };
+    const m = call.path.match(/^\/v1\/listings\/([^/]+)$/);
+    return m && LISTINGS[m[1]] ? { body: LISTINGS[m[1]] } : undefined;
+  });
+  const io = fakeIo({ input: input({ listingIds: [A], dryRun: false, confirmChanges: true }), fetchImpl });
+  await run(io);
+  assert.deepEqual(io.rows.map((r) => r.result), ['changed']);
+  assert.equal(io.rows[0].before.floorCents, null);
+  assert.deepEqual(fetchImpl.writes()[0].body, { verb: 'offer_likers', listingIds: [A], params: { percent: 10, base: 'current' } });
+});
+
+test('a message longer than the 250 characters Crossly takes is refused, and automation:write alone is not enough', async () => {
+  await assert.rejects(run(fakeIo({ input: input({ message: 'x'.repeat(251) }) })), /"message" is longer than 250 characters/);
+  const fetchImpl = routeFetch((call) => (call.path === '/v1/me' ? { body: { userId: 'u1', scopes: ['listings:read', 'automation:write'] } } : undefined));
+  await assert.rejects(run(fakeIo({ input: input({ dryRun: false, confirmChanges: true }), fetchImpl })), /lacks the "listings:write" scope/);
+});

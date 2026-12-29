@@ -5,7 +5,7 @@
 // Crossly operations used (each one exists in https://crossly.net/openapi/seller.json):
 //   GET  /v1/me                         getMe                      token and scope check
 //   GET  /v1/listings/{id}              getListing                 preview: title, price, live marketplaces, likes
-//   GET  /v1/listings/{id}/offer-floor  getListingOfferFloor       preview: the lowest price an offer may go to
+//   GET  /v1/listings/{id}/offer-floor  getListingOfferFloor       preview: the lowest price an offer may go to (inbox:read; optional)
 //   POST /v1/listings/bulk-automation   createListingBulkAutomation verb "offer_likers", one listing per call
 //
 // Preview first: a dry run reads each listing and shows the offer price it would lead to, and sends nothing.
@@ -27,7 +27,8 @@ export function readOptions(input) {
     listingIds,
     percent: readInt(input, 'percentOff', { fallback: 10, min: 1, max: 90 }),
     base: readEnum(input, 'base', ['current', 'original'], 'current'),
-    message: readString(input, 'message', { maxLength: 500 }),
+    // Crossly's offer_likers takes a note of at most 250 characters (shared automation/bulk-automation.ts).
+    message: readString(input, 'message', { maxLength: 250 }),
     platforms: readStringList(input, 'platforms').map((p) => p.toLowerCase()),
     minLikes: readInt(input, 'minLikes', { fallback: 0, min: 0, max: 100000 }),
   };
@@ -59,7 +60,15 @@ export async function* planChanges(options, client) {
         const res = await client.get(`/v1/listings/${encodeURIComponent(id)}`);
         p = previewListing(res?.data ?? res, options);
         for (const platform of p.platforms) {
-          const f = await client.get(`/v1/listings/${encodeURIComponent(id)}/offer-floor`, { platform });
+          // The floor is behind the inbox:read scope. It is only shown in the preview: Crossly applies the floor
+          // itself when the offer runs, so a token without that scope (403) still works.
+          let f;
+          try {
+            f = await client.get(`/v1/listings/${encodeURIComponent(id)}/offer-floor`, { platform });
+          } catch (err) {
+            if (err?.status !== 403) throw err;
+            break;
+          }
           const fc = (f?.data ?? f)?.floorCents;
           if (Number.isFinite(fc)) floorCents = Math.max(floorCents ?? 0, fc);
         }
@@ -112,7 +121,9 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, options.write.live ? { anyOf: ['listings:write', 'automation:write'] } : { anyOf: ['listings:read'] });
+    // Checked against Crossly's route (api-v1 write/listings-bulk/automation.ts): the offer run is behind
+    // listings:write and nothing else (automation:write does not reach it), and reading a listing is listings:read.
+    await checkToken(client, { allOf: options.write.live ? ['listings:read', 'listings:write'] : ['listings:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The listings are not read, so no price or likes are shown.');
   }

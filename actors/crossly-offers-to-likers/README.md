@@ -19,7 +19,7 @@
 
 ## How to use it
 
-1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the `listings:read` and `listings:write` scopes (a token with `automation:write` also works for the live run). No account yet? [Create a free one](https://crossly.net/register).
+1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the `listings:read` and `listings:write` scopes. Add `inbox:read` if you want the preview to show your offer floor; without it Crossly still applies the floor when the run is live. No account yet? [Create a free one](https://crossly.net/register).
 2. Open **Crossly Offers to Likers** on Apify and paste the token into **Crossly token** (Apify stores it encrypted).
 3. Paste the listing ids, choose the percent off and press **Start** with Dry run on. Read the rows.
 4. When the preview looks right, run again with **Dry run** off and **Confirm changes** ticked.
@@ -36,7 +36,7 @@ Buyers are never read or output. The Actor does not list who liked an item and t
 | **Listing ids** (`listingIds`) | The listings to send offers for, one id per line. |
 | **Percent off** (`percentOff`) | How far below the price the offer is. Default 10. |
 | **Percent of which price** (`base`) | `current` (default) or `original`. |
-| **Message** (`message`) | Optional text sent with the offer. |
+| **Message** (`message`) | Optional note sent with the offer, up to 250 characters. Only the marketplaces that carry a note with an offer show it. |
 | **Marketplaces** (`platforms`) | Only these marketplace ids. Empty = all the listing is live on. |
 | **Minimum likes** (`minLikes`) | Skip listings with fewer likes. Default 0 (no check). |
 | **Dry run** (`dryRun`) | On by default: the run reports what would happen and changes nothing. |
@@ -112,7 +112,7 @@ Only with Dry run off and Confirm changes ticked. Then Crossly starts an automat
 Not here: buyers are never output. The offers appear in your Crossly activity and your inbox.
 
 **What if a listing has no likes?**
-Crossly reports nothing eligible and the row is marked failed with the reason. Use "Minimum likes" to skip such listings up front.
+Crossly does not count likers before it starts: the run starts, finds nobody to send to and sends nothing (you see that in Crossly's Automation run history, not in this row). Use "Minimum likes" to skip such listings up front. A row is marked failed only when Crossly refuses the listing itself, for example the discount is under a marketplace's minimum, an offer was sent too recently, or the offer would be under your floor.
 
 **Does it go below my price floor?**
 No. Crossly never sends an offer below your offer floor or break-even, and the Actor skips a listing whose offer price would be under it.
