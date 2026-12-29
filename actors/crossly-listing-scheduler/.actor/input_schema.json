@@ -1,0 +1,202 @@
+{
+  "title": "Crossly Listing Scheduler input",
+  "description": "Books publishes, delists or relists for a time, or dripped over days. A run is a dry run until you turn Dry run off and tick Confirm changes. The bookings then run on their own at their time.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scope. Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "verb": {
+      "title": "What to schedule",
+      "type": "string",
+      "description": "publish makes listings go live, delist ends them, relist refreshes them. Delisting also needs Allow deletions.",
+      "editor": "select",
+      "enum": [
+        "publish",
+        "delist",
+        "relist"
+      ],
+      "enumTitles": [
+        "Publish",
+        "Delist",
+        "Relist"
+      ],
+      "default": "publish",
+      "sectionCaption": "What and when"
+    },
+    "mode": {
+      "title": "When",
+      "type": "string",
+      "description": "at: every listing at one time. drip: a number of listings a day from a start time.",
+      "editor": "select",
+      "enum": [
+        "at",
+        "drip"
+      ],
+      "enumTitles": [
+        "All at one time",
+        "Drip over days"
+      ],
+      "default": "at"
+    },
+    "at": {
+      "title": "Run at",
+      "type": "string",
+      "description": "Mode \"at\": the time to run, for example 2027-06-01T09:00:00Z. Must be in the future for a confirmed run.",
+      "editor": "textfield",
+      "prefill": "2027-06-01T09:00:00Z"
+    },
+    "startAt": {
+      "title": "Drip starts at",
+      "type": "string",
+      "description": "Mode \"drip\": the first time to run, for example 2027-06-01T09:00:00Z.",
+      "editor": "textfield"
+    },
+    "perDay": {
+      "title": "Listings per day",
+      "type": "integer",
+      "description": "Mode \"drip\": how many listings a day.",
+      "editor": "number",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "times": {
+      "title": "Times of day",
+      "type": "array",
+      "description": "Mode \"drip\": optional HH:MM times in the time zone below that each day's listings are spread across, for example 09:00 and 18:00.",
+      "editor": "stringList"
+    },
+    "tz": {
+      "title": "Time zone",
+      "type": "string",
+      "description": "Mode \"drip\": an IANA time zone name for the times of day, for example America/New_York.",
+      "editor": "textfield"
+    },
+    "platforms": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "Where to publish, or which marketplaces to delist or relist on. Required for delist. Marketplace ids as Crossly shows them, lower case; \"all\" is refused.",
+      "editor": "stringList"
+    },
+    "acceptOverageFee": {
+      "title": "Accept per-listing fees",
+      "type": "boolean",
+      "description": "Some marketplaces charge a fee for listings beyond a free allowance. Tick to accept it when publishing.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "listingIds": {
+      "title": "Listing ids",
+      "type": "array",
+      "description": "Crossly listing ids (UUIDs) to act on. Find them in the Crossly listing URL or with the Crossly API.",
+      "editor": "stringList",
+      "prefill": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "sectionCaption": "Which listings",
+      "sectionDescription": "Pick listings by id, by SKU, from a dataset or with a filter. Nothing is selected by default."
+    },
+    "skus": {
+      "title": "SKUs",
+      "type": "array",
+      "description": "Listings to act on, by exact SKU. A SKU shared by two listings is reported, not guessed.",
+      "editor": "stringList"
+    },
+    "datasetId": {
+      "title": "Dataset of listings",
+      "type": "string",
+      "description": "An Apify dataset id whose rows name a listing with listingId, id or sku.",
+      "editor": "textfield"
+    },
+    "platform": {
+      "title": "Only listings on this marketplace",
+      "type": "string",
+      "description": "Filter: the marketplace id as Crossly shows it, in lower case. Leave empty for no filter.",
+      "editor": "textfield"
+    },
+    "status": {
+      "title": "Only this listing status",
+      "type": "string",
+      "description": "Filter: a Crossly listing status such as active or draft. Leave empty for no filter.",
+      "editor": "textfield"
+    },
+    "tag": {
+      "title": "Only listings with this tag",
+      "type": "string",
+      "description": "Filter: a listing tag (case-insensitive).",
+      "editor": "textfield"
+    },
+    "listedDaysMin": {
+      "title": "Listed at least (days)",
+      "type": "integer",
+      "description": "Filter: only listings that have been listed for at least this many days.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "listedDaysMax": {
+      "title": "Listed at most (days)",
+      "type": "integer",
+      "description": "Filter: only listings listed for at most this many days.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "noPriceChangeDays": {
+      "title": "No price change for (days)",
+      "type": "integer",
+      "description": "Filter: only listings whose price has not changed for at least this many days.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxListings": {
+      "title": "Maximum listings to read",
+      "type": "integer",
+      "description": "The most listings this run looks at. Changes are capped separately by Maximum changes.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your Crossly data: a confirmed run books real publishes, delists or relists. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "allowDelete": {
+      "title": "Allow deletions",
+      "type": "boolean",
+      "description": "Needed on top of Confirm changes: this Actor ends or discards things, and does nothing of the kind without it.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}
