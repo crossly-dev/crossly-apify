@@ -43,7 +43,7 @@ const PRIORITY = [
 // A write Actor changes a seller's real data, so it goes public only after its request bodies were checked against
 // Crossly's own route code (not just the OpenAPI text). Add a name here when that check is done. Read Actors and
 // anything already public are not affected.
-const VERIFIED_WRITES = new Set(['crossly-importer', 'crossly-stock-price-sync', 'crossly-crossposter', 'crossly-delister', 'crossly-relister', 'crossly-price-dropper', 'crossly-listing-scheduler', 'crossly-listing-bulk-editor', 'crossly-publish-retrier', 'crossly-inventory-archiver', 'crossly-inventory-labels-sync', 'crossly-inventory-csv-importer', 'crossly-offers-to-likers', 'crossly-listing-sharer', 'crossly-canned-reply-sender', 'crossly-webhook-manager', 'crossly-templates-sync', 'crossly-import-runner', 'crossly-tracking-uploader', 'crossly-order-status-updater']);
+const VERIFIED_WRITES = new Set(['crossly-importer', 'crossly-stock-price-sync', 'crossly-crossposter', 'crossly-delister', 'crossly-relister', 'crossly-price-dropper', 'crossly-listing-scheduler', 'crossly-listing-bulk-editor', 'crossly-publish-retrier', 'crossly-inventory-archiver', 'crossly-inventory-labels-sync', 'crossly-inventory-csv-importer', 'crossly-offers-to-likers', 'crossly-listing-sharer', 'crossly-canned-reply-sender', 'crossly-webhook-manager', 'crossly-templates-sync', 'crossly-import-runner', 'crossly-tracking-uploader', 'crossly-order-status-updater', 'crossly-offer-auto-responder']);
 const modeOf = (name) => {
   try {
     return JSON.parse(fs.readFileSync(path.join(ROOT, 'actors', name, 'package.json'), 'utf8')).crossly?.mode ?? 'read';
