@@ -1,0 +1,87 @@
+{
+  "title": "Crossly Templates Sync input",
+  "description": "Export your Crossly listing and description templates to a dataset, or create and update templates from dataset rows. Importing is a dry run until you turn Dry run off and tick Confirm changes. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read scope, plus inventory:write to import. Stored encrypted by Apify. Without it an export shows sample rows and an import is checked offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "direction": {
+      "title": "Direction",
+      "type": "string",
+      "description": "Export reads your templates and writes them to the dataset. Import creates or updates templates from the rows you give it.",
+      "editor": "select",
+      "enum": ["export", "import"],
+      "enumTitles": ["Export templates to a dataset", "Import templates from rows"],
+      "default": "export",
+      "prefill": "export",
+      "sectionCaption": "What to do"
+    },
+    "scope": {
+      "title": "Export: which templates",
+      "type": "string",
+      "description": "Listing templates fill the fields of a listing. Description templates are reusable description snippets. Used by the export only.",
+      "editor": "select",
+      "enum": ["all", "listing", "description"],
+      "enumTitles": ["Both kinds", "Listing templates", "Description templates"],
+      "default": "all"
+    },
+    "datasetId": {
+      "title": "Import: source dataset",
+      "type": "string",
+      "description": "An Apify dataset with template rows, for example the dataset of an earlier export run. Rows are read as they are or from their template field. Used by the import only.",
+      "editor": "resourcePicker",
+      "resourceType": "dataset",
+      "resourcePermissions": ["READ"],
+      "sectionCaption": "Import source"
+    },
+    "templates": {
+      "title": "Import: templates",
+      "type": "array",
+      "description": "A JSON array of templates, used instead of or in addition to a dataset (dataset first). Each needs scope (listing or description) and name; every other field is optional. Used by the import only.",
+      "editor": "json",
+      "prefill": [
+        { "scope": "listing", "name": "Denim jackets", "title": "{brand} Denim Jacket {size}", "condition": "good", "tags": ["denim", "jacket"], "weightOz": 28 },
+        { "scope": "description", "name": "Smoke-free home", "description": "Comes from a smoke-free, pet-free home. Ships within 2 business days." }
+      ]
+    },
+    "updateExisting": {
+      "title": "Update existing templates",
+      "type": "boolean",
+      "description": "On (the default): a row whose scope and name match a template changes that template where the fields differ. Off: such rows are skipped. Rows that match nothing are always created.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): an import reports what it would create or change and changes nothing. Turn it off and tick Confirm changes to apply. An export is never affected.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety (import)"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let an import change your templates. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most templates one import run may create or change. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": { "type": "string", "enum": ["export", "create_template", "update_template", "import_template"], "description": "export: a template read from your account. create_template and update_template: an import change. import_template: an import row that could not be used." },
+      "targetType": { "type": "string", "description": "Always template." },
+      "targetId": { "type": ["string", "null"], "description": "Crossly id of the template, when it exists." },
+      "label": { "type": ["string", "null"], "description": "The template's name." },
+      "template": { "type": "object", "description": "Export rows only: the template (scope, name and its fields). Feed these rows to an import to copy the templates to another account." },
+      "updatedAt": { "type": ["string", "null"], "description": "Export rows only: when the template last changed." },
+      "before": { "description": "Import: the template's fields before the change (only the changed ones)." },
+      "after": { "description": "Import: the fields the row asks for (only the changed ones for an update)." },
+      "result": {
+        "type": "string",
+        "enum": ["exported", "changed", "would_change", "unchanged", "skipped", "failed"],
+        "description": "exported: an export row. changed: applied. would_change: a dry run. unchanged: already as the row says. skipped: over the limit. failed: invalid row or refused by Crossly."
+      },
+      "error": { "type": ["string", "null"], "description": "Why the row failed." },
+      "note": { "type": ["string", "null"], "description": "Why the row was skipped, or other detail." }
+    },
+    "required": ["action", "result"]
+  },
+  "views": {
+    "overview": {
+      "title": "Templates",
+      "description": "One row per exported template or attempted import change.",
+      "transformation": { "fields": ["result", "action", "label", "targetId", "before", "after", "error", "note"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": { "label": "Result" },
+          "action": { "label": "Action" },
+          "label": { "label": "Template" },
+          "targetId": { "label": "Crossly id" },
+          "before": { "label": "Before" },
+          "after": { "label": "After" },
+          "error": { "label": "Error" },
+          "note": { "label": "Note" }
+        }
+      }
+    }
+  }
+}

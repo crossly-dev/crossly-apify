@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Templates Sync",
+  "seoTitle": "Crossly Templates Sync: Export and Import",
+  "seoDescription": "Export your Crossly listing templates to a dataset, or create and update templates from rows. Dry run first, matched by name, nothing deleted. No Actor fee.",
+  "description": "Export your Crossly listing and description templates to a dataset, or create and update templates from dataset rows. Matched by name, dry run first, nothing is ever deleted. Back up templates or copy them to another account. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}
