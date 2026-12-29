@@ -15,7 +15,7 @@
 - Use a saved reply by name or id, or give a text. `{{buyer}}` becomes the buyer's username.
 - Filter by marketplace, listing, username text and date, and by default only conversations still waiting for your reply.
 - A low cap per run (5 by default, 25 at most), one result row per conversation and an idempotency key on every send, so a retry never sends the same message twice.
-- A conversation that cannot take a reply, or whose delivery fails, is reported in its row and the run goes on.
+- A conversation that cannot take a reply is reported in its row and the run goes on. Delivery to the marketplace happens in the background after Crossly accepts the message.
 
 ## How to use it
 
@@ -98,7 +98,7 @@ Only with Dry run off and Confirm changes ticked. Then it sends the message to e
 Not within a run: each send carries an idempotency key. A later run reads the conversations again; with "Only conversations waiting for a reply" on, a conversation you already answered is skipped.
 
 **Why was a conversation marked failed?**
-The marketplace thread cannot take a reply (for example a no-reply sender), or delivery failed. The reason is in the row.
+The marketplace thread cannot take a reply (for example a no-reply sender). The reason is in the row. The Actor does not wait for delivery: Crossly accepts the message, puts it in the thread as `sending` and delivers it in the background, so `after.deliveryStatus` is normally `sending`. A message the marketplace refuses later shows as failed in your Crossly inbox, not in this run.
 
 **Are my token and data safe?**
 The token is an Apify secret input, sent only to `https://crossly.net/api` as a bearer token, and never written to logs or output. Create a token with only the scopes you need and revoke it in Crossly at any time.
