@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Publish Retrier",
+  "seoTitle": "Crossly Publish Retrier: Retry Failed Publishes",
+  "seoDescription": "Find failed publish tasks in Crossly and retry or discard them by failure reason. Dry run by default, capped per run, one row per task. Free Actor.",
+  "description": "Find failed publish tasks and retry or discard them by rule (the failure reason, the kind of task, how recently it failed). Dry run by default, capped per run. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "INTEGRATIONS"
+  ]
+}

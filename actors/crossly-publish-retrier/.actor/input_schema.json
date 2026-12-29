@@ -1,0 +1,118 @@
+{
+  "title": "Crossly Publish Retrier input",
+  "description": "Finds failed publish tasks and retries or discards them by rule. A run is a dry run until you turn Dry run off and tick Confirm changes. A retry is a real publish attempt; a discard also needs Allow deletions.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scope. Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "retryReasons": {
+      "title": "Retry these failure reasons",
+      "type": "array",
+      "description": "Failed tasks whose reason is one of these are retried. Crossly reasons include rate_limited, unreachable, reconnect_required, invalid_details, plan_limit and unknown. Default: rate_limited and unreachable.",
+      "editor": "stringList",
+      "default": [
+        "rate_limited",
+        "unreachable"
+      ],
+      "prefill": [
+        "rate_limited",
+        "unreachable"
+      ],
+      "sectionCaption": "The rules"
+    },
+    "discardReasons": {
+      "title": "Discard these failure reasons",
+      "type": "array",
+      "description": "Failed tasks whose reason is one of these are discarded: closed in the queue, nothing sent. Needs Allow deletions. A reason cannot be in both lists.",
+      "editor": "stringList"
+    },
+    "verbs": {
+      "title": "Kinds of task",
+      "type": "array",
+      "description": "Which tasks to look at: crosspost, relist, delist or update. Default: crosspost only.",
+      "editor": "stringList",
+      "default": [
+        "crosspost"
+      ]
+    },
+    "platform": {
+      "title": "Only this marketplace",
+      "type": "string",
+      "description": "Optional marketplace id, lower case.",
+      "editor": "textfield"
+    },
+    "failedWithinDays": {
+      "title": "Failed within (days)",
+      "type": "integer",
+      "description": "Only tasks that failed in the last N days. Crossly keeps tasks for 30 days.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 7
+    },
+    "taskIds": {
+      "title": "Only these task ids",
+      "type": "array",
+      "description": "Optional: restrict the run to these publish task ids (UUIDs). Also the way to try the Actor offline without a token.",
+      "editor": "stringList",
+      "prefill": [
+        "00000000-0000-4000-8000-000000000001"
+      ]
+    },
+    "maxTasks": {
+      "title": "Maximum tasks to read",
+      "type": "integer",
+      "description": "The most failed tasks one run looks at.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "acceptOverageFee": {
+      "title": "Accept per-listing fees",
+      "type": "boolean",
+      "description": "Some marketplaces charge a fee for listings beyond a free allowance. Tick to accept it when retrying.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your Crossly data: a confirmed run retries publishing to live marketplaces. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "allowDelete": {
+      "title": "Allow deletions",
+      "type": "boolean",
+      "description": "Needed on top of Confirm changes: this Actor ends or discards things, and does nothing of the kind without it.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}
