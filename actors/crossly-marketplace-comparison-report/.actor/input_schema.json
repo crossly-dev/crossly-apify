@@ -1,0 +1,53 @@
+{
+  "title": "Crossly Marketplace Comparison Report input",
+  "description": "Compares the marketplaces you sell on side by side for one period: sales, revenue, fees, margin and sell-through. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "range": {
+      "title": "Period",
+      "type": "string",
+      "description": "The window to compare. Choose Custom dates to set From and To yourself.",
+      "editor": "select",
+      "enum": ["7d", "30d", "90d", "1y", "ytd", "all", "custom"],
+      "enumTitles": ["Last 7 days", "Last 30 days", "Last 90 days", "Last year", "Year to date", "All time", "Custom dates"],
+      "default": "30d",
+      "prefill": "30d",
+      "sectionCaption": "Period"
+    },
+    "from": {
+      "title": "From",
+      "type": "string",
+      "description": "First day of a custom period, for example 2026-11-01. Used only with Custom dates.",
+      "editor": "textfield"
+    },
+    "to": {
+      "title": "To",
+      "type": "string",
+      "description": "Last day of a custom period, for example 2026-11-30. Used only with Custom dates.",
+      "editor": "textfield"
+    },
+    "platforms": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "Only compare these marketplace ids, as they appear in the platform column of the output. Leave empty for all.",
+      "editor": "stringList",
+      "sectionCaption": "Options"
+    },
+    "includeEmpty": {
+      "title": "Include marketplaces with no activity",
+      "type": "boolean",
+      "description": "Off by default: a marketplace with no sales and no active listings in the period is left out.",
+      "default": false
+    }
+  },
+  "required": []
+}

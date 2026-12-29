@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "platform": { "type": "string", "description": "Marketplace id." },
+      "connected": { "type": "boolean", "description": "Whether the marketplace is connected in Crossly." },
+      "unitsSold": { "type": "number", "description": "Items sold in the period." },
+      "revenue": { "type": ["number", "null"], "description": "Net sales (after refunds) in your currency's main unit." },
+      "netProfit": { "type": ["number", "null"], "description": "Net profit in the period." },
+      "fees": { "type": ["number", "null"], "description": "Marketplace fees in the period." },
+      "avgSalePrice": { "type": ["number", "null"], "description": "Average sale price." },
+      "revenueSharePct": { "type": ["number", "null"], "description": "This marketplace's share of all revenue, in percent." },
+      "takeRatePct": { "type": ["number", "null"], "description": "Fees as a percentage of sales." },
+      "marginPct": { "type": ["number", "null"], "description": "Net profit as a percentage of net sales." },
+      "sellThroughPct": { "type": ["number", "null"], "description": "Share of items listed in the period that sold, in percent. Null without enough data." },
+      "medianDaysToSell": { "type": ["number", "null"], "description": "Median days from listing to sale." },
+      "cancelRatePct": { "type": ["number", "null"], "description": "Cancelled sales as a percentage of orders." },
+      "returnRatePct": { "type": ["number", "null"], "description": "Returns as a percentage of items sold." },
+      "shippingSubsidy": { "type": ["number", "null"], "description": "Average shipping you paid beyond what the buyer paid." },
+      "activeListings": { "type": "number", "description": "Active listings now." },
+      "staleListings": { "type": "number", "description": "Active listings that have not moved for a long time." },
+      "periodFrom": { "type": ["string", "null"], "description": "First day of the period." },
+      "periodTo": { "type": ["string", "null"], "description": "Last day of the period." }
+    },
+    "required": ["platform"]
+  },
+  "views": {
+    "overview": {
+      "title": "Marketplace comparison",
+      "description": "One row per marketplace, best revenue first.",
+      "transformation": {
+        "fields": ["platform", "unitsSold", "revenue", "netProfit", "fees", "avgSalePrice", "revenueSharePct", "marginPct", "sellThroughPct", "medianDaysToSell", "returnRatePct", "activeListings"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "platform": { "label": "Marketplace" },
+          "unitsSold": { "label": "Sold" },
+          "revenue": { "label": "Revenue" },
+          "netProfit": { "label": "Net profit" },
+          "fees": { "label": "Fees" },
+          "avgSalePrice": { "label": "Avg price" },
+          "revenueSharePct": { "label": "Share %" },
+          "marginPct": { "label": "Margin %" },
+          "sellThroughPct": { "label": "Sell-through %" },
+          "medianDaysToSell": { "label": "Median days" },
+          "returnRatePct": { "label": "Returns %" },
+          "activeListings": { "label": "Active listings" }
+        }
+      }
+    }
+  }
+}
