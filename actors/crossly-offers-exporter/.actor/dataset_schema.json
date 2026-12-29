@@ -1,0 +1,154 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "description": "received (marketplace offer) or crossly (storefront offer)."
+      },
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the offer."
+      },
+      "platform": {
+        "type": "string",
+        "description": "Marketplace id the offer was made on."
+      },
+      "listingId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the listing, when known."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Title of the listing, when known."
+      },
+      "offerCents": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The offer in cents."
+      },
+      "counterCents": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Your counter offer in cents, when you countered."
+      },
+      "listingPriceCents": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The listing price in cents (the Crossly price, in the same currency as the offer)."
+      },
+      "offerPercentOfPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The offer as a percent of the listing price."
+      },
+      "status": {
+        "type": "string",
+        "description": "open, accepted, declined, expired, countered or withdrawn."
+      },
+      "isBundle": {
+        "type": "boolean",
+        "description": "True for an offer on a bundle."
+      },
+      "receivedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the buyer made the offer (ISO 8601)."
+      },
+      "expiresAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the offer expires (ISO 8601)."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Offers",
+      "description": "One row per offer.",
+      "transformation": {
+        "fields": [
+          "source",
+          "id",
+          "platform",
+          "listingId",
+          "title",
+          "offerCents",
+          "counterCents",
+          "listingPriceCents",
+          "offerPercentOfPrice",
+          "status",
+          "isBundle",
+          "receivedAt",
+          "expiresAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": {
+            "label": "Source"
+          },
+          "id": {
+            "label": "Offer id"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "listingId": {
+            "label": "Listing id"
+          },
+          "title": {
+            "label": "Listing"
+          },
+          "offerCents": {
+            "label": "Offer (cents)"
+          },
+          "counterCents": {
+            "label": "Counter (cents)"
+          },
+          "listingPriceCents": {
+            "label": "Listing price (cents)"
+          },
+          "offerPercentOfPrice": {
+            "label": "Offer %"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "isBundle": {
+            "label": "Bundle"
+          },
+          "receivedAt": {
+            "label": "Received"
+          },
+          "expiresAt": {
+            "label": "Expires"
+          }
+        }
+      }
+    }
+  }
+}

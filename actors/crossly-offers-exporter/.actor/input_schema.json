@@ -1,0 +1,94 @@
+{
+  "title": "Crossly Offers Exporter input",
+  "description": "Reads the offers buyers made on your listings and writes one row per offer. Read only. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inbox:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "source": {
+      "title": "Which offers",
+      "type": "string",
+      "description": "received: offers made on the marketplaces you sell on. crossly: offers on your Crossly storefront, bundles included. all: both.",
+      "editor": "select",
+      "enum": [
+        "received",
+        "crossly",
+        "all"
+      ],
+      "enumTitles": [
+        "Offers received",
+        "Crossly storefront offers",
+        "Both"
+      ],
+      "default": "received",
+      "sectionCaption": "What to export"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Only offers received in the last N days. Ignored when \"Since\" is set. Leave empty for no start limit.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "since": {
+      "title": "Since",
+      "type": "string",
+      "description": "Only offers received on or after this date, for example 2026-12-01 or 2026-12-01T08:00:00Z.",
+      "editor": "textfield"
+    },
+    "until": {
+      "title": "Until",
+      "type": "string",
+      "description": "Only offers received on or before this date. A date without a time includes that whole day.",
+      "editor": "textfield"
+    },
+    "statuses": {
+      "title": "Statuses",
+      "type": "array",
+      "description": "Keep only these statuses: open, accepted, declined, expired, countered, withdrawn. Leave empty for all.",
+      "editor": "stringList",
+      "default": []
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only offers on this marketplace id, for example ebay. Leave empty for all.",
+      "editor": "textfield"
+    },
+    "includeListingPrice": {
+      "title": "Add the listing price",
+      "type": "boolean",
+      "description": "Look up each listing once to add its price and the offer as a percent of it. Costs one extra call per listing.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Options"
+    },
+    "maxListingLookups": {
+      "title": "Maximum listing lookups",
+      "type": "integer",
+      "description": "The most listings looked up for their price in one run. Offers on further listings have no price.",
+      "editor": "number",
+      "default": 300,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many offers read per source. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    }
+  },
+  "required": []
+}
