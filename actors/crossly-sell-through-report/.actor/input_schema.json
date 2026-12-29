@@ -1,0 +1,63 @@
+{
+  "title": "Crossly Sell-Through Report input",
+  "description": "Shows what share of your listed items sold, and how many days they took, by marketplace, category, brand and more. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "groupBy": {
+      "title": "Group by",
+      "type": "array",
+      "description": "Which groupings to report. Any of: marketplace, category, subcategory, brand, condition, department. Leave empty for marketplace, category and brand.",
+      "editor": "stringList",
+      "prefill": ["marketplace", "category", "brand"],
+      "sectionCaption": "Report"
+    },
+    "range": {
+      "title": "Period",
+      "type": "string",
+      "description": "Items first listed in this window form the group measured. Choose Custom dates to set From and To yourself.",
+      "editor": "select",
+      "enum": ["30d", "90d", "1y", "ytd", "all", "custom"],
+      "enumTitles": ["Last 30 days", "Last 90 days", "Last year", "Year to date", "All time", "Custom dates"],
+      "default": "90d",
+      "prefill": "90d"
+    },
+    "from": {
+      "title": "From",
+      "type": "string",
+      "description": "First day of a custom period, for example 2026-09-01. Used only with Custom dates.",
+      "editor": "textfield"
+    },
+    "to": {
+      "title": "To",
+      "type": "string",
+      "description": "Last day of a custom period, for example 2026-11-30. Used only with Custom dates.",
+      "editor": "textfield"
+    },
+    "minSample": {
+      "title": "Minimum items per group",
+      "type": "integer",
+      "description": "Groups with fewer items than this are marked lowSample, because a rate over a handful of items says little.",
+      "editor": "number",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 1000,
+      "sectionCaption": "Options"
+    },
+    "dropLowSample": {
+      "title": "Leave out small groups",
+      "type": "boolean",
+      "description": "Off by default: small groups are kept and marked. Turn on to drop them from the output.",
+      "default": false
+    }
+  },
+  "required": []
+}

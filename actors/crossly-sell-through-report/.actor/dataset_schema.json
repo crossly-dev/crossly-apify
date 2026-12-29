@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "dimension": { "type": "string", "description": "The grouping: marketplace, category, subcategory, brand, condition or department." },
+      "key": { "type": "string", "description": "The group's key. other is the roll-up of smaller groups." },
+      "label": { "type": "string", "description": "The group's name." },
+      "listed": { "type": ["number", "null"], "description": "Items first listed in the period. Null for marketplaces." },
+      "active": { "type": ["number", "null"], "description": "Items with an active listing now." },
+      "unitsSold": { "type": "number", "description": "Items sold in the period." },
+      "sellThroughPct": { "type": ["number", "null"], "description": "Percent of the group's items that sold within the maturity window. Null when there are none to measure." },
+      "cohortSize": { "type": "number", "description": "Items the sell-through is measured over." },
+      "immatureItems": { "type": ["number", "null"], "description": "Items too new to judge, left out of the rate." },
+      "maturityDays": { "type": ["number", "null"], "description": "The age every item is judged at." },
+      "medianDaysToSell": { "type": ["number", "null"], "description": "Median days from listing to sale. This is the median, not the average." },
+      "netSales": { "type": ["number", "null"], "description": "Net sales in the period, in your currency's main unit." },
+      "marginPct": { "type": ["number", "null"], "description": "Net profit as a percentage of net sales." },
+      "lowSample": { "type": "boolean", "description": "True when the group has too few items for a reliable rate." }
+    },
+    "required": ["dimension", "key", "label"]
+  },
+  "views": {
+    "overview": {
+      "title": "Sell-through",
+      "description": "One row per group, best sell-through first within each grouping.",
+      "transformation": {
+        "fields": ["dimension", "label", "listed", "unitsSold", "sellThroughPct", "cohortSize", "medianDaysToSell", "netSales", "lowSample"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "dimension": { "label": "Grouping" },
+          "label": { "label": "Group" },
+          "listed": { "label": "Listed" },
+          "unitsSold": { "label": "Sold" },
+          "sellThroughPct": { "label": "Sell-through %" },
+          "cohortSize": { "label": "Items measured" },
+          "medianDaysToSell": { "label": "Median days" },
+          "netSales": { "label": "Net sales" },
+          "lowSample": { "label": "Small group" }
+        }
+      }
+    }
+  }
+}
