@@ -1,0 +1,68 @@
+{
+  "title": "Crossly Inventory Exporter input",
+  "description": "Export the inventory of your Crossly account to an Apify dataset, one row per item. Read only. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string",
+      "description": "Only items with this status, for example active or archived. Empty exports every status.",
+      "editor": "textfield",
+      "sectionCaption": "Filters",
+      "sectionDescription": "All optional. Leave them empty to export everything."
+    },
+    "updatedSince": {
+      "title": "Changed since",
+      "type": "string",
+      "description": "Only items created or changed at or after this date (for example 2026-12-01 or 2026-12-01T08:00:00Z). Use it on a schedule to export only what changed.",
+      "editor": "datepicker"
+    },
+    "search": {
+      "title": "Search text",
+      "type": "string",
+      "description": "Only items matching this text, the same search as in the Crossly inventory page.",
+      "editor": "textfield"
+    },
+    "skuPrefix": {
+      "title": "SKU starts with",
+      "type": "string",
+      "description": "Only items whose SKU starts with this text, for example SHOE-. Case sensitive.",
+      "editor": "textfield"
+    },
+    "platforms": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "Marketplace ids as Crossly names them (lower case, one per line). With Listed on, only items with a live listing on any of them. Empty means no marketplace filter.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "platformMode": {
+      "title": "Marketplace filter means",
+      "type": "string",
+      "description": "Used only when Marketplaces is filled in. Listed on: items live on any of those marketplaces. Not listed on: items live on none of them, which finds stock you have not crosslisted yet.",
+      "editor": "select",
+      "enum": ["listed", "not_listed"],
+      "enumTitles": ["Listed on any of them", "Not listed on any of them"],
+      "default": "listed"
+    },
+    "maxItems": {
+      "title": "Maximum items",
+      "type": "integer",
+      "description": "Stop after this many exported items. 0 means no limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "sectionCaption": "Options"
+    }
+  },
+  "required": []
+}

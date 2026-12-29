@@ -1,0 +1,7 @@
+{
+  "title": "Crossly Inventory Exporter",
+  "seoTitle": "Crossly Inventory Exporter: Stock to Spreadsheet",
+  "seoDescription": "Export your Crossly inventory to a dataset: SKU, stock, cost, storage location and more. Filter by status or date, then download as CSV, Excel or JSON.",
+  "description": "Export your whole Crossly inventory, or a filtered slice, to an Apify dataset: SKU, title, stock, cost, storage location, tags and dates. Download it as CSV, Excel or JSON, or feed a sheet or BI tool on a schedule. Read only. No Actor fee, you pay only Apify platform usage.",
+  "categories": ["ECOMMERCE", "INTEGRATIONS", "BUSINESS"]
+}

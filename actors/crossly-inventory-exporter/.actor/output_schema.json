@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Inventory Exporter output",
+  "description": "One row per inventory item, plus a run summary.",
+  "properties": {
+    "inventory": {
+      "type": "string",
+      "title": "Inventory",
+      "description": "One row per item: SKU, title, status, stock, cost, storage and dates.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "stock": {
+      "type": "string",
+      "title": "Stock levels",
+      "description": "SKU and stock counters only.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=stock"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Items read and exported, and the filters used.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the inventory item."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Your SKU."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The item's title."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Item status, for example active or archived."
+      },
+      "quantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units on hand (available plus reserved)."
+      },
+      "quantityAvailable": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units free to sell."
+      },
+      "quantityReserved": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units held by open orders."
+      },
+      "quantitySold": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units sold so far."
+      },
+      "brand": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Brand."
+      },
+      "condition": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Condition, for example new_with_tags or good_used."
+      },
+      "size": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Size."
+      },
+      "color": {
+        "type": "array",
+        "description": "Colours."
+      },
+      "categoryMain": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Main category."
+      },
+      "categorySub": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Sub category."
+      },
+      "tags": {
+        "type": "array",
+        "description": "Tags."
+      },
+      "labels": {
+        "type": "array",
+        "description": "Your internal labels."
+      },
+      "originalPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Original retail price (MSRP), when set."
+      },
+      "costBasis": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "What the item cost you per unit, in the main currency unit."
+      },
+      "priceFloor": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The lowest price you accept, when set."
+      },
+      "supplierName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Supplier name."
+      },
+      "warehouseLocation": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where the item is stored."
+      },
+      "storageBin": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Storage bin."
+      },
+      "reorderPoint": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Stock level at which to reorder."
+      },
+      "weightLb": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Weight, pounds part."
+      },
+      "weightOz": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Weight, ounces part."
+      },
+      "imageUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL of the primary photo."
+      },
+      "imageCount": {
+        "type": "integer",
+        "description": "Number of photos."
+      },
+      "notes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Your private notes."
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "How the item was added."
+      },
+      "firstListedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the item was first listed."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the item was created."
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the item last changed."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Inventory",
+      "description": "One row per inventory item.",
+      "transformation": {
+        "fields": [
+          "sku",
+          "title",
+          "status",
+          "quantityAvailable",
+          "quantityReserved",
+          "quantitySold",
+          "costBasis",
+          "brand",
+          "warehouseLocation",
+          "storageBin",
+          "updatedAt",
+          "id"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "quantityAvailable": {
+            "label": "Available"
+          },
+          "quantityReserved": {
+            "label": "Reserved"
+          },
+          "quantitySold": {
+            "label": "Sold"
+          },
+          "costBasis": {
+            "label": "Unit cost"
+          },
+          "brand": {
+            "label": "Brand"
+          },
+          "warehouseLocation": {
+            "label": "Location"
+          },
+          "storageBin": {
+            "label": "Bin"
+          },
+          "updatedAt": {
+            "label": "Updated"
+          },
+          "id": {
+            "label": "Crossly id"
+          }
+        }
+      }
+    },
+    "stock": {
+      "title": "Stock levels",
+      "description": "Just the SKU and the stock counters.",
+      "transformation": {
+        "fields": [
+          "sku",
+          "title",
+          "quantity",
+          "quantityAvailable",
+          "quantityReserved",
+          "quantitySold",
+          "reorderPoint"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "quantity": {
+            "label": "On hand"
+          },
+          "quantityAvailable": {
+            "label": "Available"
+          },
+          "quantityReserved": {
+            "label": "Reserved"
+          },
+          "quantitySold": {
+            "label": "Sold"
+          },
+          "reorderPoint": {
+            "label": "Reorder point"
+          }
+        }
+      }
+    }
+  }
+}
