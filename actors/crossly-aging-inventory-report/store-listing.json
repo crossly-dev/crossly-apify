@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Aging Inventory Report",
+  "seoTitle": "Crossly Aging Inventory Report: Unsold Stock",
+  "seoDescription": "Find items unsold for more than N days with cost, days unsold and age buckets. Get a dataset plus a readable report of the cash tied up in slow stock.",
+  "description": "Lists Crossly items unsold for more than N days with cost and days unsold, sorted oldest first, plus a readable HTML report of the cash tied up in slow stock. Read only. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "BUSINESS",
+    "AUTOMATION"
+  ]
+}

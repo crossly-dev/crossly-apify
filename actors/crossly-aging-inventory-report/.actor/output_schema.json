@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Aging Inventory Report output",
+  "description": "The result rows of the run, plus a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per unsold item, oldest first.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Totals for the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    },
+    "report": {
+      "type": "string",
+      "title": "Readable report",
+      "description": "An HTML report: totals, age buckets and the oldest items.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT"
+    }
+  }
+}

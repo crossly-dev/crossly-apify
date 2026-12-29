@@ -1,0 +1,43 @@
+{
+  "title": "Crossly Aging Inventory Report input",
+  "description": "Reads your Crossly inventory and reports the items unsold for at least the number of days you choose. Without a token the run writes sample rows and a sample report.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "minDays": {
+      "title": "Unsold for at least (days)",
+      "type": "integer",
+      "description": "Report items first listed at least this many days ago and still in stock.",
+      "editor": "number",
+      "default": 90,
+      "minimum": 1,
+      "maximum": 5000,
+      "sectionCaption": "What to report"
+    },
+    "includeUnlisted": {
+      "title": "Include unlisted items",
+      "type": "boolean",
+      "description": "Items never listed are counted from the date you acquired them (or created them in Crossly). Turn off to report only items that have been listed.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxItems": {
+      "title": "Maximum items to check",
+      "type": "integer",
+      "description": "Stop reading after this many inventory items. 0 means no limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "sectionCaption": "Options"
+    }
+  },
+  "required": []
+}

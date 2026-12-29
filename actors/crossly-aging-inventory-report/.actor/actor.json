@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-aging-inventory-report",
+  "title": "Crossly Aging Inventory Report",
+  "description": "Lists Crossly items unsold for more than N days with cost and days unsold, sorted oldest first, plus a readable HTML report of the cash tied up in slow stock. Read only. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

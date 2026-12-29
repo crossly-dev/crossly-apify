@@ -1,0 +1,146 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Crossly inventory item id."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU of the item."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Item title."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Item status."
+      },
+      "quantityAvailable": {
+        "type": "number",
+        "description": "Units still in stock."
+      },
+      "daysUnsold": {
+        "type": "integer",
+        "description": "Whole days since the first listing (or acquisition)."
+      },
+      "daysBasis": {
+        "type": "string",
+        "enum": [
+          "listed",
+          "acquired",
+          "created"
+        ],
+        "description": "Which date the days are counted from."
+      },
+      "bucket": {
+        "type": "string",
+        "description": "Age bucket: under-60, 60-90, 90-180, 180-365 or 365+."
+      },
+      "firstListedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the item first went live."
+      },
+      "unitCost": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Cost of one unit in your account currency, null when unknown."
+      },
+      "totalCost": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Unit cost times units in stock, null when the cost is unknown."
+      },
+      "originalPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Original price recorded on the item."
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Labels on the item."
+      },
+      "warehouseLocation": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where the item sits."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Aged items",
+      "description": "One row per unsold item, oldest first.",
+      "transformation": {
+        "fields": [
+          "sku",
+          "title",
+          "quantityAvailable",
+          "daysUnsold",
+          "daysBasis",
+          "unitCost",
+          "totalCost",
+          "bucket"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "quantityAvailable": {
+            "label": "Quantity Available"
+          },
+          "daysUnsold": {
+            "label": "Days Unsold"
+          },
+          "daysBasis": {
+            "label": "Counted from"
+          },
+          "unitCost": {
+            "label": "Unit Cost"
+          },
+          "totalCost": {
+            "label": "Total Cost"
+          },
+          "bucket": {
+            "label": "Bucket"
+          }
+        }
+      }
+    }
+  }
+}
