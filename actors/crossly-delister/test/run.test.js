@@ -66,7 +66,8 @@ test('a confirmed run delists once per listing with an Idempotency-Key, within t
   const sent = delists(fetchImpl);
   assert.equal(sent.length, 1);
   assert.match(sent[0].headers['Idempotency-Key'], /^crossly-apify-[0-9a-f]{40}$/);
-  assert.deepEqual(sent[0].body, { listingIds: [id(1)] });
+  // the delist names the marketplaces, so a copy that went live elsewhere after the preview is not touched
+  assert.deepEqual(sent[0].body, { listingIds: [id(1)], platforms: ['ebay'] });
   assert.deepEqual(io.rows.map((r) => r.result), ['changed', 'skipped']);
   assert.equal(io.rows[0].after.bulkJobId, 'job-9');
   assert.equal(io.everything().includes(TEST_TOKEN), false);
@@ -97,4 +98,10 @@ test('age selection sends listedDaysMin, walks every page and maxListings stops 
   const few = fakeIo({ input: { crosslyToken: TEST_TOKEN, platforms: ['ebay'], listedDaysMin: 90, maxListings: 3 }, fetchImpl: api({ listings }) });
   await run(few);
   assert.equal(few.rows.length, 3);
+});
+
+test('a dry run with a token that lacks listings:write is refused up front: the preview endpoint needs it', async () => {
+  const fetchImpl = routeFetch((call) => (call.path === '/v1/me' ? { body: { userId: 'u1', scopes: ['listings:read'] } } : undefined));
+  await assert.rejects(run(fakeIo({ input: input(), fetchImpl })), /lacks the "listings:write" scope/);
+  assert.equal(fetchImpl.writes().length, 0);
 });

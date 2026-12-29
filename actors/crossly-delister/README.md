@@ -12,7 +12,7 @@
 
 - **Choose listings several ways.** By listing id, by SKU list, from an Apify dataset, or by filter: listed for at least N days (`listedDaysMin`), on a marketplace, with a tag, no price change for N days.
 - **Name the marketplaces.** The list is required and `all` is refused.
-- **Never ends a listing where you did not say so.** Crossly's delist ends a listing on every marketplace it is live on. The Actor asks Crossly which marketplaces a delist would touch, and only sends a listing when all of them are ones you named. Others are left alone and reported.
+- **Never ends a listing where you did not say so.** The Actor asks Crossly which marketplaces each listing is live on, and only sends a listing when all of them are ones you named. The delist it sends also names those marketplaces, so nothing else is touched. Listings that are live anywhere else are left alone and reported.
 - **Two confirmations.** Ending a listing needs **Dry run** off, **Confirm changes** ticked and **Allow deletions** ticked.
 - **Capped and idempotent.** 10 listings per run by default, one Idempotency-Key per listing, a result row for each.
 
@@ -22,7 +22,7 @@
 
 1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the scopes this Actor needs. No account yet? [Create a free one](https://crossly.net/register).
 2. Open **Crossly Delister** on Apify and paste the token into **Crossly token** (Apify stores it encrypted).
-3. Create a token with the `listings:read` and `listings:write` scopes (`listings:read` is enough for a dry run).
+3. The token needs the `listings:read` and `listings:write` scopes, for a dry run too: the preview Crossly offers for a delist asks for `listings:write`, although it changes nothing.
 4. Name the **Marketplaces to end listings on** and choose the listings, for example `listedDaysMin: 90`.
 5. Run it as a dry run and read the table: each row shows the marketplaces the listing is live on now, and whether it would be ended.
 6. Turn **Dry run** off, tick **Confirm changes** and **Allow deletions**, and run again.
@@ -111,10 +111,10 @@ The Actor itself is free: there is no per-result or monthly Actor fee. You pay o
 ## FAQ
 
 **Does it change anything in my Crossly account?**
-Only in a confirmed run with **Allow deletions** ticked. Then it asks Crossly to delist each listing: **the listing is ended on the marketplaces it is live on**. A dry run asks Crossly which marketplaces a delist would touch (a preview that changes nothing) and sends no delist.
+Only in a confirmed run with **Allow deletions** ticked. Then it asks Crossly to delist each listing: **the listing is taken down on the marketplaces you named** (ended, or unlisted where a marketplace has a reversible take-down). Crossly queues the work and returns a job id (`after.bulkJobId`); the take-down itself happens in the background, and a marketplace can still refuse it, which you see in Crossly's Publishing queue. A dry run asks Crossly which marketplaces a delist would touch (a preview that changes nothing) and sends no delist.
 
 **Can it end a listing on a marketplace I did not name?**
-No. If a listing is live anywhere you did not name, it is left alone, because Crossly's delist cannot end a listing on only one of several marketplaces. The row says which marketplace stopped it.
+No. If a listing is live anywhere you did not name, it is left alone and the row says which marketplace stopped it. A listing that is sent is sent with the list of marketplaces to take it down on.
 
 **Can I undo it?**
 An ended listing is not restored by this Actor. You can publish the listing again from Crossly, or with the Crossposter Actor.
