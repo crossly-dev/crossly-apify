@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-inventory-archiver",
+  "title": "Crossly Inventory Archiver",
+  "description": "Archives Crossly inventory items that are sold out for N days, listed by SKU or carrying a label. Dry run by default, a low cap per run and a row per item. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

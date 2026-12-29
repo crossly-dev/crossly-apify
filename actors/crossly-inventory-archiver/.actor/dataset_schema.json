@@ -1,0 +1,116 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "archive_item."
+      },
+      "targetType": {
+        "type": "string",
+        "description": "inventory_item."
+      },
+      "targetId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly inventory item id."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU or title of the item."
+      },
+      "before": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Status and units available before the run."
+      },
+      "after": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "The status the row asked for."
+      },
+      "result": {
+        "type": "string",
+        "enum": [
+          "changed",
+          "would_change",
+          "unchanged",
+          "skipped",
+          "failed"
+        ],
+        "description": "changed: archived. would_change: a dry run. skipped: over the limit or archiving not allowed. failed: refused by Crossly."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the row failed."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Detail, for example why a row was skipped."
+      }
+    },
+    "required": [
+      "action",
+      "result"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Changes",
+      "description": "One row per item the run archived or would archive.",
+      "transformation": {
+        "fields": [
+          "result",
+          "label",
+          "targetId",
+          "before",
+          "after",
+          "error",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": {
+            "label": "Result"
+          },
+          "label": {
+            "label": "Item"
+          },
+          "targetId": {
+            "label": "Crossly id"
+          },
+          "before": {
+            "label": "Before"
+          },
+          "after": {
+            "label": "After"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "note": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Crossly Inventory Archiver input",
+  "description": "Archives inventory items that match your filters. A run is a dry run until you turn Dry run off, tick Confirm changes and tick Allow archiving. Without a token only a SKU list is checked, offline.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read and inventory:write scopes. Stored encrypted by Apify. Leave it empty to check the prefilled rows offline in a dry run.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "soldOutDays": {
+      "title": "Sold out for at least (days)",
+      "type": "integer",
+      "description": "Archive items with no units available that have not changed in Crossly for at least this many days. Leave empty to ignore.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "sectionCaption": "Which items"
+    },
+    "skus": {
+      "title": "SKUs",
+      "type": "array",
+      "description": "Archive the items with these exact SKUs. Leave empty to ignore.",
+      "editor": "stringList",
+      "prefill": [
+        "OLD-SKU-1",
+        "OLD-SKU-2"
+      ]
+    },
+    "label": {
+      "title": "Label",
+      "type": "string",
+      "description": "Only items carrying this label. Combined with the other filters: an item must match all of them.",
+      "editor": "textfield"
+    },
+    "onlyOutOfStock": {
+      "title": "Only items with no units available",
+      "type": "boolean",
+      "description": "On (the default): items that still have units available are never archived. Turn off to archive in-stock items that match a SKU or label.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would change and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your Crossly data. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "allowDelete": {
+      "title": "Allow archiving",
+      "type": "boolean",
+      "description": "Archiving takes an item out of your active inventory. It only runs when this is ticked (and Dry run is off and Confirm changes is ticked).",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}

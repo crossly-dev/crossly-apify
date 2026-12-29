@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Inventory Archiver",
+  "seoTitle": "Crossly Inventory Archiver: Archive Old Items",
+  "seoDescription": "Archive Crossly inventory items that are sold out for N days, match a SKU list or carry a label. Dry run first, a cap per run and a row for every change.",
+  "description": "Archives Crossly inventory items that are sold out for N days, listed by SKU or carrying a label. Dry run by default, a low cap per run and a row per item. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}
