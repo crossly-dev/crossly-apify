@@ -1,6 +1,6 @@
 {
   "name": "crossly-offer-auto-responder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Crossly Offer Auto Responder, an Apify Actor for Crossly.",
   "type": "module",
   "private": true,

@@ -3,38 +3,108 @@
   "fields": {
     "type": "object",
     "properties": {
-      "action": { "type": "string", "description": "What the row asked for." },
-      "targetType": { "type": "string", "description": "The kind of thing changed." },
-      "targetId": { "type": ["string", "null"], "description": "Crossly id of the thing changed." },
-      "label": { "type": ["string", "null"], "description": "A human name for it (SKU or title)." },
-      "before": { "description": "The value before the run, when known." },
-      "after": { "description": "The value the row asked for." },
+      "action": {
+        "type": "string",
+        "description": "What the row asked for."
+      },
+      "targetType": {
+        "type": "string",
+        "description": "The kind of thing changed."
+      },
+      "targetId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the thing changed."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "A human name for it (SKU or title)."
+      },
+      "before": {
+        "description": "The offer: kind (marketplace or own_shop), marketplace id, amount in cents, listing price and floor in cents, and the offer as a percent of the price."
+      },
+      "after": {
+        "description": "The status the row asked for, the counter price in cents when there is one, and the rule that matched."
+      },
       "result": {
         "type": "string",
-        "enum": ["changed", "would_change", "unchanged", "skipped", "failed"],
-        "description": "changed: applied. would_change: a dry run, nothing applied. unchanged: already at that value. skipped: over the limit or not permitted. failed: invalid row or refused by Crossly."
+        "enum": [
+          "changed",
+          "would_change",
+          "unchanged",
+          "skipped",
+          "failed"
+        ],
+        "description": "changed: sent. would_change: a dry run, nothing sent. unchanged: left open (no rule applies, or the offer has no way to be answered, see the note). skipped: over the limit or declining not permitted. failed: invalid row or refused by Crossly."
       },
-      "error": { "type": ["string", "null"], "description": "Why the row failed." },
-      "note": { "type": ["string", "null"], "description": "Why the row was skipped, or other detail." }
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the row failed."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the row was skipped or left open (rows starting \"Not answered\" were never sent), or other detail."
+      }
     },
-    "required": ["action", "result"]
+    "required": [
+      "action",
+      "result"
+    ]
   },
   "views": {
     "overview": {
       "title": "Changes",
       "description": "One row per attempted change.",
-      "transformation": { "fields": ["result", "action", "label", "targetId", "before", "after", "error", "note"] },
+      "transformation": {
+        "fields": [
+          "result",
+          "action",
+          "label",
+          "targetId",
+          "before",
+          "after",
+          "error",
+          "note"
+        ]
+      },
       "display": {
         "component": "table",
         "properties": {
-          "result": { "label": "Result" },
-          "action": { "label": "Action" },
-          "label": { "label": "Item" },
-          "targetId": { "label": "Crossly id" },
-          "before": { "label": "Before" },
-          "after": { "label": "After" },
-          "error": { "label": "Error" },
-          "note": { "label": "Note" }
+          "result": {
+            "label": "Result"
+          },
+          "action": {
+            "label": "Action"
+          },
+          "label": {
+            "label": "Item"
+          },
+          "targetId": {
+            "label": "Crossly id"
+          },
+          "before": {
+            "label": "Before"
+          },
+          "after": {
+            "label": "After"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "note": {
+            "label": "Note"
+          }
         }
       }
     }
