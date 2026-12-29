@@ -95,3 +95,9 @@ test('a filter walks every page, carries the price from the list, and maxListing
   await run(few);
   assert.equal(few.rows.length, 3);
 });
+
+test('a dry run with a token that lacks listings:write is refused up front: the preview endpoint needs it', async () => {
+  const fetchImpl = routeFetch((call) => (call.path === '/v1/me' ? { body: { userId: 'u1', scopes: ['listings:read'] } } : undefined));
+  await assert.rejects(run(fakeIo({ input: input(), fetchImpl })), /lacks the "listings:write" scope/);
+  assert.equal(fetchImpl.writes().length, 0);
+});

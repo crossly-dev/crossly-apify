@@ -32,6 +32,8 @@ export function readOptions(input) {
   const amount = number(input, 'dropAmount');
   if ((percent === undefined) === (amount === undefined)) throw new FatalRunError('Set exactly one of "dropPercent" or "dropAmount".');
   if (percent !== undefined && percent > 90) throw new FatalRunError('"dropPercent" must be 90 or less.');
+  // Crossly's price_drop takes a percent of 0.5 to 95 (shared automation/bulk-automation.ts priceDropParamsSchema).
+  if (percent !== undefined && percent < 0.5) throw new FatalRunError('"dropPercent" must be 0.5 or more.');
   const floor = number(input, 'floorPrice');
   if (floor === undefined) throw new FatalRunError('"floorPrice" is required: the lowest price a drop may reach, in the listing currency (for example 12.50).');
   const platforms = readPlatforms(input, 'platforms');
@@ -94,7 +96,8 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: [options.write.live ? 'listings:write' : 'listings:read'] });
+    // The automation preview is a POST that Crossly gates on listings:write, so a dry run with a token needs it too.
+    await checkToken(client, { allOf: ['listings:read', 'listings:write'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The input is checked, nothing is read from Crossly.');
   }

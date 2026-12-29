@@ -7,7 +7,7 @@
     "crosslyToken": {
       "title": "Crossly token",
       "type": "string",
-      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scope. Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes (both are needed for a dry run too). Stored encrypted by Apify. Optional only in a dry run, which then checks the input offline.",
       "editor": "textfield",
       "isSecret": true,
       "sectionCaption": "Crossly account"
@@ -17,7 +17,7 @@
       "type": "number",
       "description": "Lower each price by this percent (for example 10). Set this or Drop by amount, not both.",
       "editor": "number",
-      "minimum": 0.1,
+      "minimum": 0.5,
       "maximum": 90,
       "prefill": 10,
       "sectionCaption": "The drop"

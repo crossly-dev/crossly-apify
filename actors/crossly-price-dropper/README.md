@@ -22,7 +22,7 @@
 
 1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the scopes this Actor needs. No account yet? [Create a free one](https://crossly.net/register).
 2. Open **Crossly Price Dropper** on Apify and paste the token into **Crossly token** (Apify stores it encrypted).
-3. Create a token with the `listings:read` and `listings:write` scopes (`listings:read` is enough for a dry run).
+3. The token needs the `listings:read` and `listings:write` scopes, for a dry run too: the preview Crossly offers for a price drop asks for `listings:write`, although it changes nothing.
 4. Set the drop (**Drop by percent** or **Drop by amount**) and the **Floor price**, and choose the listings, for example `noPriceChangeDays: 14`.
 5. Run it as a dry run and read the table: *Before* and *After* are the price now and the price the drop would set.
 6. Turn **Dry run** off, tick **Confirm changes** and run again.
@@ -94,10 +94,10 @@ The Actor itself is free: there is no per-result or monthly Actor fee. You pay o
 ## FAQ
 
 **Does it change anything in my Crossly account?**
-Only in a confirmed run. Then it starts Crossly's price-drop automation for each listing, which **lowers the price on the live marketplace listings**. A dry run only previews.
+Only in a confirmed run. Then it starts Crossly's price-drop automation for each listing, which **lowers the price on the live marketplace listings**. The drop is taken from each marketplace copy's own price, so a copy with its own price gets its own new price; the row's `after` is the new price of the first copy Crossly reports and `before` is the listing's price in Crossly. A dry run only previews.
 
 **Can a price go below my floor?**
-The floor is sent to Crossly with every drop, and the Actor refuses to send a listing whose previewed price is under it.
+The floor is sent to Crossly with every drop, and the Actor refuses to send a listing whose previewed price is under it. A floor you set on the listing or its item in Crossly also applies: Crossly uses the higher of the two.
 
 **Will it drop a price again on the next run?**
 Yes, if you run it again and the listing still matches your filter. Use `noPriceChangeDays` so a listing that was just repriced is left out.
