@@ -2,7 +2,7 @@
 // own bulk automation "share". Crossly's automation guardrails (daily caps, pacing, plan limits) apply to every step.
 // Crossly operations used (each one exists in https://crossly.net/openapi/seller.json):
 //   GET  /v1/me                                       getMe                                   token and scope check
-//   GET  /v1/automation/sharing-schedules/options     listAutomationSharingScheduleOptions    which marketplaces can share
+//   GET  /v1/automation/sharing-schedules/options     listAutomationSharingScheduleOptions    which marketplaces can share (automation:read; optional)
 //   GET  /v1/listings/{id}                            getListing                              preview: live marketplaces, last shared
 //   POST /v1/listings/bulk-automation                 createListingBulkAutomation             verb "share", one listing per call
 //
@@ -47,14 +47,25 @@ export function previewListing(listing, options, shareable) {
   };
 }
 
-async function sharingPlatforms(client) {
-  const res = await client.get('/v1/automation/sharing-schedules/options');
+/**
+ * Which marketplaces can share. That list is behind the automation:read scope; without it (403) the run goes on
+ * with "unknown" and Crossly itself leaves out the marketplaces that cannot share.
+ */
+async function sharingPlatforms(client, io) {
+  let res;
+  try {
+    res = await client.get('/v1/automation/sharing-schedules/options');
+  } catch (err) {
+    if (err?.status !== 403) throw err;
+    io?.log?.warning?.('The token has no automation:read scope, so the list of marketplaces that can share was not read. Crossly decides per listing.');
+    return null;
+  }
   const rows = Array.isArray(res?.data) ? res.data : [];
   return new Set(rows.filter((r) => (r.actions ?? []).includes('share')).map((r) => String(r.platform).toLowerCase()));
 }
 
-export async function* planChanges(options, client) {
-  const shareable = client ? await sharingPlatforms(client) : null;
+export async function* planChanges(options, client, io) {
+  const shareable = client ? await sharingPlatforms(client, io) : null;
   for (const id of options.listingIds) {
     const base = { action: 'share', targetType: 'listing', targetId: id };
     if (!UUID.test(id)) {
@@ -106,11 +117,13 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, options.write.live ? { anyOf: ['listings:write', 'automation:write'] } : { anyOf: ['listings:read'] });
+    // Checked against Crossly's route (api-v1 write/listings-bulk/automation.ts): the share is behind listings:write
+    // and nothing else (automation:write does not reach it), and reading a listing is listings:read.
+    await checkToken(client, { allOf: options.write.live ? ['listings:read', 'listings:write'] : ['listings:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The listings are not read, so live marketplaces are not shown.');
   }
-  const { counts, fatal } = await applyChanges({ changes: planChanges(options, client), options: options.write, push: io.push, scope: io.runScope });
+  const { counts, fatal } = await applyChanges({ changes: planChanges(options, client, io), options: options.write, push: io.push, scope: io.runScope });
   await io.setValue('SUMMARY', { dryRun: !options.write.live, ...counts, stoppedEarly: fatal ?? null });
   return { message: summarizeChanges(counts, { live: options.write.live, fatal }), failed: Boolean(fatal) };
 }

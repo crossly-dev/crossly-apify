@@ -7,7 +7,7 @@
     "crosslyToken": {
       "title": "Crossly token",
       "type": "string",
-      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes. Stored encrypted by Apify. Optional only in a dry run, which then skips reading your listings.",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes (automation:read is optional: it lets the preview name the marketplaces that cannot share). Stored encrypted by Apify. Optional only in a dry run, which then skips reading your listings.",
       "editor": "textfield",
       "isSecret": true,
       "sectionCaption": "Crossly account"

@@ -88,3 +88,25 @@ test('bad input is refused with a message that names the field', async () => {
   await run(io);
   assert.match(io.rows[0].error, /UUID/);
 });
+
+test('only listings:read and listings:write are needed: without automation:read the share list is skipped, not fatal', async () => {
+  const fetchImpl = routeFetch((call) => {
+    if (call.path === '/v1/me') return { body: { userId: 'u1', scopes: ['listings:read', 'listings:write'] } };
+    if (call.path === '/v1/automation/sharing-schedules/options') return { status: 403, body: { error: { code: 'insufficient_scope', message: 'This action requires scope automation:read.', required: 'automation:read' } } };
+    if (call.path === '/v1/listings/bulk-automation') return { body: { data: { verb: 'share', eligible: 1, skipped: 0, skippedWhy: [], runs: [{ runId: 'run-1', workflowId: 'wf', items: 1 }], rows: [{ listingId: A, eligible: true, platforms: ['poshmark', 'mercari'], skipped: [{ platform: 'ebay', reason: 'no sharing' }] }] } } };
+    const m = call.path.match(/^\/v1\/listings\/([^/]+)$/);
+    return m && LISTINGS[m[1]] ? { body: LISTINGS[m[1]] } : undefined;
+  });
+  const io = fakeIo({ input: input({ listingIds: [A], dryRun: false, confirmChanges: true }), fetchImpl });
+  await run(io);
+  assert.deepEqual(io.rows.map((r) => r.result), ['changed']);
+  // Crossly's answer names the marketplaces it really ran on
+  assert.deepEqual(io.rows[0].after.sharedOn, ['poshmark', 'mercari']);
+  assert.match(io.logs.join('\n'), /automation:read/);
+});
+
+test('a token with automation:write but no listings:write is refused before anything is sent', async () => {
+  const fetchImpl = routeFetch((call) => (call.path === '/v1/me' ? { body: { userId: 'u1', scopes: ['listings:read', 'automation:write'] } } : undefined));
+  await assert.rejects(run(fakeIo({ input: input({ dryRun: false, confirmChanges: true }), fetchImpl })), /lacks the "listings:write" scope/);
+  assert.equal(fetchImpl.writes().length, 0);
+});

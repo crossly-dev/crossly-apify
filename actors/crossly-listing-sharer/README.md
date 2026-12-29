@@ -20,7 +20,7 @@
 
 ## How to use it
 
-1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the `listings:read` and `listings:write` scopes (a token with `automation:write` also works for the live run). No account yet? [Create a free one](https://crossly.net/register).
+1. In Crossly open **Settings → API & developers → Personal Access Tokens** and create a token (it starts with `crossly_pat_`) with the `listings:read` and `listings:write` scopes. Add `automation:read` if you want the preview to name the marketplaces that cannot share; without it Crossly still leaves them out when the run is live. No account yet? [Create a free one](https://crossly.net/register).
 2. Open **Crossly Listing Sharer** on Apify and paste the token into **Crossly token** (Apify stores it encrypted).
 3. Paste the listing ids and press **Start** with Dry run on. Read the rows.
 4. When the preview looks right, run again with **Dry run** off and **Confirm changes** ticked.
