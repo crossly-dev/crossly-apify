@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Delister",
+  "seoTitle": "Crossly Delister: End Stale Listings Safely",
+  "seoDescription": "End the listings you select on the marketplaces you name, by SKU list, age or filter. Dry run by default, two confirmations to go live, capped per run.",
+  "description": "End listings you select (SKU list, older than N days, a marketplace) on the marketplaces you name. Dry run by default; ending a listing needs Confirm changes and Allow deletions. Capped per run. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "INTEGRATIONS"
+  ]
+}
