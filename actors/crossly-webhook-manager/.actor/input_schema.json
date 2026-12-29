@@ -1,0 +1,75 @@
+{
+  "title": "Crossly Webhook Manager input",
+  "description": "List the webhooks your Crossly account should have. The Actor creates the missing ones and fixes the events of existing ones. Nothing is removed unless you allow it. A run is a dry run until you turn Dry run off and tick Confirm changes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the webhooks:read scope, plus webhooks:write to apply changes. Stored encrypted by Apify. Optional only in a dry run, which then checks the list offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "webhooks": {
+      "title": "Webhooks the account should have",
+      "type": "array",
+      "description": "A JSON array. Each entry has a url (https), events (a list of event names such as order.created) and optionally kind (json, slack, discord, teams, google_chat, mattermost, basecamp or zapier; default json), name, description and enabled. A webhook is matched by its url.",
+      "editor": "json",
+      "prefill": [
+        {
+          "url": "https://example.com/hooks/crossly-orders",
+          "events": ["order.created", "order.shipped"],
+          "name": "Order alerts"
+        },
+        {
+          "url": "https://example.com/hooks/crossly-inventory",
+          "kind": "json",
+          "events": ["inventory.quantity_changed"],
+          "description": "Stock sync"
+        }
+      ],
+      "sectionCaption": "What it should look like"
+    },
+    "protectedUrlPatterns": {
+      "title": "Never remove URLs containing",
+      "type": "array",
+      "description": "Text fragments (for example hooks.zapier.com). A webhook whose URL contains one of them is never removed, even when it is not in the list and deletions are allowed. Webhooks that belong to a connected app are never touched.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would be created, changed or removed, and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your webhooks. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make (creations, updates and removals together). Entries beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "allowDelete": {
+      "title": "Allow deletions",
+      "type": "boolean",
+      "description": "Off (the default): webhooks that are not in the list are only reported, as skipped. On: they are deleted, except the protected ones. Check the dry run first, because webhooks made by other tools count as not in the list.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}

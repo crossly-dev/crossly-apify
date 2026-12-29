@@ -1,0 +1,7 @@
+{
+  "title": "Crossly Webhook Manager",
+  "seoTitle": "Crossly Webhook Manager: Keep Webhooks in Sync",
+  "seoDescription": "Keep your Crossly outbound webhooks equal to a list: create the missing ones, fix their events, remove extras on request. Dry run first. No Actor fee.",
+  "description": "Keep the outbound webhooks of your Crossly account equal to a list you maintain: create missing ones, fix events and names, and remove extras only when you allow it. Dry run first, secrets never shown. No Actor fee, you pay only Apify platform usage.",
+  "categories": ["DEVELOPER_TOOLS", "AUTOMATION", "INTEGRATIONS"]
+}
