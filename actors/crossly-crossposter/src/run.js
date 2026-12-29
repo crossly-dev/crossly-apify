@@ -67,7 +67,8 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: [options.write.live ? 'listings:write' : 'listings:read'] });
+    // Crossly compares scopes exactly: listings:write does not include listings:read, and the run reads listings.
+    await checkToken(client, { allOf: options.write.live ? ['listings:read', 'listings:write'] : ['listings:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The input is checked, nothing is read from Crossly.');
   }
