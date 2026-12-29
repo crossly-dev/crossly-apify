@@ -40,6 +40,18 @@ const PRIORITY = [
   'crossly-low-stock-monitor',
 ];
 
+// A write Actor changes a seller's real data, so it goes public only after its request bodies were checked against
+// Crossly's own route code (not just the OpenAPI text). Add a name here when that check is done. Read Actors and
+// anything already public are not affected.
+const VERIFIED_WRITES = new Set(['crossly-importer']);
+const modeOf = (name) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'actors', name, 'package.json'), 'utf8')).crossly?.mode ?? 'read';
+  } catch {
+    return 'read';
+  }
+};
+
 const api = async (method, p, body) => {
   const res = await fetch(`https://api.apify.com/v2${p}`, {
     method,
@@ -91,6 +103,10 @@ for (const name of folders) {
   }
   if (published >= MAX) {
     waiting.push(name);
+    continue;
+  }
+  if (modeOf(name) === 'write' && !VERIFIED_WRITES.has(name)) {
+    waiting.push(`${name} (write Actor, not verified yet)`);
     continue;
   }
   if (!act.taggedBuilds?.latest) {
