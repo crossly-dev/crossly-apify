@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Ship Queue Monitor",
+  "seoTitle": "Crossly Ship Queue Monitor: Overdue Orders",
+  "seoDescription": "List every order still waiting to ship with its ship-by date and an overdue flag, and optionally post a summary to Slack or Discord on a schedule.",
+  "description": "See every order still waiting to ship, sorted by urgency, with ship-by dates, hours left and overdue flags. Optionally posts a short summary to a notification URL on a schedule. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "AUTOMATION"
+  ]
+}

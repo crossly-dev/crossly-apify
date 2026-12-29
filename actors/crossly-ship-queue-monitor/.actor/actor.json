@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-ship-queue-monitor",
+  "title": "Crossly Ship Queue Monitor",
+  "description": "See every order still waiting to ship, sorted by urgency, with ship-by dates, hours left and overdue flags. Optionally posts a short summary to a notification URL on a schedule. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Crossly Ship Queue Monitor input",
+  "description": "Lists the orders in your Crossly ship queue with ship-by dates and overdue flags, and can post a summary to a URL you give. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "statuses": {
+      "title": "Queue statuses",
+      "type": "array",
+      "description": "Which order statuses count as waiting to ship: needs_fulfillment (no label yet), label_purchased (label ready, not scanned) and late_shipment.",
+      "editor": "stringList",
+      "default": ["needs_fulfillment", "label_purchased", "late_shipment"],
+      "prefill": ["needs_fulfillment", "label_purchased", "late_shipment"],
+      "sectionCaption": "Options"
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only orders from this marketplace id (for example the id shown in the platform column of an earlier run). Empty means all.",
+      "editor": "textfield"
+    },
+    "dueWithinHours": {
+      "title": "Due soon within (hours)",
+      "type": "integer",
+      "description": "An order whose ship-by time is still ahead but within this many hours is flagged dueSoon.",
+      "editor": "number",
+      "default": 24,
+      "minimum": 1,
+      "maximum": 720
+    },
+    "onlyLate": {
+      "title": "Only overdue and due soon",
+      "type": "boolean",
+      "description": "Write only the orders that are overdue or due soon. The summary still counts the whole queue.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many orders. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    },
+    "notifyUrl": {
+      "title": "Notification URL",
+      "type": "string",
+      "description": "Optional. An https URL that receives a short text summary: a Slack or Discord incoming webhook, or any endpoint that accepts JSON. Treat it like a password: it is stored encrypted and never logged.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notification"
+    },
+    "notifyWhen": {
+      "title": "Notify when",
+      "type": "string",
+      "description": "lateOrDueSoon (the default) sends only when something is overdue or due soon, so a scheduled run stays quiet on a good day. always sends after every run.",
+      "editor": "select",
+      "enum": ["lateOrDueSoon", "always"],
+      "enumTitles": ["Something is overdue or due soon", "After every run"],
+      "default": "lateOrDueSoon"
+    }
+  },
+  "required": []
+}

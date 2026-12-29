@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "orderId": { "type": "string", "description": "Crossly order id." },
+      "orderNumber": { "type": ["string", "null"], "description": "Crossly's readable order number, when the order has one." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id the order came from." },
+      "platformOrderId": { "type": ["string", "null"], "description": "The marketplace's own order id." },
+      "status": { "type": ["string", "null"], "description": "Order status: needs_fulfillment, label_purchased or late_shipment." },
+      "itemTitle": { "type": ["string", "null"], "description": "Title of the item sold." },
+      "sku": { "type": ["string", "null"], "description": "SKU of the item sold." },
+      "quantity": { "type": ["number", "null"], "description": "Units ordered." },
+      "orderedAt": { "type": ["string", "null"], "description": "When the order was placed (ISO 8601)." },
+      "shipByAt": { "type": ["string", "null"], "description": "The ship-by deadline (ISO 8601); null when the marketplace sends none." },
+      "shippedAt": { "type": ["string", "null"], "description": "When it shipped; normally null in the queue." },
+      "deliveredAt": { "type": ["string", "null"], "description": "When it was delivered; normally null in the queue." },
+      "carrier": { "type": ["string", "null"], "description": "Carrier, when a label exists." },
+      "trackingNumber": { "type": ["string", "null"], "description": "Tracking number, when a label exists." },
+      "shipToCity": { "type": ["string", "null"], "description": "Destination city. No street, name, email or phone is ever output." },
+      "shipToRegion": { "type": ["string", "null"], "description": "Destination state or region." },
+      "shipToCountry": { "type": ["string", "null"], "description": "Destination country." },
+      "waitingSince": { "type": ["string", "null"], "description": "When the order last entered the ship queue." },
+      "hoursUntilShipBy": { "type": ["number", "null"], "description": "Hours until the ship-by time; negative once it has passed; null without a deadline." },
+      "overdue": { "type": "boolean", "description": "The ship-by time has passed and the order is still in the queue." },
+      "dueSoon": { "type": "boolean", "description": "Not overdue yet, but due within the chosen number of hours." }
+    },
+    "required": ["orderId"]
+  },
+  "views": {
+    "overview": {
+      "title": "Ship queue",
+      "description": "Orders waiting to ship, most urgent first.",
+      "transformation": { "fields": ["overdue", "dueSoon", "hoursUntilShipBy", "shipByAt", "orderNumber", "platform", "itemTitle", "sku", "quantity", "status", "shipToCity", "shipToRegion", "shipToCountry"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "overdue": { "label": "Overdue" },
+          "dueSoon": { "label": "Due soon" },
+          "hoursUntilShipBy": { "label": "Hours left" },
+          "shipByAt": { "label": "Ship by" },
+          "orderNumber": { "label": "Order" },
+          "platform": { "label": "Marketplace" },
+          "itemTitle": { "label": "Item" },
+          "sku": { "label": "SKU" },
+          "quantity": { "label": "Qty" },
+          "status": { "label": "Status" },
+          "shipToCity": { "label": "City" },
+          "shipToRegion": { "label": "Region" },
+          "shipToCountry": { "label": "Country" }
+        }
+      }
+    }
+  }
+}
