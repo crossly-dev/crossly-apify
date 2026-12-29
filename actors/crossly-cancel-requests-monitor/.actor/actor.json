@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-cancel-requests-monitor",
+  "title": "Crossly Cancel Requests Monitor",
+  "description": "List buyer cancel requests that still need your answer, with the respond-by deadline, reason and refund amount. Optionally posts a short summary to a notification URL on a schedule. Read only. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

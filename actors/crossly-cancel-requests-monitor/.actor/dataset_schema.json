@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "eventId": { "type": "string", "description": "Id of the cancel request event." },
+      "orderId": { "type": ["string", "null"], "description": "Crossly order id." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id the order came from." },
+      "state": { "type": ["string", "null"], "description": "open, declined, approved or closed." },
+      "requestedAt": { "type": ["string", "null"], "description": "When the buyer asked (ISO 8601)." },
+      "respondBy": { "type": ["string", "null"], "description": "Deadline to answer (ISO 8601), when there is one." },
+      "hoursUntilRespondBy": { "type": ["number", "null"], "description": "Hours left to answer; negative once the deadline has passed; null without a deadline." },
+      "overdue": { "type": "boolean", "description": "The request is still open and its deadline has passed." },
+      "reason": { "type": ["string", "null"], "description": "The buyer's reason. Email addresses and phone numbers are removed." },
+      "itemTitle": { "type": ["string", "null"], "description": "Title of the item ordered." },
+      "refundAmount": { "type": ["number", "null"], "description": "What the buyer gets back if you approve." },
+      "refundCurrency": { "type": ["string", "null"], "description": "Currency of the refund amount." },
+      "canApprove": { "type": ["boolean", "null"], "description": "Approving is possible: the order has not shipped and is not cancelled." },
+      "approveOnPlatform": { "type": ["boolean", "null"], "description": "Crossly can approve it on the marketplace for you." }
+    },
+    "required": ["eventId"]
+  },
+  "views": {
+    "overview": {
+      "title": "Cancel requests",
+      "description": "Buyer cancel requests, newest first.",
+      "transformation": { "fields": ["overdue", "hoursUntilRespondBy", "respondBy", "platform", "orderId", "itemTitle", "reason", "refundAmount", "refundCurrency", "canApprove", "state"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "overdue": { "label": "Past deadline" },
+          "hoursUntilRespondBy": { "label": "Hours left" },
+          "respondBy": { "label": "Respond by" },
+          "platform": { "label": "Marketplace" },
+          "orderId": { "label": "Order id" },
+          "itemTitle": { "label": "Item" },
+          "reason": { "label": "Reason" },
+          "refundAmount": { "label": "Refund" },
+          "refundCurrency": { "label": "Currency" },
+          "canApprove": { "label": "Can approve" },
+          "state": { "label": "State" }
+        }
+      }
+    }
+  }
+}

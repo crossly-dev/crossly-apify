@@ -1,0 +1,50 @@
+{
+  "title": "Crossly Cancel Requests Monitor input",
+  "description": "Lists the buyer cancel requests waiting for your answer and can post a summary to a URL you give. It never approves or declines anything. Without a token the run writes a sample row.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "onlyOpen": {
+      "title": "Only open requests",
+      "type": "boolean",
+      "description": "Write only requests still waiting for you (state open). Turn it off to also write requests Crossly returns in another state.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Options"
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    },
+    "notifyUrl": {
+      "title": "Notification URL",
+      "type": "string",
+      "description": "Optional. An https URL that receives a short text summary: a Slack or Discord incoming webhook, or any endpoint that accepts JSON. Treat it like a password: it is stored encrypted and never logged.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notification"
+    },
+    "notifyWhen": {
+      "title": "Notify when",
+      "type": "string",
+      "description": "anyOpen (the default) sends only when at least one request is open, so a scheduled run stays quiet otherwise. always sends after every run.",
+      "editor": "select",
+      "enum": ["anyOpen", "always"],
+      "enumTitles": ["At least one request is open", "After every run"],
+      "default": "anyOpen"
+    }
+  },
+  "required": []
+}
