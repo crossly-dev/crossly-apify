@@ -29,7 +29,19 @@ async function* readRows(options, io) {
   if (options.datasetId) yield* io.readDataset(options.datasetId);
 }
 
-const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+// Crossly returns a price as text ("24.00") before and as a number or text after: compare numbers as numbers.
+const norm = (v) => {
+  if (Array.isArray(v)) return v.map(norm);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, norm(v[k])]));
+  if (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v))) return Number(v);
+  return v ?? null;
+};
+const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+// The ops Crossly's preview shows as before / after columns (api-listings services/listings/bulk-edit/sql.ts
+// columnExprs). Any other op (cogs, sku from a preset, policies, a marketplace's own category) has no column in
+// the preview, so an unchanged preview says nothing about it and the row must still be sent.
+const PREVIEWED = new Set(['title', 'description', 'descriptionFooter', 'price', 'condition', 'brand', 'size', 'colors', 'tags', 'quantity']);
+const fullyPreviewed = (fields) => Object.keys(fields).every((k) => PREVIEWED.has(k));
 const reasons = (list) => (list ?? []).map((r) => (r?.reason ? `${r.platform ? `${r.platform}: ` : ''}${r.reason}` : JSON.stringify(r))).join('; ');
 
 export async function* planChanges(options, client, io) {
@@ -75,9 +87,10 @@ export async function* planChanges(options, client, io) {
           yield { ...plan, before: entry.before, error: `Crossly refused the change: ${reasons(entry.rejects)}` };
           continue;
         }
-        before = entry.before;
-        after = entry.after ?? fields;
-        if (same(before, after)) {
+        const shown = Object.keys(entry.after ?? {}).length > 0;
+        before = shown ? entry.before : undefined;
+        after = shown ? entry.after : fields;
+        if (shown && fullyPreviewed(fields) && same(before, after)) {
           yield { ...plan, before, after, noop: true, note: ignoredNote ?? 'The listing already has these values' };
           continue;
         }
@@ -106,7 +119,9 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: [options.write.live ? 'listings:write' : 'listings:read'] });
+    // Crossly compares scopes exactly: listings:write does not include listings:read, and the preview and the SKU
+    // lookup are listings:read.
+    await checkToken(client, { allOf: options.write.live ? ['listings:read', 'listings:write'] : ['listings:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The rows are checked, nothing is read from Crossly.');
   }

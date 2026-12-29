@@ -4,6 +4,10 @@ import { toNumber } from './shared/format.js';
 const SELECTORS = new Set(['id', 'listingId', 'sku', 'SKU', 'fields', 'platform', 'platformPrice']);
 const KNOWN = new Set(['title', 'description', 'price', 'condition', 'brand', 'quantity', 'tags', 'addTags', 'removeTags', 'colors', 'cogs']);
 
+// Checked against Crossly's schema (shared listing-bulk-edit.ts BulkEditUpdatesSchema): price is in the listing
+// currency (dollars, not cents), condition is one of CONDITIONS or null, tags take `set` OR `add` / `remove`.
+export const CONDITIONS = ['new', 'like_new', 'good', 'fair', 'poor', 'refurbished'];
+
 const list = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : []).map((x) => String(x).trim()).filter(Boolean);
 const has = (row, k) => row[k] !== undefined && row[k] !== null && row[k] !== '';
 
@@ -26,6 +30,11 @@ export function fieldsFromRow(row) {
     if (row[key] !== null && typeof row[key] !== 'string') return { error: `"${key}" must be text` };
     fields[key] = { set: row[key] === '' ? null : row[key] };
   }
+  if (fields.condition && typeof fields.condition.set === 'string') {
+    const c = fields.condition.set.trim().toLowerCase().replace(/[ -]+/g, '_');
+    if (!CONDITIONS.includes(c)) return { error: `"condition" must be one of ${CONDITIONS.join(', ')} (or empty to clear it)` };
+    fields.condition = { set: c };
+  }
   if (has(row, 'quantity')) {
     const n = toNumber(row.quantity);
     if (n === null || !Number.isInteger(n) || n < 0) return { error: '"quantity" must be a whole number, 0 or more' };
@@ -36,6 +45,7 @@ export function fieldsFromRow(row) {
     if (has(row, 'tags')) tags.set = list(row.tags);
     if (has(row, 'addTags')) tags.add = list(row.addTags);
     if (has(row, 'removeTags')) tags.remove = list(row.removeTags);
+    if (tags.set && (tags.add || tags.remove)) return { error: 'Use "tags" (replace them all) or "addTags" / "removeTags", not both: Crossly refuses the mix' };
     fields.tags = tags;
   }
   if (has(row, 'colors')) fields.colors = { set: list(row.colors) };

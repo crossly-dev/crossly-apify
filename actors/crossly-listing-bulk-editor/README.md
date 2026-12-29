@@ -36,7 +36,7 @@ Without a token the Actor does an offline dry run on the prefilled input, so you
 | **Crossly token** (`crosslyToken`) | Your Personal Access Token. Secret. Optional only in a dry run. |
 | **Rows (`rows`) and Dataset of rows (`datasetId`)** | One of them is required. Pasted rows are read first. |
 | **Row: listing** | `listingId` (or `id`), or `sku` (must match exactly one listing). |
-| **Row: fields** | `title`, `description`, `price` (set), `condition`, `brand`, `quantity` (set), `tags` (replace), `addTags`, `removeTags`, `colors`, `cogs` (what you paid), `platform` with `platformPrice`, or `fields` in the API's own shape. Other columns are ignored and named in the note. |
+| **Row: fields** | `title`, `description`, `price` (set), `condition`, `brand`, `quantity` (set), `tags` (replace; not together with `addTags` / `removeTags`), `addTags`, `removeTags`, `colors`, `cogs` (what you paid), `platform` with `platformPrice`, or `fields` in the API's own shape. Other columns are ignored and named in the note. |
 | **Dry run / Confirm changes / Maximum changes** | The safety switches. Default: dry run, 25 rows per run. |
 
 ```json

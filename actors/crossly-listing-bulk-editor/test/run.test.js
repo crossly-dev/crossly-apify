@@ -69,7 +69,7 @@ test('bad input is refused with a message that names the field', async () => {
 });
 
 test('fieldsFromRow builds the API shape', () => {
-  const { fields, ignored } = fieldsFromRow({ listingId: id(1), title: 'T', description: 'D', price: '9.5', condition: 'good', brand: null, quantity: 3, tags: 'a, b', removeTags: ['c'], colors: ['red'], cogs: 4, platform: 'ebay', platformPrice: 11, extra: 1 });
+  const { fields, ignored } = fieldsFromRow({ listingId: id(1), title: 'T', description: 'D', price: '9.5', condition: 'good', brand: null, quantity: 3, tags: 'a, b', colors: ['red'], cogs: 4, platform: 'ebay', platformPrice: 11, extra: 1 });
   assert.deepEqual(fields, {
     title: { action: 'set', value: 'T' },
     description: { action: 'set', value: 'D' },
@@ -77,13 +77,18 @@ test('fieldsFromRow builds the API shape', () => {
     condition: { set: 'good' },
     brand: { set: null },
     quantity: { set: 3 },
-    tags: { set: ['a', 'b'], remove: ['c'] },
+    tags: { set: ['a', 'b'] },
     colors: { set: ['red'] },
     cogs: { set: 4 },
     platformPrice: { platform: 'ebay', op: 'set', value: 11 },
   });
   assert.deepEqual(ignored, ['extra']);
   assert.match(fieldsFromRow({ platformPrice: 3 }).error, /needs a number above 0 and a "platform"/);
+  // Crossly's schema: tags take set OR add / remove, and condition is its own six values
+  assert.match(fieldsFromRow({ tags: 'a', removeTags: 'b' }).error, /not both/);
+  assert.deepEqual(fieldsFromRow({ addTags: 'a', removeTags: 'b' }).fields, { tags: { add: ['a'], remove: ['b'] } });
+  assert.match(fieldsFromRow({ condition: 'new_with_tags' }).error, /"condition" must be one of/);
+  assert.deepEqual(fieldsFromRow({ condition: 'Like New' }).fields, { condition: { set: 'like_new' } });
 });
 
 test('a confirmed run saves each row once with an Idempotency-Key, within the cap, and hides the token', async () => {
@@ -114,4 +119,30 @@ test('rows are read from a dataset, after the pasted rows', async () => {
   const io = fakeIo({ input: input({ rows: [rows[0]], datasetId: 'ds1' }), fetchImpl: api(), datasets: { ds1: [rows[1], rows[2]] } });
   await run(io);
   assert.equal(io.rows.length, 3);
+});
+
+test('a field the preview has no column for (cost) is still sent, and an equal price in another notation is not', async () => {
+  // Crossly's preview returns before / after only for listing columns: a cost-only row comes back with empty objects.
+  const fetchImpl = routeFetch((call) => {
+    if (call.path === '/v1/me') return { body: { userId: 'u1', scopes: ['listings:read', 'listings:write'] } };
+    if (call.path === '/v1/listings/bulk-update/preview') {
+      const lid = call.body.listingIds[0];
+      const priced = Boolean(call.body.updates.price);
+      return { body: { matched: 1, rows: [{ listingId: lid, title: 'x', before: priced ? { price: '24.00' } : {}, after: priced ? { price: '24' } : {}, rejects: [] }], rejects: { listings: 0, reasons: [] }, scanned: 1, partial: false } };
+    }
+    if (call.path === '/v1/listings/bulk-update') return { body: { success: true, updated: 1, bulkJobIds: [], changeSetId: null, rows: [{ id: call.body.rows[0].id, status: 'updated' }] } };
+    return undefined;
+  });
+  const io = fakeIo({
+    input: { crosslyToken: TEST_TOKEN, dryRun: false, confirmChanges: true, rows: [{ listingId: id(1), cogs: 4.5 }, { listingId: id(2), price: 24 }, { listingId: id(3), price: 24, cogs: 3 }] },
+    fetchImpl,
+  });
+  await run(io);
+  assert.deepEqual(io.rows.map((r) => r.result), ['changed', 'unchanged', 'changed']);
+  const sent = updates(fetchImpl);
+  assert.deepEqual(sent.map((c) => c.body), [
+    { rows: [{ id: id(1), fields: { cogs: { set: 4.5 } } }] },
+    { rows: [{ id: id(3), fields: { price: { action: 'set', value: 24 }, cogs: { set: 3 } } }] },
+  ]);
+  assert.deepEqual(io.rows[0].after, { cogs: { set: 4.5 } });
 });
