@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Listings Exporter output",
+  "description": "Listing rows, plus a run summary.",
+  "properties": {
+    "listings": {
+      "type": "string",
+      "title": "Listings",
+      "description": "One row per listing: price, stock, where it is live, quality and dates.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "marketplaces": {
+      "type": "string",
+      "title": "Marketplace copies",
+      "description": "The columns of a run with one row per marketplace copy: status, link, views, favorites.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=marketplaces"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Listings and rows exported, and the filters used.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the listing."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Listing title."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Listing status in Crossly, for example active, draft or sold."
+      },
+      "price": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Listing price."
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Currency of the price."
+      },
+      "quantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Quantity on the listing."
+      },
+      "quantityAvailable": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units free to sell."
+      },
+      "brand": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Brand."
+      },
+      "condition": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Condition."
+      },
+      "size": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Size."
+      },
+      "tags": {
+        "type": "array",
+        "description": "Listing tags."
+      },
+      "daysListed": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Days since the listing was first listed."
+      },
+      "stale": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True when Crossly considers the listing stale."
+      },
+      "qualityScore": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Crossly's listing quality score."
+      },
+      "avgAskingPrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Average asking price across the listing's active marketplace copies."
+      },
+      "avgSalePrice": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Average price per unit sold, refunds netted."
+      },
+      "imageUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL of the primary photo."
+      },
+      "dashboardUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The listing's page in Crossly."
+      },
+      "clientReferenceId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Your own id for the listing, when you set one."
+      },
+      "firstListedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When it was first listed."
+      },
+      "lastPriceChangeAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the price last changed."
+      },
+      "soldAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When it sold."
+      },
+      "delistedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When it was delisted."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the listing was created."
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the listing last changed."
+      },
+      "marketplaceCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "How many marketplaces the listing has a copy on. null when the copies were not read."
+      },
+      "liveOn": {
+        "description": "Ids of the marketplaces where the copy is active. null when the copies were not read."
+      },
+      "marketplaces": {
+        "description": "One entry per marketplace copy: platform, status, url, marketplaceListingId, quantity, views, favorites, listedAt, soldAt, delistedAt, error. Only with one row per listing."
+      },
+      "platform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Marketplace id of this copy. Only with one row per marketplace copy."
+      },
+      "marketplaceStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Status of this copy on its marketplace."
+      },
+      "marketplaceUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Link to this copy on its marketplace."
+      },
+      "marketplaceListingId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The marketplace's own id for this copy."
+      },
+      "marketplaceQuantity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Quantity on this copy."
+      },
+      "views": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Views of this copy."
+      },
+      "favorites": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Favorites or watchers of this copy."
+      },
+      "listedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When this copy went live."
+      },
+      "marketplaceSoldAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When this copy sold."
+      },
+      "marketplaceDelistedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When this copy was delisted."
+      },
+      "marketplaceError": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The last error on this copy, if any."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Listings",
+      "description": "One row per listing.",
+      "transformation": {
+        "fields": [
+          "sku",
+          "title",
+          "status",
+          "price",
+          "currency",
+          "quantityAvailable",
+          "liveOn",
+          "daysListed",
+          "qualityScore",
+          "dashboardUrl",
+          "updatedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "price": {
+            "label": "Price"
+          },
+          "currency": {
+            "label": "Currency"
+          },
+          "quantityAvailable": {
+            "label": "Available"
+          },
+          "liveOn": {
+            "label": "Live on"
+          },
+          "daysListed": {
+            "label": "Days listed"
+          },
+          "qualityScore": {
+            "label": "Quality"
+          },
+          "dashboardUrl": {
+            "label": "Open in Crossly"
+          },
+          "updatedAt": {
+            "label": "Updated"
+          }
+        }
+      }
+    },
+    "marketplaces": {
+      "title": "Marketplace copies",
+      "description": "For runs with one row per marketplace copy.",
+      "transformation": {
+        "fields": [
+          "sku",
+          "title",
+          "platform",
+          "marketplaceStatus",
+          "marketplaceUrl",
+          "price",
+          "marketplaceQuantity",
+          "views",
+          "favorites",
+          "listedAt",
+          "marketplaceError"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "marketplaceStatus": {
+            "label": "Marketplace status"
+          },
+          "marketplaceUrl": {
+            "label": "Link"
+          },
+          "price": {
+            "label": "Price"
+          },
+          "marketplaceQuantity": {
+            "label": "Qty there"
+          },
+          "views": {
+            "label": "Views"
+          },
+          "favorites": {
+            "label": "Favorites"
+          },
+          "listedAt": {
+            "label": "Listed there"
+          },
+          "marketplaceError": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  }
+}

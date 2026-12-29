@@ -1,0 +1,82 @@
+{
+  "title": "Crossly Listings Exporter input",
+  "description": "Export your Crossly listings to an Apify dataset, with the status and link of each marketplace copy. Read only. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "status": {
+      "title": "Listing status",
+      "type": "string",
+      "description": "Only listings with this status, for example active, draft or sold. Empty uses Crossly's default list.",
+      "editor": "textfield",
+      "sectionCaption": "Filters",
+      "sectionDescription": "All optional."
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only listings on this marketplace, by its id as Crossly names it (lower case). Empty means all.",
+      "editor": "textfield"
+    },
+    "updatedSince": {
+      "title": "Changed since",
+      "type": "string",
+      "description": "Only listings created or changed at or after this date (for example 2026-12-01).",
+      "editor": "datepicker"
+    },
+    "sku": {
+      "title": "SKU",
+      "type": "string",
+      "description": "Only the listing with exactly this SKU.",
+      "editor": "textfield"
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "description": "Only listings carrying any of these tags.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "stillLive": {
+      "title": "Only listings still live somewhere",
+      "type": "boolean",
+      "description": "Only listings active on at least one marketplace. With the status sold, this finds sold items that are still buyable somewhere.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "includeMarketplaces": {
+      "title": "Include each marketplace copy",
+      "type": "boolean",
+      "description": "Read, for every listing, its copy on each marketplace: status, link, quantity, views and favorites. This takes one extra request per listing. Turn it off for a faster export of the listing fields only.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Output"
+    },
+    "rowPer": {
+      "title": "One row per",
+      "type": "string",
+      "description": "Listing: one row per listing, with its marketplace copies in a nested list. Marketplace copy: one flat row per listing and marketplace, which is easier to filter in a spreadsheet.",
+      "editor": "select",
+      "enum": ["listing", "marketplace"],
+      "enumTitles": ["Listing", "Marketplace copy"],
+      "default": "listing"
+    },
+    "maxItems": {
+      "title": "Maximum listings",
+      "type": "integer",
+      "description": "Stop after this many listings. 0 means no limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}
