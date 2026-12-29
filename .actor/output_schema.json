@@ -4,11 +4,13 @@
   "description": "One result row per imported item, plus a run summary.",
   "properties": {
     "results": {
+      "type": "string",
       "title": "Import results",
       "description": "One row per item: sku, title, status (created, skipped or failed), crosslyItemId and error.",
-      "template": "{{links.apiDefaultDatasetUrl}}/items"
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
     },
     "summary": {
+      "type": "string",
       "title": "Run summary",
       "description": "Totals for the run: read, created, skipped and failed.",
       "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
