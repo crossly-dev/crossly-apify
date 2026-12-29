@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-duplicate-finder",
+  "title": "Crossly Duplicate Finder",
+  "description": "Finds likely duplicate inventory items and listings in your Crossly account: same SKU or same title, grouped, with the oldest record suggested to keep. Read only, nothing is merged or deleted. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

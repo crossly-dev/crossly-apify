@@ -1,0 +1,139 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "groupId": {
+        "type": "string",
+        "description": "Group the record belongs to: source, match type and key."
+      },
+      "matchType": {
+        "type": "string",
+        "enum": [
+          "sku",
+          "title"
+        ],
+        "description": "What the group shares."
+      },
+      "matchKey": {
+        "type": "string",
+        "description": "The shared SKU or normalised title."
+      },
+      "groupSize": {
+        "type": "integer",
+        "description": "Records in the group."
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "keep_suggestion",
+          "duplicate"
+        ],
+        "description": "keep_suggestion is the oldest record; the others are likely duplicates."
+      },
+      "recordType": {
+        "type": "string",
+        "enum": [
+          "inventory",
+          "listings"
+        ],
+        "description": "Where the record lives."
+      },
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the record."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Title."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Status in Crossly."
+      },
+      "quantityAvailable": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units available."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the record was created."
+      }
+    },
+    "required": [
+      "groupId",
+      "role",
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Duplicate groups",
+      "description": "One row per record in a duplicate group, oldest first within the group.",
+      "transformation": {
+        "fields": [
+          "groupId",
+          "role",
+          "recordType",
+          "sku",
+          "title",
+          "status",
+          "quantityAvailable",
+          "createdAt",
+          "id"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "groupId": {
+            "label": "Group"
+          },
+          "role": {
+            "label": "Role"
+          },
+          "recordType": {
+            "label": "Record Type"
+          },
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "quantityAvailable": {
+            "label": "Quantity Available"
+          },
+          "createdAt": {
+            "label": "Created At"
+          },
+          "id": {
+            "label": "Id"
+          }
+        }
+      }
+    }
+  }
+}

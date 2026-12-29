@@ -1,0 +1,77 @@
+{
+  "title": "Crossly Duplicate Finder input",
+  "description": "Reads your Crossly inventory and/or listings and reports groups that share a SKU or a title. Without a token the run writes sample rows. Scopes: inventory:read, plus listings:read when you check listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read and listings:read scopes. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "scope": {
+      "title": "What to check",
+      "type": "string",
+      "description": "Inventory items, listings, or both.",
+      "editor": "select",
+      "enum": [
+        "inventory",
+        "listings",
+        "both"
+      ],
+      "enumTitles": [
+        "Inventory items",
+        "Listings",
+        "Both"
+      ],
+      "default": "inventory",
+      "sectionCaption": "What to check"
+    },
+    "matchBy": {
+      "title": "Match by",
+      "type": "string",
+      "description": "Same SKU, same title (ignoring case, accents and punctuation), or either.",
+      "editor": "select",
+      "enum": [
+        "sku",
+        "title",
+        "both"
+      ],
+      "enumTitles": [
+        "SKU",
+        "Title",
+        "SKU or title"
+      ],
+      "default": "both"
+    },
+    "includeArchived": {
+      "title": "Include archived items",
+      "type": "boolean",
+      "description": "Also compare archived records.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "minTitleLength": {
+      "title": "Shortest title to compare",
+      "type": "integer",
+      "description": "Titles shorter than this many characters (after cleanup) are ignored, so generic titles do not match each other.",
+      "editor": "number",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 140
+    },
+    "maxItems": {
+      "title": "Maximum records per source",
+      "type": "integer",
+      "description": "Stop reading after this many records of each kind. 0 means no limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "sectionCaption": "Options"
+    }
+  },
+  "required": []
+}

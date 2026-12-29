@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Duplicate Finder",
+  "seoTitle": "Crossly Duplicate Finder: Duplicate Items Report",
+  "seoDescription": "Find duplicate inventory items and listings in your Crossly account that share a SKU or the same title, grouped with an oldest-first keep suggestion.",
+  "description": "Finds likely duplicate inventory items and listings in your Crossly account: same SKU or same title, grouped, with the oldest record suggested to keep. Read only, nothing is merged or deleted. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "BUSINESS",
+    "AUTOMATION"
+  ]
+}
