@@ -1,0 +1,112 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "update_labels or rename_label."
+      },
+      "targetType": {
+        "type": "string",
+        "description": "inventory_item or label."
+      },
+      "targetId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly inventory item id."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU or title of the item, or the old label name."
+      },
+      "before": {
+        "description": "The labels before the run (a rename shows the old name and its item count)."
+      },
+      "after": {
+        "description": "The labels after the run, or what the row asked for."
+      },
+      "result": {
+        "type": "string",
+        "enum": [
+          "changed",
+          "would_change",
+          "unchanged",
+          "skipped",
+          "failed"
+        ],
+        "description": "changed: applied. would_change: a dry run. unchanged: already as asked. skipped: over the limit. failed: invalid row or refused by Crossly."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the row failed."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Detail, for example how many items a rename touched."
+      }
+    },
+    "required": [
+      "action",
+      "result"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Changes",
+      "description": "One row per item (or label rename) the run changed or would change.",
+      "transformation": {
+        "fields": [
+          "result",
+          "action",
+          "label",
+          "before",
+          "after",
+          "targetId",
+          "error",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": {
+            "label": "Result"
+          },
+          "action": {
+            "label": "Action"
+          },
+          "label": {
+            "label": "Item"
+          },
+          "before": {
+            "label": "Before"
+          },
+          "after": {
+            "label": "After"
+          },
+          "targetId": {
+            "label": "Crossly id"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "note": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}

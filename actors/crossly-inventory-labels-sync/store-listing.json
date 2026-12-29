@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Inventory Labels Sync",
+  "seoTitle": "Crossly Inventory Labels Sync: Bulk Label Editor",
+  "seoDescription": "Add, remove or rename inventory labels in Crossly from rows, an Apify dataset or a rule. Dry run first, a cap per run and a before and after for every item.",
+  "description": "Adds, removes and renames Crossly inventory labels from rows, an Apify dataset or a rule such as \"SKU starts with\". Dry run by default, a cap per run, before and after for every item. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}
