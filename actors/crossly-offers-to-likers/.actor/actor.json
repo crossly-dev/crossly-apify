@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-offers-to-likers",
+  "title": "Crossly Offers to Likers",
+  "description": "Send private offers to buyers who liked or watch the listings you pick, using Crossly's own offer automation. Preview first, never below your offer floor, capped per run. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}
