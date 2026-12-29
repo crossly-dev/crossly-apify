@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Importer output",
+  "description": "One result row per imported item, plus a run summary.",
+  "properties": {
+    "results": {
+      "title": "Import results",
+      "description": "One row per item: sku, title, status (created, skipped or failed), crosslyItemId and error.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "title": "Run summary",
+      "description": "Totals for the run: read, created, skipped and failed.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

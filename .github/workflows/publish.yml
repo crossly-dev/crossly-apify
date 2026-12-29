@@ -1,0 +1,50 @@
+name: Publish to Apify
+
+# Pushes this Actor to the Apify account that owns the APIFY_TOKEN secret and builds it
+# (apify push). Runs on a version tag, or by hand from the Actions tab.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    env:
+      APIFY_CLI_SKIP_UPDATE_CHECK: '1'
+    steps:
+      - name: Is the APIFY_TOKEN secret set?
+        id: token
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then
+            echo "::warning::The APIFY_TOKEN repository secret is not set, so nothing was pushed. Add it under Settings > Secrets and variables > Actions, then re-run this workflow."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.present == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          node-version: 22
+
+      - name: Test before publishing
+        if: steps.token.outputs.present == 'true'
+        run: |
+          npm install --no-audit --no-fund
+          node --test
+          npx --yes apify-cli@1.15.0 validate-schema
+
+      - name: Push and build on Apify
+        if: steps.token.outputs.present == 'true'
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: npx --yes apify-cli@1.15.0 push

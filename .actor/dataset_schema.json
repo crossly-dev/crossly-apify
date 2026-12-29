@@ -1,0 +1,109 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "Position of the item in the source (dataset items first, then inline items), starting at 0."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "SKU used for the item, including the optional SKU prefix."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Item title sent to Crossly as defaultTitle."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "created",
+          "skipped",
+          "failed"
+        ],
+        "description": "created: a new Crossly inventory item was made. skipped: nothing was created (SKU already in Crossly, duplicate row, dry run or idempotent replay). failed: the item was invalid or Crossly refused it."
+      },
+      "crosslyItemId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Id of the Crossly inventory item (created, or the existing one when skipped)."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the item failed."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the item was skipped, plus any mapping warnings."
+      },
+      "sourceUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The item's source URL from the dataset, when it had one."
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Import results",
+      "description": "One row per source item.",
+      "transformation": {
+        "fields": [
+          "index",
+          "status",
+          "sku",
+          "title",
+          "crosslyItemId",
+          "error",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": {
+            "label": "#"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "sku": {
+            "label": "SKU"
+          },
+          "title": {
+            "label": "Title"
+          },
+          "crosslyItemId": {
+            "label": "Crossly item id"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "note": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}

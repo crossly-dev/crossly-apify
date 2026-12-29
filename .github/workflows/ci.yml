@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      APIFY_CLI_SKIP_UPDATE_CHECK: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Syntax check
+        run: |
+          for f in src/*.js test/*.js; do node --check "$f"; done
+
+      - name: Unit tests
+        run: node --test
+
+      - name: Actor definition files are valid JSON
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of fs.readdirSync(".actor").filter((n) => n.endsWith(".json"))) {
+              JSON.parse(fs.readFileSync(`.actor/${f}`, "utf8"));
+              console.log("valid JSON:", f);
+            }
+            const actor = JSON.parse(fs.readFileSync(".actor/actor.json", "utf8"));
+            for (const key of ["input", "output", "dockerfile", "readme", "changelog"]) {
+              const target = require("path").resolve(".actor", actor[key]);
+              if (!fs.existsSync(target)) throw new Error(`actor.json ${key} points at a missing file: ${actor[key]}`);
+            }
+            const ds = require("path").resolve(".actor", actor.storages.dataset);
+            if (!fs.existsSync(ds)) throw new Error("actor.json storages.dataset points at a missing file");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            if (!/^\d+\.\d+/.test(actor.version)) throw new Error("actor.json version must be Number.Number");
+            console.log("actor", actor.name, actor.version, "package", pkg.version);
+          '
+
+      - name: Validate Actor schemas (Apify CLI)
+        run: npx --yes apify-cli@1.15.0 validate-schema
