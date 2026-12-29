@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Crossly Sell Through Report output",
+  "title": "Crossly Sell-Through Report output",
   "description": "The result rows of the run, plus a run summary.",
   "properties": {
     "results": {

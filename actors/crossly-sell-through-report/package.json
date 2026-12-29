@@ -1,7 +1,7 @@
 {
   "name": "crossly-sell-through-report",
   "version": "1.0.0",
-  "description": "Crossly Sell Through Report, an Apify Actor for Crossly.",
+  "description": "Crossly Sell-Through Report, an Apify Actor for Crossly.",
   "type": "module",
   "private": true,
   "license": "MIT",

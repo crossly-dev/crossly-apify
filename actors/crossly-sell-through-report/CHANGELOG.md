@@ -2,4 +2,4 @@
 
 ## 1.0.0
 
-- First release of Crossly Sell Through Report.
+- First release of Crossly Sell-Through Report.

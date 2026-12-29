@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "crossly-sell-through-report",
-  "title": "Crossly Sell Through Report",
+  "title": "Crossly Sell-Through Report",
   "description": "Sell-through rate and median days to sell for your Crossly account, by marketplace, category, brand and more. Items are judged at the same age, and small groups are flagged. Read only. No Actor fee, you pay only Apify platform usage.",
   "version": "1.0",
   "buildTag": "latest",
