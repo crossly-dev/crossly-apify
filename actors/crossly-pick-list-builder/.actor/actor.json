@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-pick-list-builder",
+  "title": "Crossly Pick List Builder",
+  "description": "Build the pick list for the orders waiting to ship: item, SKU, bin location and quantity, grouped by bin. Get a dataset and a printable HTML page. No buyer name, email, phone or address. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

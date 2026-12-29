@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Pick List Builder output",
+  "description": "The pick lines of the run, the printable page, and a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Pick lines",
+      "description": "One row per item line, grouped by bin.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "printablePage": {
+      "type": "string",
+      "title": "Printable pick list",
+      "description": "A printable HTML page, grouped by bin, with a tick box per item.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PICK_LIST.html"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Totals for the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

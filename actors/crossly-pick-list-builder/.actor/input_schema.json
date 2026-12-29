@@ -1,0 +1,39 @@
+{
+  "title": "Crossly Pick List Builder input",
+  "description": "Builds the pick list for the orders still waiting to ship, or for the order ids you give. Without a token the run writes a sample pick list and page, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "orderIds": {
+      "title": "Order ids",
+      "type": "array",
+      "description": "Optional. Crossly order ids to build the list for. Empty means every order still waiting to ship. Any number of ids works; they are sent 500 at a time.",
+      "editor": "stringList",
+      "sectionCaption": "Which orders"
+    },
+    "storefrontId": {
+      "title": "Store id",
+      "type": "string",
+      "description": "Optional. Only orders from this one store of yours (a UUID).",
+      "editor": "textfield"
+    },
+    "maxLines": {
+      "title": "Maximum lines",
+      "type": "integer",
+      "description": "Stop after this many item lines. 0 means no limit.",
+      "editor": "number",
+      "default": 5000,
+      "minimum": 0,
+      "sectionCaption": "Options"
+    }
+  },
+  "required": []
+}

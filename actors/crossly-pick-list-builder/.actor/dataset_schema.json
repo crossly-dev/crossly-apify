@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "bin": { "type": ["string", "null"], "description": "Storage bin or location code of the item; null when none is recorded." },
+      "orderId": { "type": ["string", "null"], "description": "Crossly order id." },
+      "orderNumber": { "type": ["string", "null"], "description": "Crossly's readable order number, when the order has one." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id the order came from." },
+      "title": { "type": ["string", "null"], "description": "Title of the item to pull." },
+      "sku": { "type": ["string", "null"], "description": "SKU of the item to pull." },
+      "quantity": { "type": "number", "description": "Units to pull for this order line." }
+    },
+    "required": ["quantity"]
+  },
+  "views": {
+    "overview": {
+      "title": "Pick lines",
+      "description": "One row per item line, grouped by bin. No buyer data is output.",
+      "transformation": { "fields": ["bin", "sku", "title", "quantity", "orderNumber", "platform", "orderId"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "bin": { "label": "Bin" },
+          "sku": { "label": "SKU" },
+          "title": { "label": "Item" },
+          "quantity": { "label": "Qty" },
+          "orderNumber": { "label": "Order" },
+          "platform": { "label": "Marketplace" },
+          "orderId": { "label": "Order id" }
+        }
+      }
+    }
+  }
+}
