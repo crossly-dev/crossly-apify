@@ -1,0 +1,50 @@
+{
+  "title": "Crossly Sales Report input",
+  "description": "Build a sales report for the last N days from your Crossly account: headline numbers, a split by marketplace and a daily series, as a dataset and as a ready-to-read report. Read only. Without a token the run writes a sample report.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "days": {
+      "title": "Days",
+      "type": "integer",
+      "description": "How many calendar days back the report covers, today included. 7 for a weekly report, 30 for a monthly one. At most 365.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 365,
+      "sectionCaption": "Report"
+    },
+    "timeZone": {
+      "title": "Time zone",
+      "type": "string",
+      "description": "IANA time zone that decides where a day starts and ends, for example UTC, America/New_York or Europe/Berlin.",
+      "editor": "textfield",
+      "default": "UTC"
+    },
+    "reportFormat": {
+      "title": "Report format",
+      "type": "string",
+      "description": "HTML is a styled page you can open or forward. Markdown is plain text for chat tools, notes and emails.",
+      "editor": "select",
+      "enum": ["html", "markdown"],
+      "enumTitles": ["HTML page", "Markdown"],
+      "default": "html"
+    },
+    "reportTitle": {
+      "title": "Report title",
+      "type": "string",
+      "description": "The heading of the report.",
+      "editor": "textfield",
+      "default": "Sales report"
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,134 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "section": {
+        "type": "string",
+        "description": "summary: the whole period (one row). marketplace: one row per marketplace. day: one row per calendar day.",
+        "enum": [
+          "summary",
+          "marketplace",
+          "day"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The period (summary), the marketplace id (marketplace) or the date (day)."
+      },
+      "salesCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Number of sales."
+      },
+      "unitsSold": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Units sold (summary only)."
+      },
+      "revenue": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Gross sales."
+      },
+      "netSales": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Net sales."
+      },
+      "fees": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Marketplace fees (summary and marketplace rows)."
+      },
+      "netProfit": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Net profit."
+      },
+      "share": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "A marketplace's share of net sales, from 0 to 1 (marketplace rows only)."
+      },
+      "pendingDetails": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Sales whose price has not loaded yet, so their money is not counted."
+      }
+    },
+    "required": [
+      "section"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Report rows",
+      "description": "The summary, then one row per marketplace, then one row per day.",
+      "transformation": {
+        "fields": [
+          "section",
+          "label",
+          "salesCount",
+          "unitsSold",
+          "revenue",
+          "netSales",
+          "fees",
+          "netProfit",
+          "share"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "section": {
+            "label": "Section"
+          },
+          "label": {
+            "label": "Label"
+          },
+          "salesCount": {
+            "label": "Sales"
+          },
+          "unitsSold": {
+            "label": "Units"
+          },
+          "revenue": {
+            "label": "Revenue"
+          },
+          "netSales": {
+            "label": "Net sales"
+          },
+          "fees": {
+            "label": "Fees"
+          },
+          "netProfit": {
+            "label": "Net profit"
+          },
+          "share": {
+            "label": "Share"
+          }
+        }
+      }
+    }
+  }
+}

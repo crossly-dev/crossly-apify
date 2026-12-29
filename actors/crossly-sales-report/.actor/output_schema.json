@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Sales Report output",
+  "description": "The report as a page, its numbers as dataset rows, and a summary record.",
+  "properties": {
+    "report": {
+      "type": "string",
+      "title": "Report (HTML)",
+      "description": "The ready-to-read report, when the format is HTML. With Markdown the record is REPORT.md.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT.html"
+    },
+    "rows": {
+      "type": "string",
+      "title": "Report rows",
+      "description": "The summary, one row per marketplace and one row per day.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Headline numbers",
+      "description": "The period's totals as JSON.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
