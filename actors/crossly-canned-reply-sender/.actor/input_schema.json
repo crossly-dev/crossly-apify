@@ -1,0 +1,110 @@
+{
+  "title": "Crossly Canned Reply Sender input",
+  "description": "Sends one saved reply or text to the conversations that match your filter. A run is a dry run until you turn Dry run off and tick Confirm changes. In a live run the buyers receive the message.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inbox:read and messages:write scopes (inbox:write also works). Stored encrypted by Apify. Optional only in a dry run with a given text, which then uses sample conversations.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "cannedResponseName": {
+      "title": "Saved reply name",
+      "type": "string",
+      "description": "The name of one of your saved replies (Crossly inbox > canned responses). Not case sensitive. Use this or \"Saved reply id\" or \"Text\".",
+      "editor": "textfield",
+      "sectionCaption": "The reply"
+    },
+    "cannedResponseId": {
+      "title": "Saved reply id",
+      "type": "string",
+      "description": "The id of a saved reply, instead of its name.",
+      "editor": "textfield"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string",
+      "description": "A message to send instead of a saved reply. {{buyer}} is replaced with the buyer's username. Max 2000 characters. The buyer receives exactly this text.",
+      "editor": "textarea",
+      "prefill": "Hi {{buyer}}, thanks for your message. I will reply in full tomorrow."
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only conversations on this marketplace id, for example ebay. Leave empty for all.",
+      "editor": "textfield",
+      "sectionCaption": "Which conversations"
+    },
+    "listingId": {
+      "title": "Listing id",
+      "type": "string",
+      "description": "Only conversations about this Crossly listing (a UUID).",
+      "editor": "textfield"
+    },
+    "search": {
+      "title": "Search username",
+      "type": "string",
+      "description": "Only conversations whose buyer username or subject contains this text.",
+      "editor": "textfield"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Only conversations with activity in the last N days. Ignored when \"Since\" is set.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "since": {
+      "title": "Since",
+      "type": "string",
+      "description": "Only conversations with activity on or after this date, for example 2026-12-20.",
+      "editor": "textfield"
+    },
+    "onlyUnanswered": {
+      "title": "Only conversations waiting for a reply",
+      "type": "boolean",
+      "description": "On by default: skip conversations where you already have the last word.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxConversationsToScan": {
+      "title": "Maximum conversations to read",
+      "type": "integer",
+      "description": "The most conversations read per run.",
+      "editor": "number",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run act on your Crossly account. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum messages",
+      "type": "integer",
+      "description": "The most messages one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    }
+  },
+  "required": []
+}
