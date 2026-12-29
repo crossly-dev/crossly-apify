@@ -3,7 +3,7 @@
   "name": "crossly-importer",
   "title": "Crossly Importer",
   "description": "Turn any Apify dataset or list of items into Crossly inventory: map fields, skip SKUs you already have, and re-run safely without duplicates. No Actor fee, you pay only Apify platform usage.",
-  "version": "1.0",
+  "version": "1.1",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
   "readme": "../README.md",

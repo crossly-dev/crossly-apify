@@ -22,7 +22,7 @@ function fakeClient({ existing = {}, createImpl } = {}) {
 
 async function run(rawInput, client, items = rawInput.items) {
   const rows = [];
-  const options = normalizeInput({ crosslyToken: 'crossly_pat_x', ...rawInput });
+  const options = normalizeInput({ crosslyToken: 'crossly_pat_x', mode: 'inventory', confirmChanges: true, ...rawInput });
   const result = await runImport({ client, options, source: items, pushResult: async (r) => void rows.push(r) });
   return { rows, ...result };
 }
@@ -30,13 +30,17 @@ async function run(rawInput, client, items = rawInput.items) {
 test('normalizeInput applies defaults and validates', () => {
   const o = normalizeInput({ crosslyToken: ' crossly_pat_x ', items: [{ title: 'a' }] });
   assert.equal(o.token, 'crossly_pat_x');
-  assert.equal(o.mode, 'inventory');
+  assert.equal(o.mode, 'dryRun'); // dry run is the default
+  const live = { crosslyToken: 't', mode: 'inventory', items: [{ title: 'a' }] };
+  assert.throws(() => normalizeInput(live), /"Confirm changes" is not ticked/);
+  assert.throws(() => normalizeInput({ ...live, confirmChanges: 'true' }), /true or false/);
+  assert.equal(normalizeInput({ ...live, confirmChanges: true }).mode, 'inventory');
   assert.equal(o.maxItems, 100);
   assert.equal(o.skipExistingBySku, true);
   assert.equal(o.mapping.priceTarget, 'originalPrice');
   assert.equal(o.mapping.defaultQuantity, 1);
 
-  assert.throws(() => normalizeInput({ items: [{ title: 'a' }] }), FatalRunError); // no token
+  assert.throws(() => normalizeInput({ mode: 'inventory', confirmChanges: true, items: [{ title: 'a' }] }), /Missing Crossly token/);
   assert.doesNotThrow(() => normalizeInput({ mode: 'dryRun', items: [{ title: 'a' }] })); // offline dry run
   assert.throws(() => normalizeInput({ crosslyToken: 't' }), /Nothing to import/);
   assert.throws(() => normalizeInput({ crosslyToken: 't', items: 'x' }), /JSON array/);

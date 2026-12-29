@@ -1,0 +1,6 @@
+# One line ending everywhere, so the copies of /shared in each Actor are byte-identical on every machine.
+* text=auto eol=lf
+# STORE.md and README.md carry generated tables with one row per Actor: when two branches each add an Actor, keep
+# both rows instead of raising a conflict. `npm run gen` then puts the rows back in order.
+STORE.md merge=union
+README.md merge=union

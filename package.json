@@ -1,7 +1,7 @@
 {
   "name": "crossly-apify",
-  "version": "1.0.0",
-  "description": "Official Crossly Apify Actor: turn any Apify dataset into Crossly inventory.",
+  "version": "2.0.0",
+  "description": "The Crossly Apify Actors: move data between Apify and a Crossly account.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -17,11 +17,17 @@
   "engines": {
     "node": ">=22.15.0"
   },
+  "workspaces": [
+    "actors/*"
+  ],
   "scripts": {
-    "start": "node src/main.js",
-    "test": "node --test"
-  },
-  "dependencies": {
-    "apify": "^4.0.0"
+    "test": "node --test",
+    "sync": "node scripts/sync-shared.mjs",
+    "gen": "node scripts/gen-store.mjs",
+    "check": "node scripts/sync-shared.mjs --check && node scripts/check-actors.mjs && node scripts/gen-store.mjs --check",
+    "smoke": "node scripts/smoke.mjs",
+    "validate": "node scripts/validate-schemas.mjs",
+    "new": "node scripts/new-actor.mjs",
+    "all": "npm run sync && npm run gen && npm run check && npm test && npm run smoke"
   }
 }

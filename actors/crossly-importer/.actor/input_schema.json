@@ -19,7 +19,9 @@
       "description": "The Apify dataset to import, for example the default dataset of a scraper run. Pick one from your account or paste a dataset ID. You can also use Items below, or both (dataset first).",
       "editor": "resourcePicker",
       "resourceType": "dataset",
-      "resourcePermissions": ["READ"],
+      "resourcePermissions": [
+        "READ"
+      ],
       "sectionCaption": "Source",
       "sectionDescription": "Which items to import."
     },
@@ -36,7 +38,10 @@
           "sku": "demo-lv-501-3232",
           "condition": "Pre-owned",
           "description": "Classic straight leg, button fly, dark indigo wash.",
-          "images": ["https://example.com/photos/lv-501-front.jpg", "https://example.com/photos/lv-501-back.jpg"],
+          "images": [
+            "https://example.com/photos/lv-501-front.jpg",
+            "https://example.com/photos/lv-501-back.jpg"
+          ],
           "url": "https://example.com/products/lv-501-3232"
         }
       ]
@@ -44,18 +49,31 @@
     "mode": {
       "title": "Mode",
       "type": "string",
-      "description": "Dry run reads your items, applies the mapping and reports what would be created, without creating anything. Inventory creates the items in Crossly. Neither mode lists anything on a marketplace.",
+      "description": "Dry run (the default) reads your items, applies the mapping and reports what would be created, without creating anything. Create inventory items creates them in Crossly, and also needs Confirm changes. Neither mode lists anything on a marketplace.",
       "editor": "select",
-      "enum": ["inventory", "dryRun"],
-      "enumTitles": ["Create inventory items", "Dry run (validate and report only)"],
-      "default": "inventory",
+      "enum": [
+        "dryRun",
+        "inventory"
+      ],
+      "enumTitles": [
+        "Dry run (validate and report only)",
+        "Create inventory items"
+      ],
+      "default": "dryRun",
       "prefill": "dryRun",
       "sectionCaption": "Behavior"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this to let the run create items in Crossly. Without it, the mode Create inventory items stops before creating anything. It has no effect on a dry run.",
+      "editor": "checkbox",
+      "default": false
     },
     "maxItems": {
       "title": "Maximum items",
       "type": "integer",
-      "description": "Stop after this many source items. 0 means no limit. Crossly plans cap how many new items you can add per month, so start small.",
+      "description": "Stop after this many source items: the most one run can create. 0 means no limit. Crossly plans cap how many new items you can add per month, so start small.",
       "editor": "number",
       "default": 100,
       "minimum": 0
@@ -73,10 +91,22 @@
       "description": "Which dataset fields feed which Crossly field. Each value is a field name or dot path (for example \"offers.0.price\") or a list of them, tried in order. Anything you leave out is auto-detected from common names (title or name, price or priceAmount, images or image or imageUrl, description, brand, sku or id, url). Supported keys: title, description, price, quantity, sku, brand, condition, images, tags, url, size, color.",
       "editor": "json",
       "prefill": {
-        "title": ["title", "name"],
-        "price": ["price", "offers.0.price"],
-        "images": ["images", "image"],
-        "sku": ["sku", "id"]
+        "title": [
+          "title",
+          "name"
+        ],
+        "price": [
+          "price",
+          "offers.0.price"
+        ],
+        "images": [
+          "images",
+          "image"
+        ],
+        "sku": [
+          "sku",
+          "id"
+        ]
       }
     },
     "priceTarget": {
@@ -84,8 +114,16 @@
       "type": "string",
       "description": "Crossly inventory items have no price (a price belongs to each marketplace listing). Choose what the dataset price becomes: the original price (MSRP / compare-at price), your unit cost (cost basis, used for profit), or nothing.",
       "editor": "select",
-      "enum": ["originalPrice", "costBasis", "ignore"],
-      "enumTitles": ["Original price (MSRP)", "Unit cost (cost basis)", "Ignore the price"],
+      "enum": [
+        "originalPrice",
+        "costBasis",
+        "ignore"
+      ],
+      "enumTitles": [
+        "Original price (MSRP)",
+        "Unit cost (cost basis)",
+        "Ignore the price"
+      ],
       "default": "originalPrice"
     },
     "descriptionTarget": {
@@ -93,8 +131,14 @@
       "type": "string",
       "description": "Crossly inventory items have no description either. Keep the dataset description (HTML removed) in the item's private notes, or drop it.",
       "editor": "select",
-      "enum": ["notes", "ignore"],
-      "enumTitles": ["Private notes", "Ignore the description"],
+      "enum": [
+        "notes",
+        "ignore"
+      ],
+      "enumTitles": [
+        "Private notes",
+        "Ignore the description"
+      ],
       "default": "notes"
     },
     "includeSourceUrlInNotes": {
@@ -117,8 +161,22 @@
       "type": "string",
       "description": "Used when an item has no condition or one that cannot be recognised. Conditions found in the data are translated to Crossly's five canonical values.",
       "editor": "select",
-      "enum": ["none", "new_with_tags", "new_without_tags", "like_new", "good_used", "fair"],
-      "enumTitles": ["Leave unset", "New with tags", "New without tags", "Like new", "Good (used)", "Fair"],
+      "enum": [
+        "none",
+        "new_with_tags",
+        "new_without_tags",
+        "like_new",
+        "good_used",
+        "fair"
+      ],
+      "enumTitles": [
+        "Leave unset",
+        "New with tags",
+        "New without tags",
+        "Like new",
+        "Good (used)",
+        "Fair"
+      ],
       "default": "none"
     },
     "defaultQuantity": {
@@ -134,15 +192,21 @@
       "type": "array",
       "description": "Tags added to every item, on top of the item's own tags.",
       "editor": "stringList",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "labels": {
       "title": "Labels",
       "type": "array",
       "description": "Internal Crossly labels added to every item (never shown on marketplaces). The default makes imported items easy to find in your inventory.",
       "editor": "stringList",
-      "default": ["apify-import"],
-      "items": { "type": "string" }
+      "default": [
+        "apify-import"
+      ],
+      "items": {
+        "type": "string"
+      }
     }
   },
   "required": []

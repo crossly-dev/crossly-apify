@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Dry run is now the default mode. Creating items needs the mode `inventory` and the new **Confirm changes** (`confirmChanges: true`), so a run can never create items by accident.
+- Moved to `actors/crossly-importer` and onto the Crossly client shared by every Actor in this repository. The import itself is unchanged.
+
 ## 1.0.0
 
 - First release of the Crossly Importer Actor.

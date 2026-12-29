@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# Nothing here lists the Actors: every step discovers the folders under actors/.
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -19,50 +21,30 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Install dependencies (one install for every Actor, npm workspaces)
         run: npm install --no-audit --no-fund
 
       - name: Syntax check
         run: |
-          for f in src/*.js test/*.js; do node --check "$f"; done
+          git ls-files '*.js' '*.mjs' | while read -r f; do node --check "$f"; done
 
-      - name: Unit tests
-        run: node --test
+      - name: Repo check (shared copies in sync, every Actor complete, listing limits, wording, generated tables)
+        run: npm run check
 
-      - name: Actor definition files are valid JSON
+      - name: Unit tests (shared client and every Actor)
+        run: npm test
+
+      - name: Smoke test every Actor (its prefilled first run, no token, local Apify storage)
+        run: npm run smoke
+
+      - name: Validate every Actor's schemas (Apify CLI)
+        run: npm run validate
+
+      - name: The scaffold still produces a working Actor (read and write)
         run: |
-          node -e '
-            const fs = require("fs");
-            for (const f of fs.readdirSync(".actor").filter((n) => n.endsWith(".json"))) {
-              JSON.parse(fs.readFileSync(`.actor/${f}`, "utf8"));
-              console.log("valid JSON:", f);
-            }
-            const actor = JSON.parse(fs.readFileSync(".actor/actor.json", "utf8"));
-            for (const key of ["input", "output", "dockerfile", "readme", "changelog"]) {
-              const target = require("path").resolve(".actor", actor[key]);
-              if (!fs.existsSync(target)) throw new Error(`actor.json ${key} points at a missing file: ${actor[key]}`);
-            }
-            const ds = require("path").resolve(".actor", actor.storages.dataset);
-            if (!fs.existsSync(ds)) throw new Error("actor.json storages.dataset points at a missing file");
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            if (!/^\d+\.\d+/.test(actor.version)) throw new Error("actor.json version must be Number.Number");
-            console.log("actor", actor.name, actor.version, "package", pkg.version);
-          '
-
-      - name: Smoke test the Actor (offline dry run, local Apify storage)
-        run: |
-          mkdir -p storage/key_value_stores/default
-          cat > storage/key_value_stores/default/INPUT.json <<'JSON'
-          {"mode":"dryRun","items":[{"name":"Smoke test jacket","price":"$12.50","sku":"smoke-1","images":["https://example.com/a.jpg"]},{"price":3}]}
-          JSON
-          npm start
-          node -e "
-            const fs = require('fs');
-            const dir = 'storage/datasets/default';
-            const rows = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8'))).filter((r) => r.status);
-            console.log(rows);
-            if (rows.length !== 2 || rows[0].status !== 'skipped' || rows[1].status !== 'failed') throw new Error('unexpected result rows');
-          "
-
-      - name: Validate Actor schemas (Apify CLI)
-        run: npx --yes apify-cli@1.15.0 validate-schema
+          node scripts/new-actor.mjs crossly-ci-probe-read
+          node scripts/new-actor.mjs crossly-ci-probe-write --write
+          node scripts/check-actors.mjs --allow-scaffold crossly-ci-probe-read crossly-ci-probe-write
+          node --test "actors/crossly-ci-probe-*/test/*.test.js"
+          node scripts/smoke.mjs crossly-ci-probe-read crossly-ci-probe-write
+          node scripts/validate-schemas.mjs crossly-ci-probe-read crossly-ci-probe-write

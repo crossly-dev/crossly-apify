@@ -1,31 +1,34 @@
 name: Publish to Apify
 
-# Pushes this Actor to the Apify account that owns the APIFY_TOKEN secret and builds it (apify push), then
-# sets the Store listing text from store-listing.json. Runs on every push to main that changes the Actor or
-# its listing, on a version tag, or by hand from the Actions tab. It never changes whether the Actor is
-# public: that is done once, by hand (STORE.md).
+# Pushes Actors to the Apify account that owns the APIFY_TOKEN secret and builds them (apify push, run inside
+# each Actor's folder), then sets each one's Store listing text from its store-listing.json.
+#   push to main      only the Actors whose folder changed in that push
+#   a version tag     every Actor
+#   manual run        every Actor, or the ones named in the "actors" input
+# The list of Actors is discovered from the folders under actors/ (scripts/changed-actors.mjs).
+# It never changes whether an Actor is public: that is done once per Actor, by hand (STORE.md).
 on:
   push:
     branches: [main]
     paths:
-      - 'src/**'
-      - '.actor/**'
-      - 'Dockerfile'
-      - 'package.json'
-      - 'README.md'
-      - 'CHANGELOG.md'
-      - 'store-listing.json'
+      - 'actors/**'
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      actors:
+        description: 'Actor names, comma separated (empty = every Actor)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
-  push:
+  discover:
     runs-on: ubuntu-latest
-    env:
-      APIFY_CLI_SKIP_UPDATE_CHECK: '1'
+    outputs:
+      actors: ${{ steps.pick.outputs.actors }}
+      has_token: ${{ steps.token.outputs.present }}
     steps:
       - name: Is the APIFY_TOKEN secret set?
         id: token
@@ -40,31 +43,66 @@ jobs:
           fi
 
       - uses: actions/checkout@v4
-        if: steps.token.outputs.present == 'true'
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
-        if: steps.token.outputs.present == 'true'
+        with:
+          node-version: 22
+
+      - name: Which Actors does this run publish?
+        id: pick
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          ONLY: ${{ github.event.inputs.actors }}
+        run: |
+          actors=$(node scripts/changed-actors.mjs)
+          echo "actors=$actors" >> "$GITHUB_OUTPUT"
+          echo "Actors to publish: $actors"
+
+  push:
+    needs: discover
+    if: needs.discover.outputs.has_token == 'true' && needs.discover.outputs.actors != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        actor: ${{ fromJson(needs.discover.outputs.actors) }}
+    env:
+      APIFY_CLI_SKIP_UPDATE_CHECK: '1'
+      ACTOR: ${{ matrix.actor }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Test before publishing
-        if: steps.token.outputs.present == 'true'
         run: |
           npm install --no-audit --no-fund
-          node --test
-          npx --yes apify-cli@1.15.0 validate-schema
+          node scripts/sync-shared.mjs --check "$ACTOR"
+          node scripts/check-actors.mjs "$ACTOR"
+          node --test "shared/test/*.test.js" "actors/$ACTOR/test/*.test.js"
+          node scripts/smoke.mjs "$ACTOR"
+          node scripts/validate-schemas.mjs "$ACTOR"
 
-      - name: Push and build on Apify
-        if: steps.token.outputs.present == 'true'
+      - name: Push and build on Apify (from the Actor's own folder)
+        working-directory: actors/${{ matrix.actor }}
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: npx --yes apify-cli@1.15.0 push
 
       - name: Set the Store listing text from store-listing.json
-        if: steps.token.outputs.present == 'true'
+        working-directory: actors/${{ matrix.actor }}
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           user=$(curl -sSf -H "Authorization: Bearer $APIFY_TOKEN" https://api.apify.com/v2/users/me | node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).data.username")
-          curl -sSf -X PUT "https://api.apify.com/v2/acts/${user}~crossly-importer"             -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json"             --data @store-listing.json -o /dev/null
-          echo "Listing text set for ${user}/crossly-importer"
+          curl -sSf -X PUT "https://api.apify.com/v2/acts/${user}~${ACTOR}" \
+            -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+            --data @store-listing.json -o /dev/null
+          echo "Listing text set for ${user}/${ACTOR}"

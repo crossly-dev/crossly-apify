@@ -1,15 +1,16 @@
-// Small Crossly REST client (Node 22 fetch, no dependencies).
-//   GET  /v1/me                 getMe           identity + scopes (used to fail fast on a bad token)
-//   GET  /v1/inventory?sku=     listInventory   exact-SKU lookup
-//   POST /v1/inventory          createInventory create an item (always sent with an Idempotency-Key)
-// Behaviour follows https://crossly.net/docs/api-errors and https://crossly.net/docs/api-rate-limits.
+// Source of truth: /shared/client.js. The copies in actors/*/src/shared are written by scripts/sync-shared.mjs:
+// never edit a copy.
+//
+// The one Crossly REST client every Actor uses (Node 22 fetch, no dependencies).
+// Behaviour follows https://crossly.net/docs/api-errors, /docs/api-rate-limits and /docs/api-pagination.
 import { createHash } from 'node:crypto';
 
 export const DEFAULT_BASE_URL = 'https://crossly.net/api';
+export const MAX_PAGE_SIZE = 100; // every v1 list endpoint caps `limit` at 100
 
 /** An error answer from Crossly (or a network failure). Never carries the token or any request header. */
 export class CrosslyError extends Error {
-  constructor(message, { status = 0, code = 'error', retryable, correlationId, details, retryAfterSeconds } = {}) {
+  constructor(message, { status = 0, code = 'error', retryable, correlationId, details, retryAfterSeconds, required } = {}) {
     super(message);
     this.name = 'CrosslyError';
     this.status = status;
@@ -18,6 +19,7 @@ export class CrosslyError extends Error {
     this.correlationId = correlationId;
     this.details = details;
     this.retryAfterSeconds = retryAfterSeconds;
+    this.required = required; // the scope a 403 insufficient_scope wanted
   }
 }
 
@@ -35,12 +37,16 @@ export function canonicalJson(value) {
 }
 
 /**
- * Idempotency-Key derived only from the request body, so a re-run of the same item sends the same key
- * (Crossly replays the first response for 24 h) and a changed item gets a new key (a reused key with a
- * different body is a 422 idempotency_key_reused).
+ * Idempotency-Key for a write. Crossly replays the first response for 24 h per (token, method, path, key), and a
+ * reused key with a different body is a 422 idempotency_key_reused.
+ *   no scope  -> derived from the body alone: the same create sent by two runs happens once (use for creates).
+ *   scope     -> derived from the scope (normally the run id) and the body: a retry inside one run is safe, and a
+ *                later run applies the change again (use for updates, where "set X to 5" must not be swallowed
+ *                because an earlier run also set it to 5).
  */
-export function idempotencyKeyFor(body) {
-  return `crossly-apify-${createHash('sha256').update(canonicalJson(body)).digest('hex').slice(0, 40)}`;
+export function idempotencyKeyFor(body, scope = '') {
+  const text = scope ? `${scope}\n${canonicalJson(body)}` : canonicalJson(body);
+  return `crossly-apify-${createHash('sha256').update(text).digest('hex').slice(0, 40)}`;
 }
 
 /** Retry-After as seconds (number or HTTP date), or undefined. */
@@ -53,6 +59,7 @@ export function parseRetryAfter(header, now = Date.now()) {
 }
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 /**
  * @param {object} opts
@@ -99,8 +106,17 @@ export function createCrosslyClient({
   };
 
   async function request({ method = 'GET', path, query, body, idempotencyKey }) {
+    const verb = String(method).toUpperCase();
+    if (WRITE_METHODS.has(verb) && !idempotencyKey) {
+      // A write without a key could run twice on a retry. This is a bug in the caller, never a user error.
+      throw new CrosslyError(`${verb} ${path} was sent without an Idempotency-Key`, { code: 'missing_idempotency_key' });
+    }
     const url = new URL(`${root}${path}`);
-    for (const [k, v] of Object.entries(query ?? {})) if (v !== undefined) url.searchParams.set(k, String(v));
+    for (const [k, v] of Object.entries(query ?? {})) {
+      if (v === undefined || v === null || v === '') continue;
+      if (Array.isArray(v)) v.forEach((x) => url.searchParams.append(k, String(x)));
+      else url.searchParams.set(k, String(v));
+    }
     const headers = {
       Authorization: `Bearer ${bearer}`,
       Accept: 'application/json',
@@ -119,7 +135,7 @@ export function createCrosslyClient({
       let response;
       try {
         response = await fetchImpl(url, {
-          method,
+          method: verb,
           headers,
           body: body === undefined ? undefined : JSON.stringify(body),
           signal: AbortSignal.timeout(timeoutMs),
@@ -154,15 +170,20 @@ export function createCrosslyClient({
         return { status: response.status, data, replayed: response.headers.get('idempotent-replayed') === 'true' };
       }
 
-      const envelope = data && typeof data === 'object' ? data.error : undefined;
+      // Two error shapes exist: the envelope { error: { code, message } } and, for a request the router itself
+      // refuses (a bad query string), { error: "Validation Error", message: "..." }.
+      const raw = data && typeof data === 'object' ? data.error : undefined;
+      const envelope = raw && typeof raw === 'object' ? raw : undefined;
+      const flatCode = typeof raw === 'string' ? raw.toLowerCase().replace(/[^a-z0-9]+/g, '_') : undefined;
       const retryAfterSeconds = parseRetryAfter(response.headers.get('retry-after'), now());
-      const err = new CrosslyError(envelope?.message ?? `Crossly returned HTTP ${response.status}`, {
+      const err = new CrosslyError(envelope?.message ?? (flatCode && data?.message) ?? `Crossly returned HTTP ${response.status}`, {
         status: response.status,
-        code: envelope?.code ?? `http_${response.status}`,
+        code: envelope?.code ?? flatCode ?? `http_${response.status}`,
         retryable: envelope?.retryable,
         correlationId: data?.correlationId,
         details: envelope?.details,
         retryAfterSeconds,
+        required: envelope?.required,
       });
 
       if (response.status === 429 && err.code !== 'retry_storm') {
@@ -186,25 +207,68 @@ export function createCrosslyClient({
     }
   }
 
+  /** GET that returns the parsed body. */
+  async function get(path, query) {
+    return (await request({ path, query })).data;
+  }
+
+  /**
+   * A write (POST, PUT, PATCH, DELETE). `idempotencyKey` is required: build it with idempotencyKeyFor.
+   * Returns { data, replayed, status }.
+   */
+  async function write(method, path, body, idempotencyKey) {
+    return request({ method, path, body, idempotencyKey });
+  }
+
+  /**
+   * Walks a page-based list endpoint ({ data: [...], pagination: { page, limit, total?, totalPages? } }).
+   * Some lists (listings, orders, sales, inbox) omit the totals: the end is a page shorter than the limit.
+   * `maxItems` 0 = everything.
+   */
+  async function* paginate(path, { query = {}, pageSize = MAX_PAGE_SIZE, maxItems = 0, dataKey = 'data' } = {}) {
+    const limit = Math.max(1, Math.min(MAX_PAGE_SIZE, maxItems > 0 ? Math.min(pageSize, maxItems) : pageSize));
+    let page = 1;
+    let seen = 0;
+    for (;;) {
+      const data = await get(path, { ...query, page, limit });
+      const rows = Array.isArray(data?.[dataKey]) ? data[dataKey] : [];
+      for (const row of rows) {
+        yield row;
+        seen += 1;
+        if (maxItems > 0 && seen >= maxItems) return;
+      }
+      const totalPages = data?.pagination?.totalPages ?? data?.pagination?.pages;
+      if (rows.length < limit || (Number.isFinite(totalPages) && page >= totalPages)) return;
+      page += 1;
+    }
+  }
+
+  /** Walks a keyset list endpoint: pass meta.nextCursor back as `cursor` until it is null. */
+  async function* paginateCursor(path, { query = {}, pageSize = MAX_PAGE_SIZE, maxItems = 0 } = {}) {
+    let cursor;
+    let seen = 0;
+    for (;;) {
+      const data = await get(path, { ...query, limit: pageSize, cursor });
+      const rows = Array.isArray(data?.data) ? data.data : [];
+      for (const row of rows) {
+        yield row;
+        seen += 1;
+        if (maxItems > 0 && seen >= maxItems) return;
+      }
+      cursor = data?.meta?.nextCursor;
+      if (!cursor || rows.length === 0) return;
+    }
+  }
+
   return {
+    request,
+    get,
+    write,
+    paginate,
+    paginateCursor,
     /** GET /v1/me (getMe): { userId, email, displayName, subscriptionTier, subscriptionStatus, patPrefix, scopes[] } */
     async getMe() {
-      return (await request({ path: '/v1/me' })).data ?? {};
-    },
-
-    /** GET /v1/inventory?sku= (listInventory): the existing, non-archived item with exactly this SKU, or null. */
-    async findBySku(sku) {
-      const { data } = await request({ path: '/v1/inventory', query: { sku, limit: 25 } });
-      const rows = Array.isArray(data?.data) ? data.data : [];
-      const row = rows.find((r) => r && r.sku === sku && r.status !== 'archived');
-      return row ? { id: row.id, status: row.status } : null;
-    },
-
-    /** POST /v1/inventory (createInventory). The API answers 201 with the inserted row. */
-    async createInventory(body, idempotencyKey = idempotencyKeyFor(body)) {
-      const { data, replayed } = await request({ method: 'POST', path: '/v1/inventory', body, idempotencyKey });
-      const id = data?.id ?? data?.data?.id ?? data?.item?.id;
-      return { id: id === undefined ? undefined : String(id), replayed, raw: data };
+      return (await get('/v1/me')) ?? {};
     },
   };
 }

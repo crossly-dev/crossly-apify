@@ -16,7 +16,7 @@ const DESCRIPTION_TARGETS = ['notes', 'ignore'];
 /** Validates and defaults the Actor input. Throws FatalRunError with a message fit for the run status. */
 export function normalizeInput(raw) {
   const input = raw && typeof raw === 'object' ? raw : {};
-  const mode = input.mode ?? 'inventory';
+  const mode = input.mode ?? 'dryRun';
   if (mode !== 'inventory' && mode !== 'dryRun') {
     throw new FatalRunError(`Unknown mode "${mode}". Use "inventory" or "dryRun".`);
   }
@@ -24,6 +24,14 @@ export function normalizeInput(raw) {
   if (!token && mode !== 'dryRun') {
     throw new FatalRunError(
       'Missing Crossly token. Create a Personal Access Token in Crossly at Settings > API & developers and paste it into "Crossly token".',
+    );
+  }
+  if (input.confirmChanges !== undefined && input.confirmChanges !== null && typeof input.confirmChanges !== 'boolean') {
+    throw new FatalRunError('"confirmChanges" must be true or false.');
+  }
+  if (mode === 'inventory' && input.confirmChanges !== true) {
+    throw new FatalRunError(
+      'Mode is "Create inventory items" but "Confirm changes" is not ticked, so nothing was created. Tick "Confirm changes" to create the items, or use the dry run mode to preview.',
     );
   }
   const datasetId = typeof input.datasetId === 'string' ? input.datasetId.trim() : '';
