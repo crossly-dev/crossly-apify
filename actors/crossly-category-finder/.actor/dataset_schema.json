@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "index": { "type": "integer", "description": "Position of the row in the source (dataset rows first, then pasted rows), starting at 0." },
+      "title": { "type": ["string", "null"], "description": "The title that was looked up." },
+      "brand": { "type": ["string", "null"], "description": "The brand of the row, if it had one." },
+      "status": { "type": "string", "enum": ["matched", "no_match", "failed"], "description": "matched: a category was found. no_match: nothing in Crossly's categories fits. failed: the row had no title or Crossly refused the call." },
+      "categoryId": { "type": ["string", "null"], "description": "Crossly category id: the value a listing takes as categoryId." },
+      "categoryPath": { "type": ["string", "null"], "description": "The full path of the category, for example Women > Sweaters > Sweatercoat." },
+      "confidence": { "type": ["string", "null"], "enum": ["high", "medium", "low", null], "description": "How sure the match is. Check low and medium matches by eye." },
+      "score": { "type": ["number", "null"], "description": "The match score the confidence is based on." },
+      "alternatives": { "type": "array", "description": "Runner-up categories: id, path and score.", "items": { "type": "object" } },
+      "requiredSpecifics": { "type": "array", "description": "Required item specifics of the category: name, key, the marketplaces that require it, whether one or many values are allowed, whether any text is accepted, and sample values.", "items": { "type": "object" } },
+      "optionalSpecificCount": { "type": ["integer", "null"], "description": "How many optional item specifics the category has." },
+      "error": { "type": ["string", "null"], "description": "Why the row failed, or why item specifics are missing." }
+    },
+    "required": ["index", "status"]
+  },
+  "views": {
+    "overview": {
+      "title": "Category matches",
+      "description": "One row per looked up title.",
+      "transformation": { "fields": ["index", "status", "title", "brand", "categoryPath", "categoryId", "confidence", "requiredSpecifics", "error"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": { "label": "#" },
+          "status": { "label": "Status" },
+          "title": { "label": "Title" },
+          "brand": { "label": "Brand" },
+          "categoryPath": { "label": "Category" },
+          "categoryId": { "label": "Category id" },
+          "confidence": { "label": "Confidence" },
+          "requiredSpecifics": { "label": "Required item specifics" },
+          "error": { "label": "Error" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Crossly Category Finder input",
+  "description": "For each row with a title (and optionally a brand), finds the matching Crossly category and the item specifics it requires. Rows come from an Apify dataset or a pasted list. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "datasetId": {
+      "title": "Source dataset",
+      "type": "string",
+      "description": "The Apify dataset whose rows have a title, for example the output of a product scraper or of the Crossly Listings Exporter. You can also use Items below, or both (dataset first).",
+      "editor": "resourcePicker",
+      "resourceType": "dataset",
+      "resourcePermissions": ["READ"],
+      "sectionCaption": "Rows to look up"
+    },
+    "items": {
+      "title": "Items",
+      "type": "array",
+      "description": "A JSON array of objects, used instead of or in addition to a dataset. Each needs a title (field name below) and may have a brand.",
+      "editor": "json",
+      "prefill": [
+        { "title": "Patagonia Better Sweater Fleece Jacket, Women's M, Navy", "brand": "Patagonia" },
+        { "title": "Levi's 501 Original Fit Jeans 32x32", "brand": "Levi's" }
+      ]
+    },
+    "titleField": {
+      "title": "Title field",
+      "type": "string",
+      "description": "The field of each row that holds the title. A dot path such as product.name works. If a row has no text there, title, name and defaultTitle are tried.",
+      "editor": "textfield",
+      "default": "title",
+      "sectionCaption": "Options"
+    },
+    "brandField": {
+      "title": "Brand field",
+      "type": "string",
+      "description": "The field that holds the brand, if any. The brand is left out of the search words so it does not skew the match.",
+      "editor": "textfield",
+      "default": "brand"
+    },
+    "includeItemSpecifics": {
+      "title": "Look up required item specifics",
+      "type": "boolean",
+      "description": "On (the default): also read the item specifics of the best category and list the required ones with a few sample values. Off: only the category.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "alternatives": {
+      "title": "Alternative categories",
+      "type": "integer",
+      "description": "How many runner-up categories to list next to the best one, 0 to 5.",
+      "editor": "number",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit. Each row costs a few calls to the Crossly API, so start small on a big dataset.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

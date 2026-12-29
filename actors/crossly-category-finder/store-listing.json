@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Category Finder",
+  "seoTitle": "Crossly Category Finder: Categories and Specifics",
+  "seoDescription": "Find the matching Crossly category and its required item specifics for every title in a dataset, before you list. Confidence for each match. No Actor fee.",
+  "description": "Turn titles into categories: for every row of a dataset or list, find the matching Crossly category and the item specifics it requires, with a confidence score and runner-up categories. Read-only. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}
