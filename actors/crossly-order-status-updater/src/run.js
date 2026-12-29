@@ -111,15 +111,22 @@ export async function* planChanges(rows, client, { noteMode }) {
     const newNote = row.note ? nextNote(notes, row.note, noteMode) : null;
     if (row.note && (!before || newNote !== notes)) body.notes = newNote;
     const after = { ...(row.status ? { status: row.status } : {}), ...(row.note ? { note: newNote } : {}) };
+    if (body.notes && body.notes.length > MAX_NOTE) {
+      yield { ...base, before, after, error: `With the note appended the order's note would be ${body.notes.length} characters: Crossly takes ${MAX_NOTE}. Shorten it or use "replace"` };
+      continue;
+    }
+    // Checked against Crossly's order update (api-shipping services/order-actions/update.ts): setting "shipped" on
+    // an order that is not shipped yet also tells the order's marketplace that it shipped.
+    const tellsMarketplace = body.status === 'shipped';
     yield {
       ...base,
       before,
       after,
       noop: Boolean(before) && Object.keys(body).length === 0,
-      note: client ? undefined : 'Offline check: the current status was not read',
+      note: !client ? 'Offline check: the current status was not read' : tellsMarketplace ? 'Setting "shipped" also marks the order shipped on its marketplace' : undefined,
       apply: async (key) => {
         await client.write('PATCH', `/v1/orders/${encodeURIComponent(row.orderId)}`, body, key);
-        return { note: `Updated: ${Object.keys(body).join(' and ')}` };
+        return { note: `Updated: ${Object.keys(body).join(' and ')}${tellsMarketplace ? '. Crossly also marks the order shipped on its marketplace' : ''}` };
       },
     };
   }
@@ -131,7 +138,9 @@ export async function run(io) {
   let client = null;
   if (options.token) {
     client = clientFor(io, options.token);
-    await checkToken(client, { allOf: [options.write.live ? 'orders:write' : 'orders:read'] });
+    // Crossly compares scopes exactly: orders:write does not include orders:read, and every order is read first.
+    // (fulfillment:write is not enough here: it may not set a note or the non-shipping statuses.)
+    await checkToken(client, { allOf: options.write.live ? ['orders:read', 'orders:write'] : ['orders:read'] });
   } else {
     io.log.warning('No Crossly token: an offline dry run. The rows are checked, the orders are not read.');
   }

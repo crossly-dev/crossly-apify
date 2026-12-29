@@ -106,3 +106,29 @@ test('helpers', () => {
 test('more than 1000 rows are refused', async () => {
   await assert.rejects(run(fakeIo({ input: { rows: Array.from({ length: 1001 }, () => rows[0]) } })), /Too many rows/);
 });
+
+test('setting shipped says that the marketplace is told too, and sends exactly { status }', async () => {
+  const fetchImpl = api({ [ID1]: { id: ID1, status: 'needs_fulfillment', notes: null } });
+  const io = fakeIo({ input: { crosslyToken: TEST_TOKEN, dryRun: false, confirmChanges: true, rows: [{ orderId: ID1, status: 'shipped' }] }, fetchImpl });
+  await run(io);
+  const sent = fetchImpl.writes();
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].method, 'PATCH');
+  assert.equal(sent[0].path, `/v1/orders/${ID1}`);
+  assert.deepEqual(sent[0].body, { status: 'shipped' });
+  assert.match(io.rows[0].note, /marks the order shipped on its marketplace/);
+});
+
+test('an appended note that would pass the 2000 characters Crossly takes is refused for that row', async () => {
+  const fetchImpl = api({ [ID1]: { id: ID1, status: 'shipped', notes: 'a'.repeat(1990) } });
+  const io = fakeIo({ input: { crosslyToken: TEST_TOKEN, dryRun: false, confirmChanges: true, rows: [{ orderId: ID1, note: 'a second note' }] }, fetchImpl });
+  await run(io);
+  assert.equal(fetchImpl.writes().length, 0);
+  assert.equal(io.rows[0].result, 'failed');
+  assert.match(io.rows[0].error, /Crossly takes 2000/);
+});
+
+test('a live run needs orders:read and orders:write, exactly', async () => {
+  const fetchImpl = routeFetch((call) => (call.path === '/v1/me' ? { body: { userId: 'u1', scopes: ['orders:read', 'fulfillment:write'] } } : undefined));
+  await assert.rejects(run(fakeIo({ input: { crosslyToken: TEST_TOKEN, dryRun: false, confirmChanges: true, rows }, fetchImpl })), /lacks the "orders:write" scope/);
+});

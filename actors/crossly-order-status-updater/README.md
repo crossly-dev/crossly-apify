@@ -84,7 +84,14 @@ The Actor itself is free: there is no per-result or monthly Actor fee. You pay o
 ## FAQ
 
 **Does it change anything in my Crossly account?**
-Yes, but only when you turn Dry run off and tick Confirm changes. Each change sets the status and/or the private note of one order. A status change can also be passed on to the marketplace order, the same as changing the status inside Crossly, so check the dry run first. Nothing is deleted and no money moves.
+Yes, but only when you turn Dry run off and tick Confirm changes. Each change sets the status and/or the private note of one order. What each status does, the same as changing it inside Crossly:
+
+- `shipped`, on an order that is not shipped yet: Crossly **marks the order shipped on the marketplace it came from** (with the tracking number already on the order, if there is one), fires your shipped webhooks and automations once, releases the item's reserved stock, and moves the other orders of the same parcel to shipped too. This cannot be taken back from here. If you have a tracking number, use the Crossly Tracking Uploader Actor instead.
+- `delivered`: marks the order delivered in Crossly, with the other orders of the same parcel. Nothing is sent to the marketplace.
+- `needs_fulfillment`, `label_purchased`, `in_transit`, `completed`, `disputed`: change the status in Crossly only.
+- A note changes only the private note in Crossly. It is never sent to the buyer or the marketplace.
+
+Nothing is deleted and no money moves, so check the dry run first.
 
 **Does it output buyer personal data?**
 No. Result rows hold the order id, the status and your own note. The Actor does not read or output a buyer email, phone number or street address.
