@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-sales-timeseries-exporter",
+  "title": "Crossly Sales Time Series Exporter",
+  "description": "Export revenue, units sold and net profit per day or per week for any recent period from your Crossly account, one row per bucket with a running total, ready for charts. Read only. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Crossly Sales Time Series Exporter input",
+  "description": "Exports revenue, units sold and profit per day or per week for the last N days, one row per period, ready for a chart. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "days": {
+      "title": "Days",
+      "type": "integer",
+      "description": "How many days back to export, ending today. For daily rows keep this short (a few months at most): Crossly groups very long windows into coarser buckets, and the rows say so.",
+      "editor": "number",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 730,
+      "sectionCaption": "Period"
+    },
+    "granularity": {
+      "title": "Bucket size",
+      "type": "string",
+      "description": "One row per day, or one row per week (weeks start on Monday).",
+      "editor": "select",
+      "enum": ["day", "week"],
+      "enumTitles": ["Day", "Week"],
+      "default": "day",
+      "prefill": "week"
+    },
+    "timezone": {
+      "title": "Time zone",
+      "type": "string",
+      "description": "An IANA time zone such as America/New_York, which decides where one day ends and the next begins. Leave empty to use UTC.",
+      "editor": "textfield"
+    }
+  },
+  "required": []
+}

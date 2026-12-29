@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "periodStart": { "type": "string", "description": "First day of the bucket (a Monday for weeks), YYYY-MM-DD." },
+      "granularity": { "type": "string", "description": "day, week or month: the size of this bucket." },
+      "units": { "type": "number", "description": "Items sold in the bucket." },
+      "revenue": { "type": "number", "description": "Net sales in the bucket, in your currency's main unit." },
+      "netProfit": { "type": ["number", "null"], "description": "Net profit in the bucket. Null when Crossly has no cost data for it." },
+      "avgSalePrice": { "type": ["number", "null"], "description": "Revenue divided by units. Null with no sales." },
+      "cumulativeRevenue": { "type": "number", "description": "Running total of revenue from the first bucket." },
+      "note": { "type": ["string", "null"], "description": "Set when Crossly returned a different bucket size than requested." }
+    },
+    "required": ["periodStart", "granularity"]
+  },
+  "views": {
+    "overview": {
+      "title": "Sales over time",
+      "description": "One row per day or week, oldest first.",
+      "transformation": {
+        "fields": ["periodStart", "granularity", "units", "revenue", "netProfit", "avgSalePrice", "cumulativeRevenue"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "periodStart": { "label": "Period start" },
+          "granularity": { "label": "Bucket" },
+          "units": { "label": "Sold" },
+          "revenue": { "label": "Revenue" },
+          "netProfit": { "label": "Net profit" },
+          "avgSalePrice": { "label": "Avg price" },
+          "cumulativeRevenue": { "label": "Running revenue" }
+        }
+      }
+    }
+  }
+}

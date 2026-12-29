@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Sales Time Series Exporter",
+  "seoTitle": "Crossly Sales Time Series: Revenue per Day or Week",
+  "seoDescription": "Export revenue, units sold and net profit per day or per week from your resale business, one row per period, ready for a chart or spreadsheet. Free Actor.",
+  "description": "Export revenue, units sold and net profit per day or per week for any recent period from your Crossly account, one row per bucket with a running total, ready for charts. Read only. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "BUSINESS",
+    "INTEGRATIONS"
+  ]
+}
