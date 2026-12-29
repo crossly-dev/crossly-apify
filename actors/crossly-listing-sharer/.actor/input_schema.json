@@ -1,0 +1,67 @@
+{
+  "title": "Crossly Listing Sharer input",
+  "description": "Shares the listings you choose on the marketplaces that have sharing. A run is a preview until you turn Dry run off and tick Confirm changes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the listings:read and listings:write scopes. Stored encrypted by Apify. Optional only in a dry run, which then skips reading your listings.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "listingIds": {
+      "title": "Listing ids",
+      "type": "array",
+      "description": "Crossly ids (UUIDs) of the listings to share, one per line. Find them in the listing URL in Crossly or in the Crossly Listings Exporter.",
+      "editor": "stringList",
+      "prefill": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "sectionCaption": "What to share"
+    },
+    "platforms": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "Only share on these marketplace ids, for example poshmark. Leave empty for every marketplace the listing is live on that has sharing.",
+      "editor": "stringList",
+      "default": []
+    },
+    "minHoursSinceShared": {
+      "title": "Minimum hours since last share",
+      "type": "integer",
+      "description": "Skip a marketplace where the listing was shared less than this many hours ago. 0 means no check.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 8760
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would happen and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run act on your Crossly account. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum listings",
+      "type": "integer",
+      "description": "The most listings one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "required": []
+}
