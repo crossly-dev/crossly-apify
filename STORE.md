@@ -13,7 +13,7 @@ Everything to paste into Apify (or send through the API) when publishing. Limits
 | Actor name (unique name) | `crossly-importer` | lowercase letters, numbers, hyphens |
 | Title | `Crossly Importer` | 40-50 chars recommended for name |
 | SEO title (`seoTitle`) | `Crossly Importer: Dataset to Resale Inventory` (45) | 40-50 chars |
-| SEO description (`seoDescription`) | `Import any Apify dataset into Crossly inventory for eBay, Poshmark, Mercari and Depop. Map fields, skip duplicate SKUs, dry-run first. Free Actor.` (146) | 140-156 chars |
+| SEO description (`seoDescription`) | `Import any Apify dataset into Crossly inventory, ready to list on the marketplaces you sell on. Map fields, skip duplicate SKUs, dry-run first. Free Actor.` (155) | 140-156 chars |
 | Description (`description`) | `Turn any Apify dataset or list of items into Crossly inventory: map fields, skip SKUs you already have, and re-run safely without duplicates. No Actor fee, you pay only Apify platform usage.` (190) | 300 chars |
 | Categories (`categories`) | `ECOMMERCE`, `INTEGRATIONS`, `AUTOMATION` | keys of Apify's `ACTOR_CATEGORIES` ("E-commerce", "Integrations", "Automation") |
 | Logo | https://crossly.net/logo.png (download it, upload as a square PNG) | |
@@ -57,7 +57,7 @@ The Apify account and token are yours to create. After that:
        "isPublic": true,
        "title": "Crossly Importer",
        "seoTitle": "Crossly Importer: Dataset to Resale Inventory",
-       "seoDescription": "Import any Apify dataset into Crossly inventory for eBay, Poshmark, Mercari and Depop. Map fields, skip duplicate SKUs, dry-run first. Free Actor.",
+       "seoDescription": "Import any Apify dataset into Crossly inventory, ready to list on the marketplaces you sell on. Map fields, skip duplicate SKUs, dry-run first. Free Actor.",
        "description": "Turn any Apify dataset or list of items into Crossly inventory: map fields, skip SKUs you already have, and re-run safely without duplicates. No Actor fee, you pay only Apify platform usage.",
        "categories": ["ECOMMERCE", "INTEGRATIONS", "AUTOMATION"],
        "actorPermissionLevel": "LIMITED_PERMISSIONS"

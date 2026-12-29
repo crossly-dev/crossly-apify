@@ -1,9 +1,20 @@
 name: Publish to Apify
 
-# Pushes this Actor to the Apify account that owns the APIFY_TOKEN secret and builds it
-# (apify push). Runs on a version tag, or by hand from the Actions tab.
+# Pushes this Actor to the Apify account that owns the APIFY_TOKEN secret and builds it (apify push), then
+# sets the Store listing text from store-listing.json. Runs on every push to main that changes the Actor or
+# its listing, on a version tag, or by hand from the Actions tab. It never changes whether the Actor is
+# public: that is done once, by hand (STORE.md).
 on:
   push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.actor/**'
+      - 'Dockerfile'
+      - 'package.json'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'store-listing.json'
     tags: ['v*']
   workflow_dispatch:
 
@@ -48,3 +59,12 @@ jobs:
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: npx --yes apify-cli@1.15.0 push
+
+      - name: Set the Store listing text from store-listing.json
+        if: steps.token.outputs.present == 'true'
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          user=$(curl -sSf -H "Authorization: Bearer $APIFY_TOKEN" https://api.apify.com/v2/users/me | node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).data.username")
+          curl -sSf -X PUT "https://api.apify.com/v2/acts/${user}~crossly-importer"             -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json"             --data @store-listing.json -o /dev/null
+          echo "Listing text set for ${user}/crossly-importer"

@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Importer",
+  "seoTitle": "Crossly Importer: Dataset to Resale Inventory",
+  "seoDescription": "Import any Apify dataset into Crossly inventory, ready to list on the marketplaces you sell on. Map fields, skip duplicate SKUs, dry-run first. Free Actor.",
+  "description": "Turn any Apify dataset or list of items into Crossly inventory: map fields, skip SKUs you already have, and re-run safely without duplicates. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "AUTOMATION"
+  ]
+}

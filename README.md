@@ -2,7 +2,7 @@
   <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
 </p>
 <h1 align="center">Crossly Importer for Apify</h1>
-<p align="center">Turn any Apify dataset into Crossly inventory, ready to crosslist on eBay, Poshmark, Mercari, Depop, Etsy, Shopify and more.</p>
+<p align="center">Turn any Apify dataset into Crossly inventory, ready to crosslist on the marketplaces you sell on.</p>
 <p align="center">
   <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="Official Crossly integration" height="28"></a><br>
   <a href="https://github.com/crossly-dev/crossly-apify/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-apify/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -18,7 +18,7 @@
 
 ## What is Crossly Importer?
 
-**Crossly Importer** takes the items in an Apify dataset (the output of any product scraper, or a list you paste in) and creates them as **inventory items in your [Crossly](https://crossly.net) account**. Crossly is a crosslisting platform for resellers: add an item once, list it on eBay, Poshmark, Mercari, Depop, Etsy, Shopify and more, and keep stock and orders in one place.
+**Crossly Importer** takes the items in an Apify dataset (the output of any product scraper, or a list you paste in) and creates them as **inventory items in your [Crossly](https://crossly.net) account**. Crossly is a crosslisting platform for resellers: add an item once, list it on the marketplaces you sell on, and keep stock and orders in one place.
 
 Use it to move sourcing data into your store without retyping it: scrape a supplier or retailer, run this Actor on the result, and the items are waiting in Crossly.
 
@@ -157,7 +157,7 @@ Every source item produces one row in the run's default dataset, and a `SUMMARY`
 
 ## Pair it with any scraper
 
-Run any product scraper from the Apify Store (a retailer, a supplier, a Shopify store, a marketplace), then run Crossly Importer on its default dataset: put the scraper run's `defaultDatasetId` in **Source dataset**. To automate it, create a saved task for Crossly Importer with your token, and trigger it when the scraper's run succeeds with an Apify integration or webhook that passes `{{resource.defaultDatasetId}}` as `datasetId`. Or call the Actor from the Apify API:
+Run any product scraper from the Apify Store (a retailer, a supplier, an online store, a marketplace), then run Crossly Importer on its default dataset: put the scraper run's `defaultDatasetId` in **Source dataset**. To automate it, create a saved task for Crossly Importer with your token, and trigger it when the scraper's run succeeds with an Apify integration or webhook that passes `{{resource.defaultDatasetId}}` as `datasetId`. Or call the Actor from the Apify API:
 
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/USERNAME~crossly-importer/runs" \
@@ -172,7 +172,7 @@ The Actor itself is free: there is no per-item or monthly Actor fee. You pay onl
 ## FAQ
 
 **Does it list my items on marketplaces?**
-No. Version 1 only creates inventory items. Listing on eBay, Poshmark and the rest needs a price and a description per marketplace and publishes live listings, so it stays a deliberate step: do it in Crossly, or with the Crossly API (`POST /v1/listings`). A listing mode may come in a later version.
+No. Version 1 only creates inventory items. Listing on a marketplace needs a price and a description per marketplace and publishes live listings, so it stays a deliberate step: do it in Crossly, or with the Crossly API (`POST /v1/listings`). A listing mode may come in a later version.
 
 **Will re-running create duplicates?**
 No. Items with a SKU are looked up first (if **Skip SKUs already in Crossly** is on). Every create also sends an `Idempotency-Key` derived from the item's content, so even without SKUs the same item sent twice within 24 hours is created once. Rows that repeat inside one dataset are also created once.
