@@ -1,0 +1,104 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "create_inventory_item."
+      },
+      "targetType": {
+        "type": "string",
+        "description": "inventory_item."
+      },
+      "targetId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Not set: a new item has no id until it is created (see note)."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The SKU, or the title when the line has no SKU."
+      },
+      "before": {
+        "description": "Always empty: the item does not exist yet."
+      },
+      "after": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "The item the line creates, in Crossly field names."
+      },
+      "result": {
+        "type": "string",
+        "enum": [
+          "changed",
+          "would_change",
+          "unchanged",
+          "skipped",
+          "failed"
+        ],
+        "description": "changed: created. would_change: a dry run. unchanged: the SKU already exists or repeats in the file. skipped: over the limit. failed: invalid line or refused by Crossly."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the line failed."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Detail, for example the id of the created item or why it was skipped."
+      }
+    },
+    "required": [
+      "action",
+      "result"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Rows",
+      "description": "One row per CSV line: created, would be created, skipped or failed.",
+      "transformation": {
+        "fields": [
+          "result",
+          "label",
+          "after",
+          "error",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": {
+            "label": "Result"
+          },
+          "label": {
+            "label": "SKU / title"
+          },
+          "after": {
+            "label": "After"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "note": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}

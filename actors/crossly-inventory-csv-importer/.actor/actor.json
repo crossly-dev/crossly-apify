@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-inventory-csv-importer",
+  "title": "Crossly Inventory CSV Importer",
+  "description": "Imports a CSV (a URL or pasted text) into Crossly inventory: maps your columns, skips SKUs you already have and previews every row in a dry run first. Capped per run. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

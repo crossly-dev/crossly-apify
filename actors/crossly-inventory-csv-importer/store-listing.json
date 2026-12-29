@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Inventory CSV Importer",
+  "seoTitle": "Crossly Inventory CSV Importer: CSV to Inventory",
+  "seoDescription": "Turn a CSV from a URL or pasted text into Crossly inventory items with a column mapping, SKU dedupe and a dry run that previews every row before it writes.",
+  "description": "Imports a CSV (a URL or pasted text) into Crossly inventory: maps your columns, skips SKUs you already have and previews every row in a dry run first. Capped per run. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "BUSINESS"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "Crossly Inventory CSV Importer input",
+  "description": "Creates Crossly inventory items from the rows of a CSV. A run is a dry run until you turn Dry run off and tick Confirm changes. Without a token the prefilled CSV is checked offline.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the inventory:read and inventory:write scopes. Stored encrypted by Apify. Leave it empty to check the prefilled rows offline in a dry run.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "csvText": {
+      "title": "CSV text",
+      "type": "string",
+      "description": "Paste the CSV here, header row first. Use this or CSV URL.",
+      "editor": "textarea",
+      "prefill": "title,sku,quantity,price,cost,brand,condition,labels\nBlack cotton tee M,TEE-BLK-M,3,18.00,4.50,Basics Co,like new,basics|spring\nWhite ceramic mug,MUG-WHT-01,10,9.50,2.10,,new,kitchen",
+      "sectionCaption": "The CSV"
+    },
+    "csvUrl": {
+      "title": "CSV URL",
+      "type": "string",
+      "description": "An https:// link to a CSV file (for example a shared spreadsheet exported as CSV, or a file in Apify storage). Downloaded once, no credentials sent, 5 MB at most. Use this or CSV text.",
+      "editor": "textfield"
+    },
+    "delimiter": {
+      "title": "Delimiter",
+      "type": "string",
+      "description": "The character between columns. Auto detects comma, semicolon, tab or pipe from the header row.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        ",",
+        ";",
+        "tab",
+        "|"
+      ],
+      "enumTitles": [
+        "Detect automatically",
+        "Comma",
+        "Semicolon",
+        "Tab",
+        "Pipe"
+      ],
+      "default": "auto"
+    },
+    "columnMapping": {
+      "title": "Column mapping",
+      "type": "object",
+      "description": "Optional. Names the CSV column for a Crossly field: title, sku, quantity, brand, size, condition, color, notes, price, cost, labels, tags, images, location, reorderPoint. Columns with common names are found without it.",
+      "editor": "json",
+      "prefill": {},
+      "sectionCaption": "Mapping"
+    },
+    "skuPrefix": {
+      "title": "SKU prefix",
+      "type": "string",
+      "description": "Optional text put in front of every SKU, for example a supplier code.",
+      "editor": "textfield"
+    },
+    "defaultLabels": {
+      "title": "Labels for every item",
+      "type": "string",
+      "description": "Optional, comma separated. Added to every imported item, for example the name of this import.",
+      "editor": "textfield"
+    },
+    "skipExistingSku": {
+      "title": "Skip SKUs you already have",
+      "type": "boolean",
+      "description": "On (the default): a row whose SKU already exists in your inventory is skipped, so a re-run never creates twins.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report what would change and change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change your Crossly data. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make. Rows beyond it are reported as skipped.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}
