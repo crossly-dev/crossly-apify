@@ -1,0 +1,299 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Crossly id of the conversation."
+      },
+      "platform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Marketplace id."
+      },
+      "buyerUsername": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The buyer's marketplace username."
+      },
+      "listingId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly listing the conversation is about."
+      },
+      "orderId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly order the conversation is about."
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Conversation status."
+      },
+      "labels": {
+        "type": "array",
+        "description": "Labels on the conversation."
+      },
+      "isRead": {
+        "type": "boolean",
+        "description": "Whether you have read it."
+      },
+      "isStarred": {
+        "type": "boolean",
+        "description": "Whether it is starred."
+      },
+      "isHidden": {
+        "type": "boolean",
+        "description": "Whether it is hidden."
+      },
+      "hasOffer": {
+        "type": "boolean",
+        "description": "Whether an offer is attached."
+      },
+      "offerStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Status of the attached offer."
+      },
+      "offerAmount": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Amount of the attached offer."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the conversation started (ISO 8601)."
+      },
+      "lastMessageAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Time of the last message."
+      },
+      "firstUnansweredAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When the buyer's oldest unanswered message arrived."
+      },
+      "needsReply": {
+        "type": "boolean",
+        "description": "True when a buyer message is waiting for your reply."
+      },
+      "messageCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Messages in the conversation (null when counting is off)."
+      },
+      "buyerMessageCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Messages from the buyer."
+      },
+      "sellerMessageCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Messages from you."
+      },
+      "lastMessageSender": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "buyer, seller or platform."
+      },
+      "lastMessageChars": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Length of the last message in characters."
+      },
+      "lastMessageHasAttachments": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the last message has attachments."
+      },
+      "lastDeliveryStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Delivery status of the last message, when it is yours."
+      },
+      "messagesTruncated": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True when more messages exist than were read."
+      },
+      "lastMessageText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Only with \"Include message text\": the last message, contact details removed best-effort."
+      },
+      "messages": {
+        "type": "array",
+        "description": "Only with \"Include message text\": the latest messages as { sender, sentAt, text }."
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Conversations",
+      "description": "One row per conversation.",
+      "transformation": {
+        "fields": [
+          "id",
+          "platform",
+          "buyerUsername",
+          "listingId",
+          "orderId",
+          "status",
+          "labels",
+          "isRead",
+          "isStarred",
+          "isHidden",
+          "hasOffer",
+          "offerStatus",
+          "offerAmount",
+          "createdAt",
+          "lastMessageAt",
+          "firstUnansweredAt",
+          "needsReply",
+          "messageCount",
+          "buyerMessageCount",
+          "sellerMessageCount",
+          "lastMessageSender",
+          "lastMessageChars",
+          "lastMessageHasAttachments",
+          "lastDeliveryStatus",
+          "messagesTruncated",
+          "lastMessageText",
+          "messages"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "id": {
+            "label": "Conversation id"
+          },
+          "platform": {
+            "label": "Marketplace"
+          },
+          "buyerUsername": {
+            "label": "Buyer"
+          },
+          "listingId": {
+            "label": "Listing id"
+          },
+          "orderId": {
+            "label": "Order id"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "labels": {
+            "label": "Labels"
+          },
+          "isRead": {
+            "label": "Read"
+          },
+          "isStarred": {
+            "label": "Starred"
+          },
+          "isHidden": {
+            "label": "Hidden"
+          },
+          "hasOffer": {
+            "label": "Has offer"
+          },
+          "offerStatus": {
+            "label": "Offer status"
+          },
+          "offerAmount": {
+            "label": "Offer"
+          },
+          "createdAt": {
+            "label": "Started"
+          },
+          "lastMessageAt": {
+            "label": "Last message"
+          },
+          "firstUnansweredAt": {
+            "label": "Waiting since"
+          },
+          "needsReply": {
+            "label": "Needs reply"
+          },
+          "messageCount": {
+            "label": "Messages"
+          },
+          "buyerMessageCount": {
+            "label": "From buyer"
+          },
+          "sellerMessageCount": {
+            "label": "From you"
+          },
+          "lastMessageSender": {
+            "label": "Last from"
+          },
+          "lastMessageChars": {
+            "label": "Last length"
+          },
+          "lastMessageHasAttachments": {
+            "label": "Attachments"
+          },
+          "lastDeliveryStatus": {
+            "label": "Delivery"
+          },
+          "messagesTruncated": {
+            "label": "Truncated"
+          },
+          "lastMessageText": {
+            "label": "Last message text"
+          },
+          "messages": {
+            "label": "Messages (text)"
+          }
+        }
+      }
+    }
+  }
+}

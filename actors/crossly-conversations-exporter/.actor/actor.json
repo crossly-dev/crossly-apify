@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-conversations-exporter",
+  "title": "Crossly Conversations Exporter",
+  "description": "Export your buyer conversations to a dataset: marketplace, buyer username, offer status, message counts and last-message time and sender. No message text unless you switch it on. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

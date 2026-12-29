@@ -1,0 +1,100 @@
+{
+  "title": "Crossly Conversations Exporter input",
+  "description": "Reads your buyer conversations and writes one row per conversation with counts and last-message details. Read only. Message text stays off unless you turn it on. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the messages:read scope (inbox:read also works). Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Only conversations with activity in the last N days. Ignored when \"Since\" is set. Leave empty for no limit.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 3650,
+      "sectionCaption": "What to export"
+    },
+    "since": {
+      "title": "Since",
+      "type": "string",
+      "description": "Only conversations with activity on or after this date, for example 2026-12-01.",
+      "editor": "textfield"
+    },
+    "platform": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Only conversations on this marketplace id, for example ebay. Leave empty for all.",
+      "editor": "textfield"
+    },
+    "listingId": {
+      "title": "Listing id",
+      "type": "string",
+      "description": "Only conversations about this Crossly listing (a UUID). Leave empty for all.",
+      "editor": "textfield"
+    },
+    "search": {
+      "title": "Search username",
+      "type": "string",
+      "description": "Only conversations whose buyer username or subject contains this text.",
+      "editor": "textfield"
+    },
+    "needsReplyOnly": {
+      "title": "Only conversations waiting for a reply",
+      "type": "boolean",
+      "description": "Keep only conversations where the buyer wrote last and you have not answered.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "countMessages": {
+      "title": "Count messages",
+      "type": "boolean",
+      "description": "Read each conversation once to add message counts and the last message's sender, time and length. One extra call per conversation (more for long ones).",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Messages"
+    },
+    "includeMessageText": {
+      "title": "Include message text",
+      "type": "boolean",
+      "description": "Off by default. When on, rows also carry the last message and the latest messages as text. Email addresses, phone numbers and street addresses are removed on a best-effort basis, but a message can still contain personal data: keep the dataset private.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxMessagesInRow": {
+      "title": "Messages per row",
+      "type": "integer",
+      "description": "With message text on: how many of the latest messages to put in each row.",
+      "editor": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxMessagesPerConversation": {
+      "title": "Maximum messages read per conversation",
+      "type": "integer",
+      "description": "Counts stop here and the row is marked truncated.",
+      "editor": "number",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many conversations. 0 means no limit.",
+      "editor": "number",
+      "default": 500,
+      "minimum": 0,
+      "sectionCaption": "Limits"
+    }
+  },
+  "required": []
+}

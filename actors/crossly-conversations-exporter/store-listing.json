@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Conversations Exporter",
+  "seoTitle": "Crossly Conversations Exporter: Buyer Messages",
+  "seoDescription": "Export your buyer conversations with message counts and last-message details to a dataset. No message text unless you turn it on, never contact details.",
+  "description": "Export your buyer conversations to a dataset: marketplace, buyer username, offer status, message counts and last-message time and sender. No message text unless you switch it on. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "BUSINESS"
+  ]
+}
