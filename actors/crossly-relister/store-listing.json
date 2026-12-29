@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Relister",
+  "seoTitle": "Crossly Relister: Refresh Stale Listings",
+  "seoDescription": "Relist stale listings that have been live for at least N days with Crossly's own relist. Every listing is previewed first, dry run by default. Free Actor.",
+  "description": "Relist stale listings (live at least N days) with Crossly's own relist automation. Every listing is previewed first, dry run by default, capped per run. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "AUTOMATION",
+    "INTEGRATIONS"
+  ]
+}
