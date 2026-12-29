@@ -1,0 +1,50 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "saleId": { "type": "string", "description": "Crossly id of the sale." },
+      "soldAt": { "type": ["string", "null"], "description": "When Crossly recorded the sale (ISO 8601)." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id the item sold on." },
+      "orderId": { "type": ["string", "null"], "description": "The marketplace's own order id." },
+      "title": { "type": ["string", "null"], "description": "Item title." },
+      "brand": { "type": ["string", "null"], "description": "Item brand." },
+      "sku": { "type": ["string", "null"], "description": "Item SKU." },
+      "inventoryItemId": { "type": ["string", "null"], "description": "Crossly inventory item id." },
+      "salePrice": { "type": ["number", "null"], "description": "Sale price in your currency's main unit." },
+      "platformFee": { "type": ["number", "null"], "description": "Marketplace fee." },
+      "shippingCost": { "type": ["number", "null"], "description": "Shipping cost you paid." },
+      "costOfGoods": { "type": ["number", "null"], "description": "What the item cost you, null when not entered." },
+      "netProfit": { "type": ["number", "null"], "description": "Net profit as Crossly computes it." },
+      "marginPct": { "type": ["number", "null"], "description": "Net profit as a percentage of the sale price." },
+      "daysToSell": { "type": ["number", "null"], "description": "Days from listing to sale." },
+      "costKnown": { "type": "boolean", "description": "False when no cost is entered, so profit may be overstated." },
+      "detailsPending": { "type": "boolean", "description": "True while the marketplace has not yet given the price and buyer." }
+    },
+    "required": ["saleId"]
+  },
+  "views": {
+    "overview": {
+      "title": "Profit by item",
+      "description": "One row per sold item.",
+      "transformation": {
+        "fields": ["soldAt", "platform", "title", "salePrice", "platformFee", "shippingCost", "costOfGoods", "netProfit", "marginPct", "daysToSell"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "soldAt": { "label": "Sold" },
+          "platform": { "label": "Marketplace" },
+          "title": { "label": "Item" },
+          "salePrice": { "label": "Price" },
+          "platformFee": { "label": "Fee" },
+          "shippingCost": { "label": "Shipping" },
+          "costOfGoods": { "label": "Cost" },
+          "netProfit": { "label": "Net profit" },
+          "marginPct": { "label": "Margin %" },
+          "daysToSell": { "label": "Days to sell" }
+        }
+      }
+    }
+  }
+}

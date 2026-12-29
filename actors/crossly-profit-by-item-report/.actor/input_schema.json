@@ -1,0 +1,64 @@
+{
+  "title": "Crossly Profit By Item Report input",
+  "description": "Lists every item you sold with sale price, fees, shipping, cost, net profit, margin and days to sell. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Report sales from the last this many days. Ignored when Since is set.",
+      "editor": "number",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 3650,
+      "sectionCaption": "Period"
+    },
+    "since": {
+      "title": "Since",
+      "type": "string",
+      "description": "Report sales from this date on, for example 2026-12-01 or 2026-12-01T08:00:00Z. Overrides Days back.",
+      "editor": "textfield"
+    },
+    "platforms": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "Only report sales from these marketplace ids, as they appear in the platform column of the output. Leave empty for all.",
+      "editor": "stringList"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "How the rows are ordered, highest first.",
+      "editor": "select",
+      "enum": ["soldAt", "netProfit", "marginPct", "daysToSell", "salePrice"],
+      "enumTitles": ["Sale date (newest first)", "Net profit", "Margin", "Days to sell", "Sale price"],
+      "default": "soldAt",
+      "sectionCaption": "Options"
+    },
+    "includePending": {
+      "title": "Include sales still waiting for details",
+      "type": "boolean",
+      "description": "A sale whose price and buyer are not known yet has no profit. Off by default: such sales are counted in the summary but left out of the rows.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

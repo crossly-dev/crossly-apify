@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Profit By Item Report",
+  "seoTitle": "Crossly Profit By Item Report: Net Profit per Sale",
+  "seoDescription": "Export the net profit of every item you sold: sale price, fees, shipping, cost, margin and days to sell, one row per sale, ready for a sheet. Free Actor.",
+  "description": "Export one row per sold item with sale price, fees, shipping, cost, net profit, margin and days to sell, from your Crossly account. Read only. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "BUSINESS",
+    "INTEGRATIONS"
+  ]
+}

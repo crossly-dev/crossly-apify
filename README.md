@@ -24,6 +24,7 @@
 | --- | --- | --- |
 | [Crossly Importer](actors/crossly-importer) | Turn any Apify dataset or list of items into Crossly inventory: map fields, skip SKUs you already have, and re-run safely without duplicates. No Actor fee, you pay only Apify platform usage. | Yes, after a dry run and an explicit confirmation |
 | [Crossly Low Stock Monitor](actors/crossly-low-stock-monitor) | Lists the Crossly inventory items at or below a quantity threshold or their own reorder point, lowest first, and can ping a notification URL. Schedule it daily. No Actor fee, you pay only Apify platform usage. | No, read only |
+| [Crossly Profit By Item Report](actors/crossly-profit-by-item-report) | Export one row per sold item with sale price, fees, shipping, cost, net profit, margin and days to sell, from your Crossly account. Read only. No Actor fee, you pay only Apify platform usage. | No, read only |
 <!-- actors:end -->
 
 Every Actor is free: there is no Actor fee, you pay only Apify platform usage. Each has its own README in its folder.
