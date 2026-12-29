@@ -105,7 +105,10 @@ Only on a live run, and only labels. A dry run, the default, changes nothing.
 Every item with that exact SKU gets its own row and change.
 
 **What does a rename do if the new label exists?**
-The items end up under the new label. Crossly decides how the two merge.
+The two merge: every item that carried the old label now carries the new one, once (an item that had both keeps a single copy), and the old label is gone. The old label's colour moves to the new label when the new one has none. A rename cannot be split again by this Actor.
+
+**In which order are labels stored?**
+Crossly stores an item's labels in alphabetical order after a label is added or renamed, so the order in `after` can differ from the order in Crossly. The set of labels is the same.
 
 **Are my token and data safe?**
 The token is an Apify secret input, sent only to `https://crossly.net/api` as a bearer token, and never written to logs or output. Create a token with only the scopes you need and revoke it in Crossly at any time.
