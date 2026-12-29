@@ -1,0 +1,7 @@
+{
+  "title": "Crossly Activity Exporter",
+  "seoTitle": "Crossly Activity Exporter: Account Log to Dataset",
+  "seoDescription": "Export your Crossly activity log for a date range: what happened to listings, inventory and orders, who did it and what failed. Read-only. No Actor fee.",
+  "description": "Export your Crossly activity log for any date range to a dataset: what happened to your inventory, listings and orders, when, who or what did it and what went wrong. Filter by area, outcome or marketplace. Read-only. No Actor fee, you pay only Apify platform usage.",
+  "categories": ["ECOMMERCE", "BUSINESS", "DEVELOPER_TOOLS"]
+}

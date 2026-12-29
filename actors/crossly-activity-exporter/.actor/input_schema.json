@@ -1,0 +1,70 @@
+{
+  "title": "Crossly Activity Exporter input",
+  "description": "Exports your Crossly activity log for a date range: what happened to your inventory, listings and orders, when, who did it and what went wrong. Without a token the run writes sample rows.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the activity:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "since": {
+      "title": "From date",
+      "type": "string",
+      "description": "Start of the range, inclusive: a date such as 2026-12-01 or 2026-12-01T08:00:00Z. If empty, the last N days are used.",
+      "editor": "textfield",
+      "sectionCaption": "Date range"
+    },
+    "until": {
+      "title": "To date",
+      "type": "string",
+      "description": "End of the range, exclusive. Leave empty for up to now.",
+      "editor": "textfield"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Used when From date is empty: export the last this many days.",
+      "editor": "number",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "area": {
+      "title": "Area",
+      "type": "string",
+      "description": "Only events of one area of your account, such as listings or orders.",
+      "editor": "select",
+      "enum": ["all", "listings", "inventory", "orders", "shipping", "messages", "automations", "connections", "settings", "billing", "account", "emails"],
+      "default": "all",
+      "sectionCaption": "Filters"
+    },
+    "status": {
+      "title": "Outcome",
+      "type": "string",
+      "description": "Only events with this outcome. Choose failure to export just what went wrong.",
+      "editor": "select",
+      "enum": ["any", "success", "failure", "partial", "pending", "skipped"],
+      "default": "any"
+    },
+    "platform": {
+      "title": "Marketplace id",
+      "type": "string",
+      "description": "Only events about one marketplace: its id as Crossly shows it, lowercase. Leave empty for all.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum events",
+      "type": "integer",
+      "description": "Stop after this many events. 0 means no limit. The newest events come first.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

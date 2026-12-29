@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-activity-exporter",
+  "title": "Crossly Activity Exporter",
+  "description": "Export your Crossly activity log for any date range to a dataset: what happened to your inventory, listings and orders, when, who or what did it and what went wrong. Filter by area, outcome or marketplace. Read-only. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

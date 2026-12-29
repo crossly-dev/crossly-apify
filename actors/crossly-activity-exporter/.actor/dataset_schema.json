@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "description": "Crossly id of the event." },
+      "at": { "type": ["string", "null"], "description": "When it happened (ISO 8601)." },
+      "area": { "type": ["string", "null"], "description": "The area of your account: listings, inventory, orders, shipping, messages, automations, connections, settings, billing, account, emails." },
+      "action": { "type": ["string", "null"], "description": "The action key, for example listing.delist." },
+      "status": { "type": ["string", "null"], "description": "success, failure, partial, pending or skipped." },
+      "title": { "type": ["string", "null"], "description": "A short headline, as shown in Crossly." },
+      "sentence": { "type": ["string", "null"], "description": "One sentence saying what happened." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id, when the event is about one." },
+      "account": { "type": ["string", "null"], "description": "The marketplace account, when known." },
+      "targetType": { "type": ["string", "null"], "description": "What the event was about, for example listing or order." },
+      "targetId": { "type": ["string", "null"], "description": "Crossly id of that thing." },
+      "by": { "type": ["string", "null"], "description": "Who or what did it: You, a team member, an app, an automation rule, the system." },
+      "source": { "type": ["string", "null"], "description": "Where it came from, for example web or api." },
+      "failure": { "type": ["string", "null"], "description": "The failure headline, for failed events." },
+      "errorMessage": { "type": ["string", "null"], "description": "The error text, for failed events." }
+    },
+    "required": ["id"]
+  },
+  "views": {
+    "overview": {
+      "title": "Activity",
+      "description": "One row per event, newest first.",
+      "transformation": { "fields": ["at", "status", "area", "title", "sentence", "platform", "by", "failure"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "at": { "label": "When" },
+          "status": { "label": "Outcome" },
+          "area": { "label": "Area" },
+          "title": { "label": "Event" },
+          "sentence": { "label": "What happened" },
+          "platform": { "label": "Marketplace" },
+          "by": { "label": "By" },
+          "failure": { "label": "Failure" }
+        }
+      }
+    }
+  }
+}
