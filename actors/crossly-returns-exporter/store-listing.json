@@ -1,0 +1,11 @@
+{
+  "title": "Crossly Returns Exporter",
+  "seoTitle": "Crossly Returns Exporter: Returns to Dataset",
+  "seoDescription": "Export returns and buyer return requests for a date range to a dataset: reason, state, respond-by deadline and return tracking. No buyer contact data.",
+  "description": "Export your returns and open buyer return requests for any date range: order, reason, state, respond-by deadline and return tracking. No buyer email, phone or address is output. No Actor fee, you pay only Apify platform usage.",
+  "categories": [
+    "ECOMMERCE",
+    "INTEGRATIONS",
+    "AUTOMATION"
+  ]
+}

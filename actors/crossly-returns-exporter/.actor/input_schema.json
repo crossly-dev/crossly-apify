@@ -1,0 +1,63 @@
+{
+  "title": "Crossly Returns Exporter input",
+  "description": "Exports returns and open buyer return requests from your Crossly account for a date range. Without a token the run writes sample rows, so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the orders:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "since": {
+      "title": "From date",
+      "type": "string",
+      "description": "Only returns created on or after this date, for example 2026-12-01 or 2026-12-01T08:00:00Z. Overrides Days back.",
+      "editor": "textfield",
+      "sectionCaption": "Date range"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Only returns created in the last this many days. Leave empty (with From date empty) for all returns.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "until": {
+      "title": "Until date",
+      "type": "string",
+      "description": "Only returns created on or before this date. Empty means up to now.",
+      "editor": "textfield"
+    },
+    "status": {
+      "title": "Return records",
+      "type": "string",
+      "description": "Which return records to export: all, only open ones, or only closed ones.",
+      "editor": "select",
+      "enum": ["all", "open", "closed"],
+      "enumTitles": ["All", "Open", "Closed"],
+      "default": "all",
+      "sectionCaption": "Options"
+    },
+    "includeRequests": {
+      "title": "Include open return requests",
+      "type": "boolean",
+      "description": "Also export the open return requests buyers made on Crossly's own marketplace, which are waiting for you to accept or decline. They are marked kind = request.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop after this many rows. 0 means no limit.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

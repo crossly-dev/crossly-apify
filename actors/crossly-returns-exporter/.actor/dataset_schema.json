@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "returnId": { "type": "string", "description": "Crossly id of the return or return request." },
+      "kind": { "type": "string", "enum": ["record", "request"], "description": "record: a return record. request: an open buyer return request waiting for your answer." },
+      "platform": { "type": ["string", "null"], "description": "Marketplace id the return belongs to." },
+      "orderId": { "type": ["string", "null"], "description": "Crossly order id, when the return is linked to an order." },
+      "purchaseId": { "type": ["string", "null"], "description": "The purchase id on the marketplace side." },
+      "reason": { "type": ["string", "null"], "description": "The return reason. Email addresses and phone numbers are removed." },
+      "state": { "type": ["string", "null"], "description": "Where the return stands, as Crossly reports it." },
+      "awaitingParty": { "type": ["string", "null"], "description": "Who has to act next, when known." },
+      "actionable": { "type": ["boolean", "null"], "description": "You can accept or decline it now." },
+      "respondBy": { "type": ["string", "null"], "description": "Deadline to respond (ISO 8601), when there is one." },
+      "returnCarrier": { "type": ["string", "null"], "description": "Carrier of the return parcel." },
+      "returnTrackingCode": { "type": ["string", "null"], "description": "Tracking number of the return parcel." },
+      "returnTrackingStatus": { "type": ["string", "null"], "description": "Carrier status of the return parcel." },
+      "returnDeliveredAt": { "type": ["string", "null"], "description": "When the return parcel was delivered back to you." },
+      "createdAt": { "type": ["string", "null"], "description": "When the return was created (ISO 8601)." },
+      "updatedAt": { "type": ["string", "null"], "description": "When it last changed (ISO 8601)." }
+    },
+    "required": ["returnId"]
+  },
+  "views": {
+    "overview": {
+      "title": "Returns",
+      "description": "One row per return or return request.",
+      "transformation": { "fields": ["createdAt", "kind", "platform", "orderId", "reason", "state", "awaitingParty", "respondBy", "returnCarrier", "returnTrackingCode", "returnTrackingStatus", "returnDeliveredAt"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "createdAt": { "label": "Created" },
+          "kind": { "label": "Kind" },
+          "platform": { "label": "Marketplace" },
+          "orderId": { "label": "Order id" },
+          "reason": { "label": "Reason" },
+          "state": { "label": "State" },
+          "awaitingParty": { "label": "Waiting on" },
+          "respondBy": { "label": "Respond by" },
+          "returnCarrier": { "label": "Return carrier" },
+          "returnTrackingCode": { "label": "Return tracking" },
+          "returnTrackingStatus": { "label": "Return status" },
+          "returnDeliveredAt": { "label": "Delivered back" }
+        }
+      }
+    }
+  }
+}
