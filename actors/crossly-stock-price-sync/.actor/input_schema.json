@@ -1,0 +1,99 @@
+{
+  "title": "Crossly Stock & Price Sync input",
+  "description": "Update stock and listing prices in Crossly from rows of SKU, quantity and price. A run is a dry run that changes nothing until you turn Dry run off and tick Confirm changes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens. Scopes: inventory:read and inventory:write to set stock, listings:read and listings:write to set prices. Stored encrypted by Apify. Optional only in a dry run, which then checks the rows offline.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "datasetId": {
+      "title": "Source dataset",
+      "type": "string",
+      "description": "An Apify dataset whose items carry a SKU and a quantity and/or a price, for example the output of a supplier stock feed. You can also use Rows below, or both (dataset first).",
+      "editor": "resourcePicker",
+      "resourceType": "dataset",
+      "resourcePermissions": ["READ"],
+      "sectionCaption": "What to change",
+      "sectionDescription": "Only the SKUs named here are touched. A row with only a quantity changes only stock; a row with only a price changes only the price."
+    },
+    "rows": {
+      "title": "Rows",
+      "type": "array",
+      "description": "A JSON array of rows. Each row names a SKU and gives a quantity (the stock available to sell), a price, or both.",
+      "editor": "json",
+      "prefill": [
+        { "sku": "DEMO-LV-501-3232", "quantity": 3, "price": 44.99 },
+        { "sku": "DEMO-AS-CREW-M", "quantity": 1 }
+      ]
+    },
+    "skuField": {
+      "title": "SKU field",
+      "type": "string",
+      "description": "Name of the field that holds the SKU in your rows.",
+      "editor": "textfield",
+      "default": "sku",
+      "sectionCaption": "Field names",
+      "sectionDescription": "Change these when your dataset uses other names."
+    },
+    "quantityField": {
+      "title": "Quantity field",
+      "type": "string",
+      "description": "Name of the field that holds the new stock: a whole number, 0 or more. It becomes the stock available to sell; units held by open orders are kept on top.",
+      "editor": "textfield",
+      "default": "quantity"
+    },
+    "priceField": {
+      "title": "Price field",
+      "type": "string",
+      "description": "Name of the field that holds the new listing price: a number above 0 in the listing's currency, for example 24.99.",
+      "editor": "textfield",
+      "default": "price"
+    },
+    "syncMarketplaces": {
+      "title": "Push stock to live listings",
+      "type": "boolean",
+      "description": "On: after the stock changes in Crossly, your live listings are updated to match, and an item that drops to 0 is delisted where it is live. Off: the stock changes in Crossly only. Price changes always reach the live listings.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Behavior"
+    },
+    "dryRun": {
+      "title": "Dry run",
+      "type": "boolean",
+      "description": "On (the default): report every change with its before and after value, change nothing. Turn it off and tick Confirm changes to apply.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Safety"
+    },
+    "confirmChanges": {
+      "title": "Confirm changes",
+      "type": "boolean",
+      "description": "Tick this, with Dry run off, to let the run change stock and prices. Without it nothing is changed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxChanges": {
+      "title": "Maximum changes",
+      "type": "integer",
+      "description": "The most changes one run may make (a stock change and a price change count separately). Changes beyond it are reported as skipped. Raise it once a dry run looks right.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "allowDelete": {
+      "title": "Allow stock 0 to end live listings",
+      "type": "boolean",
+      "description": "Setting stock to 0 while Push stock to live listings is on delists the item where it is live. That is only done when this is ticked; otherwise such rows are reported as skipped.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}

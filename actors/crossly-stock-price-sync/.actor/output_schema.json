@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Crossly Stock & Price Sync output",
+  "description": "One row per attempted change, plus a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Changes",
+      "description": "One row per change: action, SKU, before, after, result (changed, would_change, unchanged, skipped or failed), error and note.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Whether it was a dry run, and how many changes were applied, unchanged, skipped and failed.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

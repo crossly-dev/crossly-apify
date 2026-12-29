@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crossly-stock-price-sync",
+  "title": "Crossly Stock & Price Sync",
+  "description": "Update stock and listing prices in Crossly from rows of SKU, quantity and price: a supplier feed, a sheet or any dataset. Dry run by default, a before and after row for every change, a cap per run, and nothing touched that you did not name. No Actor fee, you pay only Apify platform usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "../CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
+}

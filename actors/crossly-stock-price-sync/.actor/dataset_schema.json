@@ -1,0 +1,117 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "set_quantity",
+          "set_price",
+          "read_row"
+        ],
+        "description": "set_quantity: the stock of an inventory item. set_price: the price of a listing. read_row: a source row that could not be used."
+      },
+      "targetType": {
+        "type": "string",
+        "description": "inventory_item or listing."
+      },
+      "targetId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Crossly id of the inventory item or listing. Empty in an offline dry run."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The SKU of the row."
+      },
+      "before": {
+        "description": "Available stock or listing price before the run. Empty in an offline dry run."
+      },
+      "after": {
+        "description": "The stock or price the row asked for."
+      },
+      "result": {
+        "type": "string",
+        "enum": [
+          "changed",
+          "would_change",
+          "unchanged",
+          "skipped",
+          "failed"
+        ],
+        "description": "changed: applied. would_change: a dry run, nothing applied. unchanged: already at that value. skipped: over the limit or not permitted. failed: invalid row or refused by Crossly."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the row failed."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the row was skipped, or other detail."
+      }
+    },
+    "required": [
+      "action",
+      "result"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Changes",
+      "description": "One row per attempted change.",
+      "transformation": {
+        "fields": [
+          "result",
+          "action",
+          "label",
+          "targetId",
+          "before",
+          "after",
+          "error",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "result": {
+            "label": "Result"
+          },
+          "action": {
+            "label": "Action"
+          },
+          "label": {
+            "label": "SKU"
+          },
+          "targetId": {
+            "label": "Crossly id"
+          },
+          "before": {
+            "label": "Before"
+          },
+          "after": {
+            "label": "After"
+          },
+          "error": {
+            "label": "Error"
+          },
+          "note": {
+            "label": "Note"
+          }
+        }
+      }
+    }
+  }
+}
