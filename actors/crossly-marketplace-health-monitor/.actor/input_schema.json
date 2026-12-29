@@ -1,0 +1,40 @@
+{
+  "title": "Crossly Marketplace Health Monitor input",
+  "description": "Checks every marketplace account in your Crossly account and reports whether each one is working, needs attention or is not connected. Without a token the run writes sample rows so you can see the output first.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the accounts:read scope. Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "includeNotConnected": {
+      "title": "Include marketplaces with no account",
+      "type": "boolean",
+      "description": "On (the default): also write a row for each marketplace Crossly supports where you have no account connected, with the state not_connected. Off: only your own accounts.",
+      "editor": "checkbox",
+      "default": true,
+      "sectionCaption": "Options"
+    },
+    "notifyUrl": {
+      "title": "Notification URL (optional)",
+      "type": "string",
+      "description": "An https webhook URL, for example a Slack or Discord incoming webhook. When set, the run posts a one-line message there. Treated as a secret: it is never logged or written to the output.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notification"
+    },
+    "notifyOnlyOnProblems": {
+      "title": "Notify only when an account needs attention",
+      "type": "boolean",
+      "description": "On (the default): the message is sent only when at least one account needs attention, so a daily schedule stays quiet while everything works. Off: a message is sent after every run.",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": []
+}

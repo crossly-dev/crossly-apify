@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "platform": { "type": ["string", "null"], "description": "Marketplace id, for example ebay." },
+      "platformName": { "type": ["string", "null"], "description": "Marketplace display name." },
+      "account": { "type": ["string", "null"], "description": "The account's username or label. Null when no account is connected." },
+      "accountSlot": { "type": ["integer", "null"], "description": "Which account of that marketplace this is, starting at 1, when you connect more than one." },
+      "state": { "type": "string", "enum": ["working", "needs_attention", "not_connected", "unknown"], "description": "working: the account is in order. needs_attention: it must be reconnected in Crossly. not_connected: no account for this marketplace. unknown: Crossly has not checked it yet." },
+      "reason": { "type": "string", "description": "One plain sentence for the state." },
+      "suggestion": { "type": ["string", "null"], "description": "What to do next, when the state is needs_attention." },
+      "lastSyncedAt": { "type": ["string", "null"], "description": "When Crossly last synced the account (ISO 8601)." },
+      "lastUsedAt": { "type": ["string", "null"], "description": "When Crossly last used the account for an action (ISO 8601)." },
+      "recentFailures": { "type": "integer", "description": "Sign-in failures in a row, as reported by Crossly." },
+      "checkedAt": { "type": "string", "description": "When Crossly produced the report (ISO 8601)." }
+    },
+    "required": ["platform", "state"]
+  },
+  "views": {
+    "overview": {
+      "title": "Account states",
+      "description": "One row per marketplace account.",
+      "transformation": { "fields": ["state", "platformName", "account", "reason", "suggestion", "lastSyncedAt", "lastUsedAt", "recentFailures"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "state": { "label": "State" },
+          "platformName": { "label": "Marketplace" },
+          "account": { "label": "Account" },
+          "reason": { "label": "Reason" },
+          "suggestion": { "label": "What to do" },
+          "lastSyncedAt": { "label": "Last synced" },
+          "lastUsedAt": { "label": "Last used" },
+          "recentFailures": { "label": "Failures in a row" }
+        }
+      }
+    }
+  }
+}
