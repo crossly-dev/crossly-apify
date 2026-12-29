@@ -1,0 +1,48 @@
+{
+  "title": "Crossly Daily Digest input",
+  "description": "One compact summary of your day: sales, revenue, profit, orders to ship, unread messages and open offers. Optionally posts it to a URL you supply. Without a token the run writes a sample row.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "crosslyToken": {
+      "title": "Crossly token",
+      "type": "string",
+      "description": "A Crossly Personal Access Token (starts with crossly_pat_). Create one in Crossly under Settings > API & developers > Personal Access Tokens with the analytics:read scope (add inbox:read to include open offers). Stored encrypted by Apify. Leave it empty to see a demo run with sample data.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Crossly account"
+    },
+    "day": {
+      "title": "Day to report",
+      "type": "string",
+      "description": "Which day's sales, revenue and profit to report. Orders to ship, unread messages and open offers are always the numbers right now. Schedule the run early in the morning and use Yesterday.",
+      "editor": "select",
+      "enum": ["yesterday", "today"],
+      "enumTitles": ["Yesterday (a finished day)", "Today so far"],
+      "default": "yesterday",
+      "prefill": "yesterday",
+      "sectionCaption": "Digest"
+    },
+    "timezone": {
+      "title": "Time zone",
+      "type": "string",
+      "description": "An IANA time zone such as America/New_York, which decides where one day ends and the next begins. Leave empty to use UTC.",
+      "editor": "textfield"
+    },
+    "notifyUrl": {
+      "title": "Notification URL",
+      "type": "string",
+      "description": "Optional https URL that receives the digest as a POST: a Slack or Discord incoming webhook, or any endpoint that accepts JSON. Treated as a secret and never logged or written to the output.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Notification"
+    },
+    "notifyOnlyIfActive": {
+      "title": "Only notify when there is something to report",
+      "type": "boolean",
+      "description": "Skip the notification on a quiet day: no sales, nothing to ship, no unread messages and no open offers. The dataset row is still written.",
+      "default": false
+    }
+  },
+  "required": []
+}

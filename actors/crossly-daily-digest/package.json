@@ -1,0 +1,28 @@
+{
+  "name": "crossly-daily-digest",
+  "version": "1.0.0",
+  "description": "Crossly Daily Digest, an Apify Actor for Crossly.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Crossly <support@crossly.net> (https://crossly.net)",
+  "homepage": "https://crossly.net/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crossly-dev/crossly-apify.git",
+    "directory": "actors/crossly-daily-digest"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "crossly": {
+    "mode": "read"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  }
+}

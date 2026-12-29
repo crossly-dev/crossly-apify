@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "date": { "type": ["string", "null"], "description": "The calendar day the sales figures belong to." },
+      "day": { "type": "string", "description": "yesterday or today, as chosen." },
+      "sales": { "type": "number", "description": "Sales that day." },
+      "revenue": { "type": "number", "description": "Net sales that day, in your currency's main unit." },
+      "netProfit": { "type": "number", "description": "Net profit that day." },
+      "ordersToShip": { "type": ["number", "null"], "description": "Orders waiting to ship right now." },
+      "unreadMessages": { "type": ["number", "null"], "description": "Unread buyer messages right now." },
+      "openOffers": { "type": ["number", "null"], "description": "Offers waiting for your answer right now. Null when the token has no inbox:read scope." },
+      "draftsWaiting": { "type": ["number", "null"], "description": "Drafts waiting to be listed." },
+      "listingsReadyToRelist": { "type": ["number", "null"], "description": "Listings old enough to relist." },
+      "notified": { "type": "boolean", "description": "True when the digest was posted to your notification URL." },
+      "notifyNote": { "type": ["string", "null"], "description": "Why a notification was not sent, or what was left out." }
+    },
+    "required": ["day"]
+  },
+  "views": {
+    "overview": {
+      "title": "Daily digest",
+      "description": "One row per run.",
+      "transformation": {
+        "fields": ["date", "sales", "revenue", "netProfit", "ordersToShip", "unreadMessages", "openOffers", "notified"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "date": { "label": "Day" },
+          "sales": { "label": "Sales" },
+          "revenue": { "label": "Revenue" },
+          "netProfit": { "label": "Net profit" },
+          "ordersToShip": { "label": "To ship" },
+          "unreadMessages": { "label": "Unread" },
+          "openOffers": { "label": "Open offers" },
+          "notified": { "label": "Notified" }
+        }
+      }
+    }
+  }
+}
